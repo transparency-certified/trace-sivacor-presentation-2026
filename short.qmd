@@ -50,7 +50,7 @@ PDF_FILE <- "presentation-short.pdf"
 
 {{< include 01-problem.md >}}
 
-{{< include 02-state-of-research.md >}}
+
 
 {{< include 03-trace-framework.md >}}
 

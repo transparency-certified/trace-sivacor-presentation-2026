@@ -12,7 +12,7 @@
 
 When a reproducibility service has re-run code and issued a certificate — **what actually happened?**
 
-## The Transparency Gap {.smaller}
+## The Transparency Gap {.smaller .long-only}
 
 ::: {.columns}
 ::: {.column width="50%"}
