@@ -2,11 +2,17 @@
 
 ## What is TRACE?
 
-**TRACE** = Transparency Certified
+::: {.pane .remedy}
+
+**TRACE** = Transparency Certified: *certify the run, not only the result*
 
 A framework that allows inquiry into the reproducibility workflow **at any stage** — without requiring re-running the code.
 
+:::
+
 ## Key insight
+
+::: {.pane .new}
 
 Document the *process*, not just the *outputs*
 
@@ -14,7 +20,11 @@ Document the *process*, not just the *outputs*
 - **Processing steps** (software, timing, method, isolation)
 - **Cryptographic signatures** by certifying organizations
 
+:::
+
 ## Result
+
+::: {.pane .remedy}
 
 **TRACE-compliant packages can be:**
 
@@ -22,51 +32,47 @@ Document the *process*, not just the *outputs*
 - Inspected both by humans and automated scripts
 - Trusted via organizational credibility chains
 
+:::
+
 ## Generic Workflow (Before TRACE) {.smaller}
 
-::: {.columns}
-::: {.column width="55%"}
+:::: {.panes}
+::: {.pane .current}
 
 Consider a researcher using confidential data in a Restricted Access Data Center (RADC):
 
 1. Researcher gets environment with confidential data, writes code
 
+:::
+::: {.pane .no-label .wide}
+
+![Generic workflow with confidential data](figs/TRACE-before-step1.png){.white-bg}
 
 :::
-::: {.column width="45%"}
-
-![Generic workflow with confidential data](figs/TRACE-before-step1.png)
-
-:::
-:::
-
+::::
 
 ## Generic Workflow (Before TRACE) {.smaller}
 
-::: {.columns}
-::: {.column width="55%"}
+:::: {.panes}
+::: {.pane .current}
 
 Consider a researcher using confidential data in a Restricted Access Data Center (RADC):
 
 1. Researcher gets environment with confidential data, writes code
 2. Code is executed (a) → output produced
 
+:::
+::: {.pane .no-label .wide}
+
+![Generic workflow with confidential data](figs/TRACE-before-step2.png){.white-bg}
 
 :::
-::: {.column width="45%"}
-
-![Generic workflow with confidential data](figs/TRACE-before-step2.png)
-
-:::
-:::
-
+::::
 
 ## Generic Workflow (Before TRACE) {.smaller}
 
-::: {.columns}
-
-
-::: {.column width="55%"}
+:::: {.panes}
+::: {.pane .current}
 
 Consider a researcher using confidential data in a Restricted Access Data Center (RADC):
 
@@ -75,42 +81,38 @@ Consider a researcher using confidential data in a Restricted Access Data Center
 3. Data custodian inspects, removes confidential data (b)
 4. Researcher receives code + output only (arrangement 3)
 
+:::
+::: {.pane .no-label .wide}
+
+![Generic workflow with confidential data](figs/TRACE-before.png){.white-bg}
 
 :::
-::: {.column width="45%"}
+::::
 
-![Generic workflow with confidential data](figs/TRACE-before.png)
+## Generic Workflow (Before TRACE) {.smaller}
 
-:::
-:::
+:::: {.panes}
+::: {.pane .risk}
 
-## Generic Workflow (Before TRACE)
-
-::: {.columns}
-::: {.column width="55%"}
-
-
-**Problem:** 
-
-- The World Bank certificate states in English that this process was followed. 
-- Codeocean points to an FAQ. 
+- The World Bank certificate states in English that this process was followed.
+- Codeocean points to an FAQ.
 
 **Neither is verifiable or machine-readable.**
 
 :::
-::: {.column width="45%"}
+::: {.pane .no-label .wide}
 
-![Generic workflow with confidential data](figs/TRACE-before.png)
+![Generic workflow with confidential data](figs/TRACE-before.png){.white-bg}
 
 :::
-:::
+::::
 
 # Making a Workflow TRACE-Compliant
 
-## Making a Workflow TRACE-Compliant
+## Making a Workflow TRACE-Compliant {.smaller}
 
-::: {.columns}
-::: {.column width="55%" .incremental}
+:::: {.panes}
+::: {.pane .remedy}
 
 Add a few computationally easy steps:
 
@@ -118,17 +120,17 @@ Add a few computationally easy steps:
 2. Describe each **processing step** (software-driven or manual) with salient info
 
 :::
-::: {.column width="45%"}
+::: {.pane .no-label .wide}
 
-![Example Trusted Research System](figs/TRACE-generic.png)
+![Example Trusted Research System](figs/TRACE-generic.png){.white-bg}
 
 :::
-:::
+::::
 
-## Making a Workflow TRACE-Compliant
+## Making a Workflow TRACE-Compliant {.smaller}
 
-::: {.columns}
-::: {.column width="55%" .incremental}
+:::: {.panes}
+::: {.pane .remedy}
 
 Add a few computationally easy steps:
 
@@ -136,60 +138,59 @@ Add a few computationally easy steps:
 4. Wrap everything into a package with a **cryptographic signature** → creates a **TRO**
 
 :::
-::: {.column width="45%"}
+::: {.pane .no-label .wide}
 
-![Example Trusted Research System](figs/TRACE-generic.png)
+![Example Trusted Research System](figs/TRACE-generic.png){.white-bg}
 
 :::
-:::
+::::
 
 # Scenarios TRACE Addresses {.long-only}
 
-## SCN1 — Journal reproducibility checks {.long-only}
+## SCN1 — Restricted access data environments {.long-only}
 
-::: {.highlight-box}
+::: {.pane .action}
 
-Authors use SIVACOR to demonstrate push-button reproducibility before submission. Journals with and without data editors can rely on the TRACE-compliant package. 
+Research data centers have no stake in any individual paper — they satisfy the **arm's-length** requirement. Many already have formal, hands-off job processing.
 
 :::
 
-Estimated **20–40%** of AEA submissions are amenable to this.
+Partners at **central banks** (Banca d'Italia, Bundesbank, Banco de Portugal) are implementing TRACE-compliant capabilities.
 
-## SCN2 — Certification at the source {.long-only}
+## SCN2 — Transient resources {.long-only}
 
-::: {.highlight-box}
+::: {.pane .action}
 
-Long-running jobs on university clusters via SLURM can be configured with TRACE-compliant queues. 
+Datasets are removed, commercial APIs and compute services are discontinued. A TRACE-compliant package is credible evidence that the code ran **when the data or services were still available**.
+
+:::
+
+For instance, **deprecated commercial LLM APIs!**
+
+## SCN3 — Certification at the source {.long-only}
+
+::: {.pane .action}
+
+Long-running jobs on university clusters: job schedulers such as **SLURM** can be configured with TRACE-compliant queues.
 
 :::
 
 **Universities become producers of TROs**, providing enhanced credibility to affiliated researchers.
 
-## SCN3 — Restricted access data environments {.long-only}
+## SCN4 — Journal reproducibility checks {.long-only}
 
-::: {.highlight-box}
+::: {.pane .action}
 
-RADCs have no vested interest in any particular paper — they satisfy the arms-length requirement. 
+Authors use SIVACOR to demonstrate push-button reproducibility before submission. Journals with and without data editors can rely on the TRACE-compliant package.
 
 :::
 
-Partners at **central banks** (and World Bank!) are already implementing TRACE-compliant capabilities.
+Estimated **20–40%** of AEA submissions are amenable to this — see the [SIVACOR numbers](#sivacor-at-the-aea).
 
-## SCN4 — Comparing reproducibility services {.long-only}
+## SCN5 — Comparing reproducibility services {.long-only}
 
-::: {.highlight-box}
+::: {.pane .action}
 
 TRACE provides a systematic, standardized vocabulary — machine- and human-readable — to compare Codeocean, cascad, World Bank, and others.
 
 :::
-
-## SCN5 — Transient resources (5/5) {.long-only}
-
-::: {.highlight-box}
-
-
-When data or services used in computation may no longer be available, TRACE provides a record of what existed at the time of execution. 
-
-:::
-
-For instance, **deprecated commercial LLM APIS!**

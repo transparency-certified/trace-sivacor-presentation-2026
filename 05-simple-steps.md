@@ -1,80 +1,162 @@
 # A simple TRO process
 
-## For details, see  [TRACE sample implementation](https://transparency-certified.github.io/trace-specification/docs/sample-implementation/)
+## A simple TRO process
+
+:::: {.panes}
+::: {.pane .howto}
+
+Full walk-through: the [provider tutorial](https://transparency-certified.github.io/example/provider-tutorial) on the TRACE website.
 
 Commands use [`tro-utils`](https://github.com/transparency-certified/tro-utils), the Python reference implementation.
 
-## 1. Set up the system {.step-number .center}
+:::
+::: {.pane .no-label .wide}
 
-## Set up the system
+![](figs/tutorial/overview.png){.white-bg}
 
-The organization prepares its **Trusted Research System**:
+:::
+::::
+
+## 1. Set up the system {.smaller}
+
+:::: {.panes}
+::: {.pane .howto}
+
+The organization prepares its **Transparent Research System**:
 
 - Generate a **signing key** (GPG)
 - Describe the system's **capabilities** and owner (`trs.jsonld`)
 - Install the TRACE tooling (`tro-utils`)
 
-## Set up the system: commands
-
 ```bash
 gpg --full-generate-key
-...
-pip install tro-utils      # https://pypi.org/project/tro-utils/
+pip install tro-utils
 ```
 
-## 2. Snapshot before {.step-number .center}
+:::
+::: {.pane .no-label .wide}
 
-## Snapshot before
+![](figs/tutorial/trs-certificate.png){.white-bg}
+
+:::
+::::
+
+## 2. Snapshot before {.smaller}
+
+:::: {.panes}
+::: {.pane .howto}
 
 Record the **initial state** of the project — code and data exactly as submitted, before anything runs.
 
 ```bash
-tro-utils --declaration $TROFILE --profile $TRS_LOCATION \
-  arrangement add sample-trace-workflow \
+tro-utils --declaration $TROFILE \
+  --profile $TRS_LOCATION \
+  arrangement add project1234 \
   -m "Before executing workflow"
 ```
 
-## 3. Run the workflow {.step-number .center}
+:::
+::: {.pane .no-label .wide}
 
-## Run the workflow
+![](figs/tutorial/arrangement0.png){.white-bg}
+
+:::
+::::
+
+## 3. Run the workflow {.smaller}
+
+:::: {.panes}
+::: {.pane .howto}
 
 Build and run the **containerized** research code.
 
 - Ideally: unattended, push-button.
-- Possible: manual by non-authors
+- Possible: manual, by non-authors
 
-## 4. Snapshot after {.step-number .center}
+:::
+::: {.pane .no-label .wide}
 
-## Snapshot after
+![](figs/tutorial/run.png){.white-bg}
 
-Record the **final state**: every file the run produced or changed.
+:::
+::::
+
+## 4. Snapshot after {.smaller}
+
+:::: {.panes}
+::: {.pane .howto}
+
+Record the **state after the run**: every file the run produced or changed.
 
 ```bash
 tro-utils --declaration $TROFILE \
-  arrangement add sample-trace-workflow \
-  -m "After executing workflow" 
+  arrangement add project1234 \
+  -m "After executing workflow"
 ```
 
-## 5. Add run details {.step-number .center}
+:::
+::: {.pane .no-label .wide}
 
-## Add run details
+![](figs/tutorial/arrangement1.png){.white-bg}
 
-Attach **execution metadata** from the system logs: what ran, on what, with what resources.
+:::
+::::
+
+## 5. Remove what cannot be released {.smaller}
+
+:::: {.panes}
+::: {.pane .howto}
+
+Remove confidential files (disclosure review), then record the **final, releasable state**.
+
+The removed files stay identified in the TRO — by their **hashes**.
+
+:::
+::: {.pane .no-label .wide}
+
+![](figs/tutorial/removal.png){.white-bg}
+
+:::
+::::
+
+## 6. Add run details {.smaller}
+
+:::: {.panes}
+::: {.pane .howto}
+
+Attach **execution metadata**: what ran, on what, and what the system attests.
 
 ```bash
-tro-utils --declaration $TROFILE performance add \
+tro-utils --declaration $TROFILE \
+  performance add \
   -m "Standard workflow" \
-  -c trov:InternetIsolation \
-  -c trov:InternetAccessRecording \
+  -c trov:NonInteractiveExecution \
   -a arrangement/0 -M arrangement/1
 ```
 
-## 6. Sign and publish {.step-number .center}
+:::
+::: {.pane .no-label .wide}
 
-## Sign and publish
+![](figs/tutorial/performances.png){.white-bg}
 
-**Sign** the TRO (trusted timestamp),  **publish**  or **send** to authors.
+:::
+::::
+
+## 7. Sign and publish {.smaller}
+
+:::: {.panes}
+::: {.pane .howto}
+
+**Sign** the TRO, with a trusted timestamp; **publish** it, or **send** it to the authors.
 
 ```bash
 tro-utils --declaration $TROFILE sign
 ```
+
+:::
+::: {.pane .no-label .wide}
+
+![](figs/tutorial/tro.png){.white-bg}
+
+:::
+::::

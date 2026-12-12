@@ -2,139 +2,129 @@
 
 ## Computational Reproducibility in the Social Sciences
 
+::: {.pane .current}
+
 - Research communities increasingly require sharing of **data, code, and methods**
 - Trend is clear: *any data* that can reasonably be shared, and all code, *should be made available*
 - Consumers combine data and code, **re-run it**, and validate the analysis
 
+:::
 
-## Computational Reproducibility in the Social Sciences {.long-only}
+## But what makes this hard in practice? {.long-only}
 
-**But what makes this hard in practice?**
-
-:::: {.columns}
-::: {.column width="70%}
+:::: {.panes}
+::: {.pane .risk .wide}
 
 - Data withheld for *ethical*, legal, or contractual reasons
 
 :::
-::: {.column width="30%}
+::: {.pane .no-label}
 
 ![](./figs/imprivata-privacy.png)
 
 :::
 ::::
 
-## Computational Reproducibility in the Social Sciences {.long-only}
+## But what makes this hard in practice? {.long-only}
 
-**But what makes this hard in practice?**
-
-:::: {.columns}
-::: {.column width="70%}
+:::: {.panes}
+::: {.pane .risk .wide}
 
 - Data withheld for ethical, legal, or contractual reasons
 - Processing is time-consuming or requires *rare computing* resources
 
 :::
-::: {.column width="30%}
+::: {.pane .no-label}
 
 ![](./figs/Cray-Supercomputer-1233168151.png)
 
 :::
 ::::
 
-## Computational Reproducibility in the Social Sciences
+## But what makes this hard in practice?
 
-**But what makes this hard in practice?**
-
-:::: {.columns}
-::: {.column width="70%}
+:::: {.panes}
+::: {.pane .risk .wide}
 
 - Data withheld for ethical, legal, or contractual reasons
 - Processing is time-consuming or requires rare computing resources
-- Raw data may be transient, ephemeral, or *deleted*
+- Raw data, software, services may be transient, ephemeral, or *deleted*
 
 :::
-::: {.column width="30%}
+::: {.pane .no-label}
 
 ![](./figs/whitehouse-404.jpg)
 
 :::
 ::::
 
+## Recent Evidence {.smaller .long-only}
 
-## Recent Evidence {.long-only}
+:::: {.panes}
+::: {.pane .evidence .wide}
 
-A 2026 issue of *Nature* on social science reproducibility:
-
-::::{.columns}
-
-::: {.column width="50%}
+April 2026 issue of *Nature* on social science reproducibility:
 
 - Headline: **"Half of social-science studies fail replication test"**
   - But: only *30% of articles yielded data*
 
 :::
-::: {.column width="50%}
+::: {.pane .no-label}
 
-![Fig 2, @tynerInvestigatingReplicabilitySocial2026](figs/Screenshot%202026-04-21%20at%2019-44-25%20Fig.%202%20Data%20and%20code%20availability%20by%20field.%20Nature.png)
+![Fig 2, @miskeInvestigatingReproducibilitySocial2026](figs/Screenshot%202026-04-21%20at%2019-44-25%20Fig.%202%20Data%20and%20code%20availability%20by%20field.%20Nature.png)
 
 :::
 ::::
 
-## Recent Evidence {.long-only}
+## Recent Evidence {.smaller .long-only}
 
-A 2026 issue of *Nature* on social science reproducibility:
+:::: {.panes}
+::: {.pane .evidence .wide}
 
-::::{.columns}
-
-::: {.column width="50%}
+April 2026 issue of *Nature* on social science reproducibility:
 
 - Headline: **"Half of social-science studies fail replication test"**
   - But: only 30% of articles yielded data; *only 24% were attempted*
-  
 
 :::
-::: {.column width="50%}
+::: {.pane .no-label}
 
-![Fig 2, @tynerInvestigatingReplicabilitySocial2026](figs/Screenshot%202026-04-21%20at%2019-44-25%20Fig.%202%20Data%20and%20code%20availability%20by%20field.%20Nature.png)
+![Fig 2, @miskeInvestigatingReproducibilitySocial2026](figs/Screenshot%202026-04-21%20at%2019-44-25%20Fig.%202%20Data%20and%20code%20availability%20by%20field.%20Nature.png)
 
 :::
 ::::
 
-## Recent Evidence
+## Recent Evidence {.smaller}
 
-A 2026 issue of *Nature* on social science reproducibility:
+:::: {.panes}
+::: {.pane .evidence .wide}
 
-::::{.columns}
-
-::: {.column width="50%}
+April 2026 issue of *Nature* on social science reproducibility:
 
 - Headline: **"Half of social-science studies fail replication test"**
   - But: only 30% of articles yielded data; only 24% were attempted
   - *74% of those attempted* were exactly or approximately *reproducible*
 
 :::
-::: {.column width="50%}
+::: {.pane .no-label}
 
-![Fig 2, @tynerInvestigatingReplicabilitySocial2026](figs/Screenshot%202026-04-21%20at%2019-44-25%20Fig.%202%20Data%20and%20code%20availability%20by%20field.%20Nature.png)
+![Fig 2, @miskeInvestigatingReproducibilitySocial2026](figs/Screenshot%202026-04-21%20at%2019-44-25%20Fig.%202%20Data%20and%20code%20availability%20by%20field.%20Nature.png)
 
 :::
 ::::
 
-## Enormous effort
+## Enormous effort {.smaller}
 
-A 2026 issue of *Nature* on social science reproducibility:
+:::: {.panes}
+::: {.pane .evidence .wide}
 
-::::{.columns}
+@brodeur2026, crowdsourced with Sloan funding:
 
-::: {.column width="50%}
-
-- @brodeur2026, crowdsourced with Sloan funding:
-  - *85% of 110 articles* (2022–2023) were reproducible
-  - Required **80 replication games** and **3,500+ researchers**
+- *85% of 110 articles* (2022–2023) were reproducible
+- Required **80 replication games** and **3,500+ researchers**
 
 :::
-::: {.column width="50%}
+::: {.pane .no-label}
 
 ![Fig 2, @brodeur2026](figs/Screenshot%202026-04-21%20at%2019-47-18%20Fig.%202%20Statistical%20significance%20of%20publication%20and%20reanalysis.%20Nature.png)
 
@@ -143,81 +133,99 @@ A 2026 issue of *Nature* on social science reproducibility:
 
 ## But: Restricted Data Remains Unassessed
 
+::: {.pane .risk}
 
-::: {.warning}
-**None** of these studies could access restricted data — entire swaths of social science literature remain outside scope.
-:::
-
-
-
-## The Scale of the Challenge
-
-::: {.columns}
-::: {.column width="55%"}
-
-From the AEA Data Editor's experience (2025, 384 papers assessed):
-
-- **38%** used data with no access restrictions — *in scope for replication studies*
-- **62%** used data subject to access restrictions
-
+**None** of these studies even attempted papers whose data cannot be published — entire swaths of the social science literature remain outside scope.
 
 :::
-::: {.column width="45%"}
 
-![Access categories and data sharing](figs/figure_access_provision.png)
+## This is not new {.smaller .long-only}
 
-:::
-:::
+:::: {.panes}
+::: {.pane .evidence}
 
-## The Scale of the Challenge
-
-::: {.columns}
-::: {.column width="55%"}
-
-
-Of those restricted papers:
-
-- The AEA team obtained private access to **45%** of the 62%
-- Conducted reproducibility checks despite data not being in public packages
+In leading economics journals, **68–75%** of articles are based on microdata that cannot be freely redistributed [@chetty2012a; @aeadataeditor_report2025].
 
 :::
-::: {.column width="45%"}
+::: {.pane .no-label}
 
-![Access categories and data sharing](figs/figure_access_provision.png)
+![Figure 2 in @chetty2012a, as reproduced by @Vilhuber2018-zq](figs/chetty_admin_data_trends.png){.white-bg}
 
 :::
+::::
+
+## The Scale of the Challenge {.smaller}
+
+:::: {.panes}
+::: {.pane .evidence}
+
+AEA Data Editor, 2025 (384 papers assessed):
+
+- **32%** (123) used data with *no access restrictions* — in scope for replication studies
+- **68%** used data subject to access and re-publication restrictions
+
 :::
+::: {.pane .no-label .wide}
+
+![Access categories, and whether private access was obtained [@aeadataeditor_report2025]](figs/figure_access_provision_recomputed.png){.white-bg}
+
+:::
+::::
+
+## The Scale of the Challenge {.smaller}
+
+:::: {.panes}
+::: {.pane .evidence}
+
+Of the restricted papers:
+
+- The AEA team obtained private access to **53%**, and checked computational reproducibility itself
+- But that is an *assertion by the data editor*: trustworthy, perhaps, but verifiable by others only with substantial effort
+
+:::
+::: {.pane .no-label .wide}
+
+![Access categories, and whether private access was obtained [@aeadataeditor_report2025]](figs/figure_access_provision_recomputed.png){.white-bg}
+
+:::
+::::
 
 # An information and trust problem
 
 ## An information and trust problem
 
+::: {.pane .stakes}
+
 - Verification at large cannot ascertain whether replication packages are reproducible.
 - Yet many of those same packages are reproducible.
 - That fact might rely on trust in data editors, or others.
 
+:::
+
 ## The Key Question
 
-::: {.highlight-box}
+::: {.pane .new .no-label}
 
 *What if it were possible to credibly demonstrate that the* **original execution of the computational artifacts** *occurred in a transparent fashion, even when* **data cannot be published**, *and is consistent with the deposited computational artifacts (code) and outputs (figures and tables)?*
-
 
 :::
 
 ## The Key Question {.long-only}
 
-::: {.highlight-box}
+::: {.pane .new .no-label}
 
 *What if it were not necessary to re-run the code?*
 
 :::
 
-
 ## Certification
+
+::: {.pane .remedy}
 
 If reproducibility can be **certified at the source**, then:
 
 - Readers can trust results and focus on **robustness**, not reproduction
 - Researchers can convey *credibility* even when data cannot be shared
 - The **scale** of verification effort **shrinks** dramatically
+
+:::

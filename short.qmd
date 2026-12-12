@@ -1,20 +1,17 @@
 ---
 title: "TRACE: Transparency Certified"
-author: "Lars Vilhuber et al."
+subtitle: "Certify the run, not only the result"
+author:
+  name: "Lars Vilhuber et al."
+  homepage: "https://transparency-certified.github.io/"
 date: today
 bibliography: references.bib
+# Format, theme and pane styles: see _metadata.yml in this directory.
+# Filters are listed in full here: level1-slide.lua (from _metadata.yml) and
+# short-deck.lua, which drops slides tagged {.long-only}.
 filters:
+  - level1-slide.lua
   - short-deck.lua
-format:
-  revealjs:
-    theme: night
-    scrollable: true
-    code-overflow: wrap
-    chalkboard: true
-    width: 1200
-    height: 675
-    widescreen: true
-    css: style.css
 ---
 
 ```{r setup, include=FALSE}
@@ -50,18 +47,17 @@ PDF_FILE <- "presentation-short.pdf"
 
 {{< include 01-problem.md >}}
 
-
-
 {{< include 03-trace-framework.md >}}
 
 {{< include 04-trov-tro.md >}}
 
-
-
 {{< include 06-sivacor.md >}}
+
+{{< include 07-check-tro.md >}}
 
 {{< include 10-status.md >}}
 
+{{< include 90-thank-you.md >}}
 
 ```{r, child=c("99-links.md")}
 ```

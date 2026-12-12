@@ -1,18 +1,12 @@
 ---
 title: "TRACE: Transparency Certified"
-author: "Lars Vilhuber et al."
+subtitle: "Certify the run, not only the result"
+author:
+  name: "Lars Vilhuber et al."
+  homepage: "https://transparency-certified.github.io/"
 date: today
 bibliography: references.bib
-format:
-  revealjs:
-    theme: night
-    scrollable: true
-    code-overflow: wrap
-    chalkboard: true
-    width: 1200
-    height: 675
-    widescreen: true
-    css: style.css
+# Format, theme and pane styles: see _metadata.yml in this directory.
 ---
 
 ```{r setup, include=FALSE}
@@ -56,6 +50,10 @@ PDF_FILE <- "presentation.pdf"
 {{< include 05-simple-steps.md >}}
 
 {{< include 06-sivacor.md >}}
+
+{{< include 07-check-tro.md >}}
+
+{{< include 10-status.md >}}
 
 {{< include 08-development.md >}}
 

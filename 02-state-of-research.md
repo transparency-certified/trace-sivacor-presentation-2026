@@ -1,21 +1,29 @@
 # Certification is not new {.long-only}
 
-## Services now provide active verification: {.long-only}
+## Services now provide active verification {.long-only}
+
+::: {.pane .current}
 
 | Service | Approach |
 |---------|----------|
-| *cascad* | Certification service,  access to  confidential data |
+| *cascad* | Certification service, access to confidential data |
 | World Bank | Internal service, access to confidential data |
 | Codeocean | Containerized capsules with manual compliance checking |
 
-## The Transparency Gap 
+:::
+
+## The Transparency Gap
+
+::: {.pane .stakes}
 
 When a reproducibility service has re-run code and issued a certificate — **what actually happened?**
 
+:::
+
 ## The Transparency Gap {.smaller .long-only}
 
-::: {.columns}
-::: {.column width="50%"}
+:::: {.panes}
+::: {.pane .risk}
 
 **Questions that remain unanswered:**
 
@@ -25,8 +33,7 @@ When a reproducibility service has re-run code and issued a certificate — **wh
 - Was code modified (inadvertently or intentionally) by verifiers?
 
 :::
-::: {.column width="50%"}
-
+::: {.pane .stakes}
 
 Absent **standardized protocols or vocabularies**, services remain opaque.
 
@@ -36,5 +43,4 @@ Readers, journals, and researchers cannot compare:
 - cascad vs. AEA
 
 :::
-:::
-
+::::

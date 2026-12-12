@@ -9,6 +9,8 @@
 ## Resources
 
 - TRACE: <https://transparency-certified.github.io/> and the [TRACE specification](https://transparency-certified.github.io/trace-specification/)
+- Checking a TRO: [For consumers](https://transparency-certified.github.io/docs/consumers)
+- Making a TRO: [provider tutorial](https://transparency-certified.github.io/example/provider-tutorial)
 - [`tro-utils`](https://github.com/transparency-certified/tro-utils), the Python reference implementation
 - SIVACOR: <https://sivacor.org>
 
@@ -56,3 +58,7 @@ Prior work supported by the **National Science Foundation** under grants [OAC-22
 :::
 
 ::::
+
+::: {.smaller}
+SIVACOR uses Jetstream2 at Indiana University through allocation SOC250083 from the NSF-funded [ACCESS](https://access-ci.org/) program.
+:::

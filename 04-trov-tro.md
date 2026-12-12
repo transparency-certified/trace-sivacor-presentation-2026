@@ -2,13 +2,19 @@
 
 ## The Three Core Concepts
 
+::: {.pane .new .no-label}
+
 | Acronym | Name | Description |
 |---------|------|-------------|
 | **TROV** | TRO Vocabulary | Controlled vocabulary for describing computational processes |
-| **TRO** | Trusted Research Object | A replication package described using TROV |
-| **TRS** | Trusted Research System | The system or process used to create a TRO |
+| **TRO** | Transparent Research Object | A replication package described using TROV |
+| **TRS** | Transparent Research System | The system or process used to create a TRO |
+
+:::
 
 ## What is a TRO?
+
+::: {.pane .new}
 
 A **TRO** is a replication package that contains:
 
@@ -18,15 +24,21 @@ A **TRO** is a replication package that contains:
 - Information about **how files changed** across arrangements
 - **Organizational signatures** — cryptographically signed affirmations
 
+:::
+
 ## What is a TRO?
 
-::: {.warning}
-Important limitation
-:::
+::: {.pane .risk}
+
+**Important limitation**
 
 The organization only asserts that *its process was followed* — it does **not** assert scientific correctness or endorse findings.
 
+:::
+
 ## The Trust Chain
+
+::: {.pane .remedy}
 
 TROs must be issued by **organizations** (not individuals):
 
@@ -34,7 +46,11 @@ TROs must be issued by **organizations** (not individuals):
 2. Journal publishes the TRO → adds another layer of credibility
 3. Other journals and researchers can rely on that credibility **without further verification**
 
+:::
+
 ## The Trust Chain {.long-only}
+
+::: {.pane .remedy}
 
 This mirrors:
 
@@ -43,14 +59,29 @@ This mirrors:
 
 Institutions emitting TROs have strong incentives to **maintain trust** — their credibility depends on it.
 
+:::
+
+## Warrant chains {.long-only}
+
+::: {.pane .new}
+
+A TRS publishes a certificate describing its **capabilities**. Every claim in a TRO must be *warranted by* one of them:
+
+- "isolated from the internet" (`trov:InternetIsolation`) ← "can provide internet isolation" (`trov:CanProvideInternetIsolation`)
+- "no author intervention" (`trov:NonInteractiveExecution`) ← "can prevent author intervention"
+
+TROV specifies **what**, not how.
+
+:::
+
 ## Example {.long-only}
 
-![](figs/trace-arrangements.png)
+![](figs/trace-arrangements.png){.white-bg}
 
 ## What TROs Do and Don't Do {.smaller}
 
-::: {.columns}
-::: {.column width="50%"}
+:::: {.panes}
+::: {.pane .remedy}
 
 **TROs can:**
 
@@ -60,7 +91,7 @@ Institutions emitting TROs have strong incentives to **maintain trust** — thei
 - *Provide* file checksums that detect unauthorized modification
 
 :::
-::: {.column width="50%"}
+::: {.pane .risk .no-label}
 
 **TROs cannot:**
 
@@ -70,4 +101,4 @@ Institutions emitting TROs have strong incentives to **maintain trust** — thei
 - *Guarantee* scientific validity
 
 :::
-:::
+::::
