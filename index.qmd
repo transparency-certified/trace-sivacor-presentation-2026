@@ -61,3 +61,5 @@ PDF_FILE <- "presentation.pdf"
 
 ```{r, child=c("99-links.md")}
 ```
+
+{{< include 98-appendix-report.md >}}

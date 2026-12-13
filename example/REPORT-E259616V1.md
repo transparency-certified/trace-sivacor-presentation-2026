@@ -1,6 +1,6 @@
 # TRACE report: steel-dust
 
-*A human-readable account of what a TRACE system recorded about a computation. This summary is derived from the signed, machine-readable TRO; it is not itself signed. See [How to verify](#how-to-verify-this-archive) at the end.*
+*A human-readable account of what a TRACE system recorded about a computation, derived from the signed, machine-readable TRO. See [How to verify](#how-to-verify-this-archive) at the end.*
 
 **Legend.** Status of a file relative to the arrangement before it:
 🟦 ＋ added &nbsp;·&nbsp;
@@ -8,19 +8,22 @@
 🟥 ✕ removed (shown as a struck-through gap) &nbsp;·&nbsp;
 ⬜ = unchanged.
 Colour is always paired with a symbol and a word.
+‡ marks information recorded in this system's own vocabulary (`sivacor:` fields), not in the TRACE vocabulary; it is shown as recorded, without interpretation.
+Arrangements are numbered as in the TRO (`arrangement/0`, `arrangement/1`, …).
 
 ## At a glance
 
-- **2 steps** recorded (1 running the author's code, 1 internal to the system), from 2026-10-13 12:11:24 to 2026-10-13 12:46:48 (35 min 23 s).
-- **Files:** 618 at the start, 611 at the end.
-- **Signature:** ✓ valid, signing key matches the fingerprint given (checked 2026-12-12 16:45 UTC; see [How to verify](#how-to-verify-this-archive)).
-- **Step 1** (`rocker/geospatial:4.4.1`): 35 min 7 s; ⚠️ **network access was enabled**, internet isolation is *not* attested.
+- **2 workflow steps**, from 2026-10-13 12:11:24 to 2026-10-13 12:46:48 (35 min 23 s).
+- **Files:** 618 in the submitted package, 611 at the end.
+- **Signature:** ✓ valid, checked against the TRS's public key taken from the TRS keys file `sivacor-trs-keys.json`, whose fingerprint matches the one given (checked 2026-12-13 22:34 UTC; see [How to verify](#how-to-verify-this-archive)).
+- **Step 1** (“SIVACOR workflow execution (00_Master.R) step 1”): 35 min 7 s; internet isolation not attested, so not enforced.
+- **Step 2** (“SIVACOR Workspace pruning step”): 0.4 s; internet isolation not attested, so not enforced.
 
-> ⚠️ **Note on internet access.** This system *can* cut steps off from the internet (see section 1), but it did not attest doing so for any step that ran the author's code. Results may depend on material downloaded during the run (for example software packages) that is not part of this archive.
+> ⚠️ **Note on internet access.** This system *can* cut steps off from the internet (see section 1), but it did not attest doing so for any step. Absent that attestation, isolation was not enforced. Results may depend on material downloaded during the run (for example software packages) that is not part of this archive.
 
-## 1. What was the system like?
+## 1. System description
 
-The computation was run and recorded by a *Trusted Research System* (TRS), the party that vouches for what happened.
+The computation was run and recorded by a [*Trusted Research System*](https://transparency-certified.github.io/trace-specification/docs/tro-declaration-format#trs-description-trov-wasassembledby) (TRS), the party that vouches for what happened.
 
 - **System:** sivacor
 - **Description:** SIVACOR AEA Infrastructure
@@ -28,13 +31,13 @@ The computation was run and recorded by a *Trusted Research System* (TRS), the p
 - **Contact:** admin@sivacor.org
 - **URL:** https://sivacor.org/
 - **Profile:** SIVACOR TRO profile
-- **stackVersion** (`sivacor:stackVersion`): 0.3.0
-- **Signing key:** included in the TRO (see [How to verify](#how-to-verify-this-archive) to display its fingerprint)
+- **stackVersion** ‡ (`sivacor:stackVersion`): 0.3.0
+- **Signing key:** included in the TRO (see [How to verify](#how-to-verify-this-archive))
 - **TRO declared by:** SIVACOR/tro_utils, on 2026-10-13 12:11:22 (with tro-utils 0.5.1)
 - **TRACE vocabulary version:** 0.1
 - **Description of this TRO:** SIVACOR Run
 
-**What this system is able to warrant** (TRACE capability vocabulary, as encoded in the TRO). These are capabilities; what was actually applied to each step is listed under that step in section 3.
+**Declared capabilities** (TRACE vocabulary, as encoded in the TRO). These are what the system can do; what it applied to each step is listed under that step in section 3.
 
 - `CanIsolateEnvironment`: Runs each step in an isolated environment
 
@@ -45,30 +48,49 @@ The computation was run and recorded by a *Trusted Research System* (TRS), the p
 - `CanEnforceCapabilitiesTechnically`: Enforces the above by technical means, not by policy
 
 
-## 2. What did we start with?
+## 2. Contents of the submitted package
 
-**Before executing workflow** (`arrangement/0`) held **618 files**
+**Arrangement 0** “Before executing workflow” held **618 files**
 (615 distinct content hashes).
 
-**File types:** 542 PNG image, 34 CSV, 19 plain text (code, logs, notes), 8 unknown, 7 PDF, 5 binary (e.g. data files), 2 application/json, 1 text/x-c.
+**File types** (inferred from the MIME type recorded for each file in the TRO): 542 PNG image, 34 CSV, 19 plain text (possibly code, logs or data), 8 unknown (type not recorded correctly), 7 PDF, 5 binary (possibly data), 2 application/json, 1 text/x-c.
 
 <details>
-<summary>Complete file list (618 files)</summary>
+<summary>Files of ambiguous type, by extension (32)</summary>
+
+| Extension — recorded type | Files |
+| ------------------------- | ----: |
+| `(no extension)` — plain text | 6 |
+| `.csv` — plain text | 4 |
+| `.docx` — unknown | 1 |
+| `.r` — plain text | 5 |
+| `.rda` — binary | 1 |
+| `.rds` — binary | 3 |
+| `.txt` — binary | 1 |
+| `.txt` — plain text | 4 |
+| `.xlsx` — unknown | 6 |
+| `.zip` — unknown | 1 |
+
+</details>
+
+
+<details>
+<summary>Complete file list of arrangement 0 “Before executing workflow” (618 files)</summary>
 
 | Status | File | Type | Hash (first 12) |
 | :----: | ---- | ---- | --------------- |
-| · | `.renvignore` | plain text (code, logs, notes) | `829075bdd27a` |
-| · | `.Rprofile` | plain text (code, logs, notes) | `08654ee73bbf` |
-| · | `.sivacorignore` | plain text (code, logs, notes) | `d5d103ef2603` |
+| · | `.renvignore` | plain text | `829075bdd27a` |
+| · | `.Rprofile` | plain text | `08654ee73bbf` |
+| · | `.sivacorignore` | plain text | `d5d103ef2603` |
 | · | `00_Master.R` | text/x-c | `1389c1939cbf` |
-| · | `0_Initiation.R` | plain text (code, logs, notes) | `a111a2eb5ab6` |
-| · | `1_DownloadData.R` | plain text (code, logs, notes) | `4d1029aeeecc` |
-| · | `2_ConstructData.R` | plain text (code, logs, notes) | `4b4e1f882ee8` |
-| · | `3_Analysis.R` | plain text (code, logs, notes) | `999c46609f68` |
-| · | `Data/Biennial1929/CSV/CPI.csv` | plain text (code, logs, notes) | `baae7a1fe992` |
+| · | `0_Initiation.R` | plain text | `a111a2eb5ab6` |
+| · | `1_DownloadData.R` | plain text | `4d1029aeeecc` |
+| · | `2_ConstructData.R` | plain text | `4b4e1f882ee8` |
+| · | `3_Analysis.R` | plain text | `999c46609f68` |
+| · | `Data/Biennial1929/CSV/CPI.csv` | plain text | `baae7a1fe992` |
 | · | `Data/Biennial1929/CSV/Expenditures.csv` | CSV | `bda06dd41f3d` |
 | · | `Data/Biennial1929/CSV/Expenditures_Dictionary_Sub.csv` | CSV | `fba11cb70dbc` |
-| · | `Data/Biennial1929/CSV/Flagship_Sub.csv` | plain text (code, logs, notes) | `a6a7b85fcea1` |
+| · | `Data/Biennial1929/CSV/Flagship_Sub.csv` | plain text | `a6a7b85fcea1` |
 | · | `Data/Biennial1929/CSV/Match_Sub.csv` | CSV | `4ebcf5558040` |
 | · | `Data/Biennial1929/CSV/Private Enrollments.csv` | CSV | `69bbb1dbc01f` |
 | · | `Data/Biennial1929/CSV/Private Expenditures.csv` | CSV | `44222f9441c8` |
@@ -77,7 +99,7 @@ The computation was run and recorded by a *Trusted Research System* (TRS), the p
 | · | `Data/Biennial1929/CSV/Public Expenditures.csv` | CSV | `142ee5e11453` |
 | · | `Data/Biennial1929/CSV/Public Revenues.csv` | CSV | `1c3c4fee8081` |
 | · | `Data/Biennial1929/CSV/Revenues_Dictionary_Sub.csv` | CSV | `c5baaa095e60` |
-| · | `Data/Biennial1929/CSV/State_Sub.csv` | plain text (code, logs, notes) | `9369b0574f91` |
+| · | `Data/Biennial1929/CSV/State_Sub.csv` | plain text | `9369b0574f91` |
 | · | `Data/Biennial1929/Dictionaries/Expenditures_Dictionary.csv` | CSV | `109332bb2f7f` |
 | · | `Data/Biennial1929/Dictionaries/Revenues_Dictionary.csv` | CSV | `9f8ab64a25cc` |
 | · | `Data/Biennial1929/ExtractTable/Expenditures_Table.xlsx` | unknown | `211316cb2fdc` |
@@ -90,19 +112,19 @@ The computation was run and recorded by a *Trusted Research System* (TRS), the p
 | · | `Data/Biennial1929/PDF/Private Revenues.pdf` | PDF | `2e45137df3b5` |
 | · | `Data/Biennial1929/PDF/Public Enrollments.pdf` | PDF | `0797760f43ae` |
 | · | `Data/Biennial1929/PDF/Public Revenues.pdf` | PDF | `84c7462365d2` |
-| · | `Data/Biennial1929/RevData_Cleaned.Rds` | binary (e.g. data files) | `b32619bfc69f` |
+| · | `Data/Biennial1929/RevData_Cleaned.Rds` | binary | `b32619bfc69f` |
 | · | `Data/BlueBooks/Blue_Books_Crosswalk.csv` | CSV | `299daf81f5ab` |
 | · | `Data/BlueBooks/Blue_Books_Master.csv` | CSV | `cce4f1433401` |
-| · | `Data/CPI.csv` | plain text (code, logs, notes) | `5f3b79656641` |
+| · | `Data/CPI.csv` | plain text | `5f3b79656641` |
 | · | `Data/Crosswalks/FICE_to_UnitID.csv` | CSV | `fabf7a38f16e` |
-| · | `Data/HEGIS_Cleaned.Rds` | binary (e.g. data files) | `dd2595b58696` |
+| · | `Data/HEGIS_Cleaned.Rds` | binary | `dd2595b58696` |
 | · | `Data/HEGIS_Finance/1969.csv` | CSV | `c5ff241b72e9` |
 | · | `Data/HEGIS_Finance/1970.csv` | CSV | `4e79e863fad4` |
 | · | `Data/HEGIS_Finance/1972.csv` | CSV | `63692430583f` |
 | · | `Data/HEGIS_Finance/1975.csv` | CSV | `8c9e02c291be` |
 | · | `Data/HEGIS_Finance/1978.csv` | CSV | `4947a295781d` |
 | · | `Data/HEGIS_Finance/1981.csv` | CSV | `3f7f222ebdca` |
-| · | `Data/IPEDS/IPEDS_Panel.Rds` | binary (e.g. data files) | `de9883247eba` |
+| · | `Data/IPEDS/IPEDS_Panel.Rds` | binary | `de9883247eba` |
 | · | `Data/IPEDS/Raw.zip` | unknown | `c00994cf29b8` |
 | · | `Data/mrc_table11.csv` | CSV | `e6a4ecefb821` |
 | · | `Data/mrc_table2.csv` | CSV | `12fd059a8951` |
@@ -112,14 +134,14 @@ The computation was run and recorded by a *Trusted Research System* (TRS), the p
 | · | `Data/OCR1968/Tables_Raw.pdf` | PDF | `be1f74bfff10` |
 | · | `Data/OCR1968/Tables_Raw.xlsx` | unknown | `4647ee57ec5a` |
 | · | `Data/SAT_1995_Conversion.csv` | CSV | `1fba0aa121d1` |
-| · | `Data_Restricted/AnnualSurveyColleges.Rda` | binary (e.g. data files) | `a9a573a75ab7` |
-| · | `Data_Restricted/AnnualSurveyColleges/cbcnvt83.txt` | binary (e.g. data files) | `d0a013aaef19` |
-| · | `Data_Restricted/AnnualSurveyColleges/cbcnvt85` | plain text (code, logs, notes) | `273c2c686104` |
-| · | `Data_Restricted/AnnualSurveyColleges/cbcnvt88` | plain text (code, logs, notes) | `169d3fbdfb3b` |
-| · | `Data_Restricted/AnnualSurveyColleges/tapea93.txt` | plain text (code, logs, notes) | `426da3cc9de6` |
-| · | `Data_Restricted/AnnualSurveyColleges/tapea96.txt` | plain text (code, logs, notes) | `4106da14da62` |
-| · | `Data_Restricted/AnnualSurveyColleges/tapea98.txt` | plain text (code, logs, notes) | `8be82f4c72b8` |
-| · | `Data_Restricted_sha256.txt` | plain text (code, logs, notes) | `041eaf3e0a3d` |
+| · | `Data_Restricted/AnnualSurveyColleges.Rda` | binary | `a9a573a75ab7` |
+| · | `Data_Restricted/AnnualSurveyColleges/cbcnvt83.txt` | binary | `d0a013aaef19` |
+| · | `Data_Restricted/AnnualSurveyColleges/cbcnvt85` | plain text | `273c2c686104` |
+| · | `Data_Restricted/AnnualSurveyColleges/cbcnvt88` | plain text | `169d3fbdfb3b` |
+| · | `Data_Restricted/AnnualSurveyColleges/tapea93.txt` | plain text | `426da3cc9de6` |
+| · | `Data_Restricted/AnnualSurveyColleges/tapea96.txt` | plain text | `4106da14da62` |
+| · | `Data_Restricted/AnnualSurveyColleges/tapea98.txt` | plain text | `8be82f4c72b8` |
+| · | `Data_Restricted_sha256.txt` | plain text | `041eaf3e0a3d` |
 | · | `Figures/CharBySAT1969_DollarAdminExp.png` | PNG image | `02ce5b47bc22` |
 | · | `Figures/CharBySAT1969_DollarAdminExp_Priv.png` | PNG image | `4ef00e05a403` |
 | · | `Figures/CharBySAT1969_DollarAdminExp_Pub.png` | PNG image | `ce03235e9ff0` |
@@ -672,33 +694,27 @@ The computation was run and recorded by a *Trusted Research System* (TRS), the p
 | · | `README.docx` | unknown | `c82d0c9d8221` |
 | · | `README.pdf` | PDF | `86ba05d2c771` |
 | · | `renv.lock` | application/json | `b57c58182108` |
-| · | `renv/.gitignore` | plain text (code, logs, notes) | `9b21f8107284` |
-| · | `renv/activate.R` | plain text (code, logs, notes) | `2f5506a7af49` |
+| · | `renv/.gitignore` | plain text | `9b21f8107284` |
+| · | `renv/activate.R` | plain text | `2f5506a7af49` |
 | · | `renv/settings.json` | application/json | `837ff9912231` |
 
 </details>
 
-## 3. What were the processing steps?
+## 3. Workflow steps
 
-2 steps, in order.
+The records show 2 distinct workflow steps.
 
 ### Step 1: SIVACOR workflow execution (00_Master.R) step 1
 
-- **Software:** R (guessed from the image name)
-- **File run:** `00_Master.R`
-- **Command:** `/usr/local/bin/R --no-save --no-restore -f 00_Master.R`, started in `/workspace/project/.`
-- **Environment:** Docker container `rocker/geospatial:4.4.1`; host system Ubuntu 24.04.5 LTS, x86_64, AMD EPYC-Milan Processor, 8 CPUs
-- **Image digest:** `rocker/geospatial@sha256:48dad9dc0917ffae05955b6d8c20edc90b32a885ead97bf8ef84153d5620832d`
-- **Container settings:** system files read-only, runs as an unprivileged user (`1000:1000`), memory capped at 27.4 GB; writable/visible locations: `/workspace` (read-write), `/tmp` (read-write)
 - **Ran:** 2026-10-13 12:11:24 to 2026-10-13 12:46:32 (35 min 7 s, as recorded by the TRS)
-- **Resources used:** container ran 34 min 24 s; 36.4 CPU-minutes; peak 7.2 cores busy; peak memory 6.0 GB; peak disk 2.6 GB
-- **Input arrangement:** Before executing workflow → **Output arrangement:** After executing workflow step 1
+- **Input:** arrangement 0 “Before executing workflow” → **Output:** arrangement 1 “After executing workflow step 1”
+- **Further fields** ‡: the TRO records 21 more fields for this step in the system's own vocabulary; they are not interpreted or shown here.
 
-**What the TRS attests for this step:**
+**TRS attestations for this step:**
 - ✓ Ran in an isolated environment (`EnvironmentIsolation`, warranted by `CanIsolateEnvironment`)
 - ✓ Ran without intervention by the author (`NonInteractiveExecution`, warranted by `CanPreventAuthorIntervention`)
 - ✓ The above were enforced technically (`CapabilitiesTechnicallyEnforced`, warranted by `CanEnforceCapabilitiesTechnically`)
-- ✗ **Not attested: internet isolation.** The run settings show network access was enabled (`network_disabled: false`).
+- ✗ Internet isolation: not attested, so, by inference, not enforced (`CanProvideInternetIsolation` not invoked)
 
 **Change relative to the previous arrangement:**
 🟦 ＋ **3070** added ·
@@ -706,7 +722,32 @@ The computation was run and recorded by a *Trusted Research System* (TRS), the p
 🟥 ✕ **0** removed ·
 ⬜ = 65 unchanged
 
-Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 application/vnd.ms-excel, 108 inode/symlink, 68 plain text (code, logs, notes), 10 PDF, 2 application/json, 1 CSV, 1 text/x-c, 1 image/svg+xml, 1 application/x-sharedlib, 1 application/x-tar, 1 text/x-msdos-batch, 1 inode/x-empty.
+Added (types inferred from the TRO's MIME types): 1396 binary (possibly data), 840 unknown (type not recorded correctly), 503 text/html, 136 application/vnd.ms-excel, 108 inode/symlink, 68 plain text (possibly code, logs or data), 10 PDF, 2 application/json, 1 CSV, 1 text/x-c, 1 image/svg+xml, 1 application/x-sharedlib, 1 application/x-tar, 1 text/x-msdos-batch, 1 inode/x-empty.
+
+<details>
+<summary>Files of ambiguous type, by extension (2304)</summary>
+
+| Extension — recorded type | Files |
+| ------------------------- | ----: |
+| `(no extension)` — plain text | 9 |
+| `.bat` — plain text | 1 |
+| `.css` — plain text | 1 |
+| `.dcf` — plain text | 1 |
+| `.gz` — plain text | 1 |
+| `.md` — plain text | 1 |
+| `.r` — plain text | 13 |
+| `.rdb` — binary | 2 |
+| `.rds` — binary | 1392 |
+| `.rdx` — binary | 2 |
+| `.rmd` — plain text | 11 |
+| `.sh` — plain text | 1 |
+| `.tsv` — plain text | 1 |
+| `.txt` — plain text | 27 |
+| `.xlsx` — unknown | 840 |
+| `.yml` — plain text | 1 |
+
+</details>
+
 
 <details>
 <summary>🟦 ＋ Added files (3070)</summary>
@@ -4344,22 +4385,22 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 </details>
 
 <details>
-<summary>Complete file list (3688 files)</summary>
+<summary>Complete file list of arrangement 1 “After executing workflow step 1” (3688 files)</summary>
 
 | Status | File | Type | Hash (first 12) |
 | :----: | ---- | ---- | --------------- |
-| <span style="color:#666666">⬜ =</span> | `.renvignore` | plain text (code, logs, notes) | `829075bdd27a` |
-| <span style="color:#666666">⬜ =</span> | `.Rprofile` | plain text (code, logs, notes) | `08654ee73bbf` |
-| <span style="color:#666666">⬜ =</span> | `.sivacorignore` | plain text (code, logs, notes) | `d5d103ef2603` |
+| <span style="color:#666666">⬜ =</span> | `.renvignore` | plain text | `829075bdd27a` |
+| <span style="color:#666666">⬜ =</span> | `.Rprofile` | plain text | `08654ee73bbf` |
+| <span style="color:#666666">⬜ =</span> | `.sivacorignore` | plain text | `d5d103ef2603` |
 | <span style="color:#666666">⬜ =</span> | `00_Master.R` | text/x-c | `1389c1939cbf` |
-| <span style="color:#666666">⬜ =</span> | `0_Initiation.R` | plain text (code, logs, notes) | `a111a2eb5ab6` |
-| <span style="color:#666666">⬜ =</span> | `1_DownloadData.R` | plain text (code, logs, notes) | `4d1029aeeecc` |
-| <span style="color:#666666">⬜ =</span> | `2_ConstructData.R` | plain text (code, logs, notes) | `4b4e1f882ee8` |
-| <span style="color:#666666">⬜ =</span> | `3_Analysis.R` | plain text (code, logs, notes) | `999c46609f68` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/CPI.csv` | plain text (code, logs, notes) | `baae7a1fe992` |
+| <span style="color:#666666">⬜ =</span> | `0_Initiation.R` | plain text | `a111a2eb5ab6` |
+| <span style="color:#666666">⬜ =</span> | `1_DownloadData.R` | plain text | `4d1029aeeecc` |
+| <span style="color:#666666">⬜ =</span> | `2_ConstructData.R` | plain text | `4b4e1f882ee8` |
+| <span style="color:#666666">⬜ =</span> | `3_Analysis.R` | plain text | `999c46609f68` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/CPI.csv` | plain text | `baae7a1fe992` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Expenditures.csv` | CSV | `bda06dd41f3d` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Expenditures_Dictionary_Sub.csv` | CSV | `fba11cb70dbc` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Flagship_Sub.csv` | plain text (code, logs, notes) | `a6a7b85fcea1` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Flagship_Sub.csv` | plain text | `a6a7b85fcea1` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Match_Sub.csv` | CSV | `4ebcf5558040` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Private Enrollments.csv` | CSV | `69bbb1dbc01f` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Private Expenditures.csv` | CSV | `44222f9441c8` |
@@ -4368,7 +4409,7 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Public Expenditures.csv` | CSV | `142ee5e11453` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Public Revenues.csv` | CSV | `1c3c4fee8081` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Revenues_Dictionary_Sub.csv` | CSV | `c5baaa095e60` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/State_Sub.csv` | plain text (code, logs, notes) | `9369b0574f91` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/State_Sub.csv` | plain text | `9369b0574f91` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/Dictionaries/Expenditures_Dictionary.csv` | CSV | `109332bb2f7f` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/Dictionaries/Revenues_Dictionary.csv` | CSV | `9f8ab64a25cc` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/ExtractTable/Expenditures_Table.xlsx` | unknown | `211316cb2fdc` |
@@ -4381,2906 +4422,2906 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Private Revenues.pdf` | PDF | `2e45137df3b5` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Public Enrollments.pdf` | PDF | `0797760f43ae` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Public Revenues.pdf` | PDF | `84c7462365d2` |
-| <span style="color:#E69F00">🟧 ≠</span> | `Data/Biennial1929/RevData_Cleaned.Rds` | binary (e.g. data files) | `08b998b76a6e` |
+| <span style="color:#E69F00">🟧 ≠</span> | `Data/Biennial1929/RevData_Cleaned.Rds` | binary | `08b998b76a6e` |
 | <span style="color:#666666">⬜ =</span> | `Data/BlueBooks/Blue_Books_Crosswalk.csv` | CSV | `299daf81f5ab` |
 | <span style="color:#666666">⬜ =</span> | `Data/BlueBooks/Blue_Books_Master.csv` | CSV | `cce4f1433401` |
-| <span style="color:#666666">⬜ =</span> | `Data/CPI.csv` | plain text (code, logs, notes) | `5f3b79656641` |
+| <span style="color:#666666">⬜ =</span> | `Data/CPI.csv` | plain text | `5f3b79656641` |
 | <span style="color:#666666">⬜ =</span> | `Data/Crosswalks/FICE_to_UnitID.csv` | CSV | `fabf7a38f16e` |
-| <span style="color:#E69F00">🟧 ≠</span> | `Data/HEGIS_Cleaned.Rds` | binary (e.g. data files) | `644d1387e6a5` |
+| <span style="color:#E69F00">🟧 ≠</span> | `Data/HEGIS_Cleaned.Rds` | binary | `644d1387e6a5` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1969.csv` | CSV | `c5ff241b72e9` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1970.csv` | CSV | `4e79e863fad4` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1972.csv` | CSV | `63692430583f` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1975.csv` | CSV | `8c9e02c291be` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1978.csv` | CSV | `4947a295781d` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1981.csv` | CSV | `3f7f222ebdca` |
-| <span style="color:#E69F00">🟧 ≠</span> | `Data/IPEDS/IPEDS_Panel.Rds` | binary (e.g. data files) | `bb6f92c2d1dd` |
+| <span style="color:#E69F00">🟧 ≠</span> | `Data/IPEDS/IPEDS_Panel.Rds` | binary | `bb6f92c2d1dd` |
 | <span style="color:#666666">⬜ =</span> | `Data/IPEDS/Raw.zip` | unknown | `c00994cf29b8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2000d.html` | text/html | `f83751b307ff` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2000d.Rds` | binary (e.g. data files) | `4867d0570382` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2000d.Rds` | binary | `4867d0570382` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2001d1.html` | text/html | `100475af3f77` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2001d1.Rds` | binary (e.g. data files) | `86ff36021c33` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2001d1.Rds` | binary | `86ff36021c33` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2001d2.html` | text/html | `bd6856f77ec4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2001d2.Rds` | binary (e.g. data files) | `2e1fc877e50e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ef2001d2.Rds` | binary | `2e1fc877e50e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2002.html` | text/html | `00bb9f76ed16` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2002.Rds` | binary (e.g. data files) | `961326f3f2e9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2002.Rds` | binary | `961326f3f2e9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2003.html` | text/html | `9087a00025c5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2003.Rds` | binary (e.g. data files) | `c9dcda7c6fd5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2004.Rds` | binary (e.g. data files) | `3d9e56841ac8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2003.Rds` | binary | `c9dcda7c6fd5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2004.Rds` | binary | `3d9e56841ac8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2004.xlsx` | unknown | `b6a882adaaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2005.Rds` | binary (e.g. data files) | `d30761923f0a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2005.Rds` | binary | `d30761923f0a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2005.xlsx` | unknown | `8852c12e4e16` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2006.Rds` | binary (e.g. data files) | `976b45898047` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2006.Rds` | binary | `976b45898047` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2006.xlsx` | unknown | `341f083520fb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2007.Rds` | binary (e.g. data files) | `9d3d2b5f42d3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2007.Rds` | binary | `9d3d2b5f42d3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2007.xlsx` | unknown | `45530b094cc0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2008.Rds` | binary (e.g. data files) | `b60557d8ec02` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2008.Rds` | binary | `b60557d8ec02` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2008.xlsx` | unknown | `385c78c65fe3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2009.Rds` | binary (e.g. data files) | `81cdff9f89ba` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2009.Rds` | binary | `81cdff9f89ba` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2009.xls` | application/vnd.ms-excel | `b32f951f0818` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2010.Rds` | binary (e.g. data files) | `1619d2ae446a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2010.Rds` | binary | `1619d2ae446a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2010.xls` | application/vnd.ms-excel | `a4b919258ace` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2011.Rds` | binary (e.g. data files) | `49e55971e397` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2011.Rds` | binary | `49e55971e397` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2011.xls` | application/vnd.ms-excel | `ff974e69fb59` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2012.Rds` | binary (e.g. data files) | `ebeb5fb429f6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2012.Rds` | binary | `ebeb5fb429f6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2012.xls` | application/vnd.ms-excel | `55fc40d27983` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2013.Rds` | binary (e.g. data files) | `245a2c107f4c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2013.Rds` | binary | `245a2c107f4c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2013.xlsx` | unknown | `be9887d3eb78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2014.Rds` | binary (e.g. data files) | `16b7d7e8dfd1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2014.Rds` | binary | `16b7d7e8dfd1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2014.xlsx` | unknown | `1c182c7a399f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2015.Rds` | binary (e.g. data files) | `d091bb147306` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2015.Rds` | binary | `d091bb147306` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2015.xlsx` | unknown | `379989cb5401` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2016.Rds` | binary (e.g. data files) | `5f8026a6ac1f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2016.Rds` | binary | `5f8026a6ac1f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2016.xlsx` | unknown | `c875c71ad968` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2017.Rds` | binary (e.g. data files) | `db8c6a479d2f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2017.Rds` | binary | `db8c6a479d2f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2017.xlsx` | unknown | `8b89adf36ecc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2018.Rds` | binary (e.g. data files) | `2eac8f7224f2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2018.Rds` | binary | `2eac8f7224f2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2018.xlsx` | unknown | `b22be5ff9a6e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2019.Rds` | binary (e.g. data files) | `add646a71561` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2019.Rds` | binary | `add646a71561` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2019.xlsx` | unknown | `7cfc41fdfc16` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2020.Rds` | binary (e.g. data files) | `6a35d93cc434` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2020.Rds` | binary | `6a35d93cc434` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2020.xlsx` | unknown | `df7f35d62292` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2020_dist.Rds` | binary (e.g. data files) | `451da82567e5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2020_dist.Rds` | binary | `451da82567e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2020_dist.xlsx` | unknown | `a8b5a4a1dc5a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2021.Rds` | binary (e.g. data files) | `33747e055357` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2021.Rds` | binary | `33747e055357` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2021.xlsx` | unknown | `071d96f4d9c1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2021_dist.Rds` | binary (e.g. data files) | `e54dddb61cdf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2021_dist.Rds` | binary | `e54dddb61cdf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2021_dist.xlsx` | unknown | `4611c0365493` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2022.Rds` | binary (e.g. data files) | `b48205bb2f7e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2022.Rds` | binary | `b48205bb2f7e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2022.xlsx` | unknown | `fd95aef09f0b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2022_dist.Rds` | binary (e.g. data files) | `6f69ec844bbe` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2022_dist.Rds` | binary | `6f69ec844bbe` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2022_dist.xlsx` | unknown | `cbe08533ecfe` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023.Rds` | binary (e.g. data files) | `74bdb63c3484` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023.Rds` | binary | `74bdb63c3484` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023.xlsx` | unknown | `ab77d1b8c706` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023_dist.Rds` | binary (e.g. data files) | `7e93839f6fb4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023_dist.Rds` | binary | `7e93839f6fb4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023_dist.xlsx` | unknown | `41693cf7cb81` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023_hs.Rds` | binary (e.g. data files) | `4ef17b4079fa` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023_hs.Rds` | binary | `4ef17b4079fa` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2023_hs.xlsx` | unknown | `58ec8d948c55` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024.Rds` | binary (e.g. data files) | `b38dcf933401` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024.Rds` | binary | `b38dcf933401` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024.xlsx` | unknown | `fcdb07a7b376` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/EFFY2024_dict.xlsx` | unknown | `e455193c4751` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024_dist.Rds` | binary (e.g. data files) | `27b4b5829f26` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024_dist.Rds` | binary | `27b4b5829f26` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024_dist.xlsx` | unknown | `cd36a461b9a7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/EFFY2024_dist_dict.xlsx` | unknown | `d24f68246da9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024_hs.Rds` | binary (e.g. data files) | `61b28c9e030c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024_hs.Rds` | binary | `61b28c9e030c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/effy2024_hs.xlsx` | unknown | `8b10b4e02874` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/EFFY2024_HS_dict.xlsx` | unknown | `b2258735d55c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2002.html` | text/html | `e684423088ec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2002.Rds` | binary (e.g. data files) | `794eb6aa2437` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2002.Rds` | binary | `794eb6aa2437` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2003.html` | text/html | `9f92883338c4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2003.Rds` | binary (e.g. data files) | `9f3eeb2ea954` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2004.Rds` | binary (e.g. data files) | `0f5d9df5d464` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2003.Rds` | binary | `9f3eeb2ea954` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2004.Rds` | binary | `0f5d9df5d464` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2004.xlsx` | unknown | `d5e89ecd0443` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2005.Rds` | binary (e.g. data files) | `0513d88e232f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2005.Rds` | binary | `0513d88e232f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2005.xlsx` | unknown | `acbb544a92f1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2006.Rds` | binary (e.g. data files) | `9bf5560b2b81` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2006.Rds` | binary | `9bf5560b2b81` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2006.xlsx` | unknown | `63149fbbea95` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2007.Rds` | binary (e.g. data files) | `fa6e10288f0d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2007.Rds` | binary | `fa6e10288f0d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2007.xlsx` | unknown | `264ef8b21c26` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2008.Rds` | binary (e.g. data files) | `1760fa7dbf8c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2008.Rds` | binary | `1760fa7dbf8c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2008.xlsx` | unknown | `a84af58a6b4d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2009.Rds` | binary (e.g. data files) | `0c36524bce93` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2009.Rds` | binary | `0c36524bce93` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2009.xls` | application/vnd.ms-excel | `f30152dd3017` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2010.Rds` | binary (e.g. data files) | `f6b12176664b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2010.Rds` | binary | `f6b12176664b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2010.xls` | application/vnd.ms-excel | `6cdf6c91c5e7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2011.Rds` | binary (e.g. data files) | `ccd9f30f5ef5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2011.Rds` | binary | `ccd9f30f5ef5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2011.xls` | application/vnd.ms-excel | `332cc593421c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2012.Rds` | binary (e.g. data files) | `b3f1789da35f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2012.Rds` | binary | `b3f1789da35f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2012.xls` | application/vnd.ms-excel | `2d06dcd6cb8d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2013.Rds` | binary (e.g. data files) | `880b3df00822` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2013.Rds` | binary | `880b3df00822` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2013.xlsx` | unknown | `7e89c9c4f5e4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2014.Rds` | binary (e.g. data files) | `5aeed0b0384a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2014.Rds` | binary | `5aeed0b0384a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2014.xlsx` | unknown | `8770f9712765` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2015.Rds` | binary (e.g. data files) | `f6d052a3cf49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2015.Rds` | binary | `f6d052a3cf49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2015.xlsx` | unknown | `2a21b5b25a37` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2016.Rds` | binary (e.g. data files) | `b7921954f08d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2016.Rds` | binary | `b7921954f08d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2016.xlsx` | unknown | `c73b3af577d6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2017.Rds` | binary (e.g. data files) | `e9b0d10fa5db` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2017.Rds` | binary | `e9b0d10fa5db` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2017.xlsx` | unknown | `9e4effa3f52f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2018.Rds` | binary (e.g. data files) | `6367f5f514db` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2018.Rds` | binary | `6367f5f514db` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2018.xlsx` | unknown | `d18fbd1acb3e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2019.Rds` | binary (e.g. data files) | `90a21889ccca` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2019.Rds` | binary | `90a21889ccca` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2019.xlsx` | unknown | `ff6c54c60052` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2020.Rds` | binary (e.g. data files) | `c4d077c80b0b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2020.Rds` | binary | `c4d077c80b0b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2020.xlsx` | unknown | `2e93e2ba5834` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2021.Rds` | binary (e.g. data files) | `1c33f2a2ec68` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2021.Rds` | binary | `1c33f2a2ec68` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2021.xlsx` | unknown | `2b3fc2da8c92` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2022.Rds` | binary (e.g. data files) | `72031afd62d5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2022.Rds` | binary | `72031afd62d5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2022.xlsx` | unknown | `66f1387d4e1f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2023.Rds` | binary (e.g. data files) | `74a73f43717e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2023.Rds` | binary | `74a73f43717e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2023.xlsx` | unknown | `50388f168b64` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2024.Rds` | binary (e.g. data files) | `39b7acb53516` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2024.Rds` | binary | `39b7acb53516` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/efia2024.xlsx` | unknown | `6811cc3157e8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/EFIA2024_dict.xlsx` | unknown | `89c6aa2195c5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/Flags2024_dict.xlsx` | unknown | `4adc800b38b2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic9798_e.html` | text/html | `d974fde943b9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic9798_e.Rds` | binary (e.g. data files) | `18fedaabc405` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic9798_e.Rds` | binary | `18fedaabc405` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic98_e.html` | text/html | `ad0b86021127` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic98_e.Rds` | binary (e.g. data files) | `0ce348675fa7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic98_e.Rds` | binary | `0ce348675fa7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic99_e.html` | text/html | `633be8cdedd2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic99_e.Rds` | binary (e.g. data files) | `44f01de30137` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2014.Rds` | binary (e.g. data files) | `3fbe2dede1a9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/12-Month Enrollment/ic99_e.Rds` | binary | `44f01de30137` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2014.Rds` | binary | `3fbe2dede1a9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2014.xlsx` | unknown | `d0554d95a671` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2015.Rds` | binary (e.g. data files) | `f04f9900ecc2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2015.Rds` | binary | `f04f9900ecc2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2015.xlsx` | unknown | `82109a26552e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2016.Rds` | binary (e.g. data files) | `0d754ea6b8f9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2016.Rds` | binary | `0d754ea6b8f9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2016.xlsx` | unknown | `858aa5838600` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2017.Rds` | binary (e.g. data files) | `d6b636cbf763` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2017.Rds` | binary | `d6b636cbf763` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2017.xlsx` | unknown | `4542ce57da9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2018.Rds` | binary (e.g. data files) | `c909debc9786` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2018.Rds` | binary | `c909debc9786` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2018.xlsx` | unknown | `a4d008059976` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2019.Rds` | binary (e.g. data files) | `e53f74d9d0fa` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2019.Rds` | binary | `e53f74d9d0fa` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2019.xlsx` | unknown | `9a0e0ba3e398` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2020.Rds` | binary (e.g. data files) | `f42b193e60e0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2020.Rds` | binary | `f42b193e60e0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2020.xlsx` | unknown | `4bab14a2f9a7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2021.Rds` | binary (e.g. data files) | `3fe477a28066` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2021.Rds` | binary | `3fe477a28066` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2021.xlsx` | unknown | `faebb5a70acd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2022.Rds` | binary (e.g. data files) | `be9745119365` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2022.Rds` | binary | `be9745119365` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2022.xlsx` | unknown | `c1e607f3380b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2023.Rds` | binary (e.g. data files) | `2d97fb2eab80` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2023.Rds` | binary | `2d97fb2eab80` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2023.xlsx` | unknown | `492ab6f29ba3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2024.Rds` | binary (e.g. data files) | `e2c9ac8072b3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2024.Rds` | binary | `e2c9ac8072b3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/al2024.xlsx` | unknown | `587f9d6c513b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Academic Libraries/flags2024.xlsx` | unknown | `6d4425a47a00` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2014.Rds` | binary (e.g. data files) | `377e8029add7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2014.Rds` | binary | `377e8029add7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2014.xlsx` | unknown | `851fa1762db8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2015.Rds` | binary (e.g. data files) | `920a4568a448` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2015.Rds` | binary | `920a4568a448` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2015.xlsx` | unknown | `5cfd32ec08e9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2016.Rds` | binary (e.g. data files) | `80b187be1730` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2016.Rds` | binary | `80b187be1730` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2016.xlsx` | unknown | `af730a73825c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2017.Rds` | binary (e.g. data files) | `f75f3176b4cf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2017.Rds` | binary | `f75f3176b4cf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2017.xlsx` | unknown | `a1eb118bd3cf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2018.Rds` | binary (e.g. data files) | `02ca2b6cc05c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2018.Rds` | binary | `02ca2b6cc05c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2018.xlsx` | unknown | `c98fe6488ca8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2019.Rds` | binary (e.g. data files) | `7da35646e23c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2019.Rds` | binary | `7da35646e23c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2019.xlsx` | unknown | `34f90efa3d36` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2020.Rds` | binary (e.g. data files) | `6fd3a53e0377` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2020.Rds` | binary | `6fd3a53e0377` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2020.xlsx` | unknown | `f1a0c4d7b8b1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2021.Rds` | binary (e.g. data files) | `e339f4f3f499` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2021.Rds` | binary | `e339f4f3f499` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2021.xlsx` | unknown | `a5566b06e4b5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2022.Rds` | binary (e.g. data files) | `3fb013c95f64` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2022.Rds` | binary | `3fb013c95f64` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2022.xlsx` | unknown | `95279fb8db30` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2023.Rds` | binary (e.g. data files) | `a0d392fcf8b8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2023.Rds` | binary | `a0d392fcf8b8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2023.xlsx` | unknown | `680f65e76d3d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2024.Rds` | binary (e.g. data files) | `4c4a302f959b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2024.Rds` | binary | `4c4a302f959b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/adm2024.xlsx` | unknown | `7ef9c0a2c1c0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2001.html` | text/html | `aa35329d7da9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2001.Rds` | binary (e.g. data files) | `f5a595e93194` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2001.Rds` | binary | `f5a595e93194` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2002.html` | text/html | `a1cb6b8ae1f9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2002.Rds` | binary (e.g. data files) | `11ffb8f75c1c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2002.Rds` | binary | `11ffb8f75c1c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2003.html` | text/html | `7078d3b3c567` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2003.Rds` | binary (e.g. data files) | `6ce4465f8e74` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2004.Rds` | binary (e.g. data files) | `56738d027191` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2003.Rds` | binary | `6ce4465f8e74` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2004.Rds` | binary | `56738d027191` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2004.xlsx` | unknown | `e5ece396b037` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2005.Rds` | binary (e.g. data files) | `dd2dbd8b5e80` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2005.Rds` | binary | `dd2dbd8b5e80` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2005.xlsx` | unknown | `86815e4af7d6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2006.Rds` | binary (e.g. data files) | `f266a94f53a1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2006.Rds` | binary | `f266a94f53a1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2006.xlsx` | unknown | `70c0204592dd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2007.Rds` | binary (e.g. data files) | `2549d4ac7cb4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2007.Rds` | binary | `2549d4ac7cb4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2007.xlsx` | unknown | `058e380eeab8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2008.Rds` | binary (e.g. data files) | `e8909ae8f837` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2008.Rds` | binary | `e8909ae8f837` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2008.xlsx` | unknown | `675423cf1a13` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2009.Rds` | binary (e.g. data files) | `6dac48a4b3fe` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2009.Rds` | binary | `6dac48a4b3fe` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2009.xls` | application/vnd.ms-excel | `a92f8e5b7a5e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2010.Rds` | binary (e.g. data files) | `6a9d5bf257f2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2010.Rds` | binary | `6a9d5bf257f2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2010.xls` | application/vnd.ms-excel | `f922c6ccf78a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2011.Rds` | binary (e.g. data files) | `6497dacd6fb5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2011.Rds` | binary | `6497dacd6fb5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2011.xls` | application/vnd.ms-excel | `edb62bf8ef6e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2012.Rds` | binary (e.g. data files) | `5f7da128c31e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2012.Rds` | binary | `5f7da128c31e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2012.xls` | application/vnd.ms-excel | `08bcf3b25c59` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2013.Rds` | binary (e.g. data files) | `ceac16456843` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2013.Rds` | binary | `ceac16456843` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Admissions and Test Scores/ic2013.xlsx` | unknown | `6a2a4c86e5f8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980_4ormore_2dig.html` | text/html | `6c2ef542c184` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980_4ormore_2dig.Rds` | binary (e.g. data files) | `07fe96b1c745` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980_4ormore_2dig.Rds` | binary | `07fe96b1c745` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980_4ormore_cip.html` | text/html | `d815dc90af78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980_4ormore_cip.Rds` | binary (e.g. data files) | `3aae91258227` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980_4ormore_cip.Rds` | binary | `3aae91258227` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980subba_2dig.html` | text/html | `b7cd4745bfa2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980subba_2dig.Rds` | binary (e.g. data files) | `256d4af931ea` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980subba_2dig.Rds` | binary | `256d4af931ea` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980subba_cip.html` | text/html | `a0021449f45e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980subba_cip.Rds` | binary (e.g. data files) | `4e83836b622f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1980subba_cip.Rds` | binary | `4e83836b622f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1984_a2dig.html` | text/html | `3185c9f37e64` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1984_a2dig.Rds` | binary (e.g. data files) | `0d7782f2ab2c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1984_a2dig.Rds` | binary | `0d7782f2ab2c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1984_cip.html` | text/html | `8db28eeca67c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1984_cip.Rds` | binary (e.g. data files) | `f2c904e6b2c8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1984_cip.Rds` | binary | `f2c904e6b2c8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1985_cip.html` | text/html | `7677dd723d81` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1985_cip.Rds` | binary (e.g. data files) | `c8849b44c2a7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1985_cip.Rds` | binary | `c8849b44c2a7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1985_ic.html` | text/html | `8f72af162fa2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1985_re.html` | text/html | `b6ee45b41935` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1985_re.Rds` | binary (e.g. data files) | `ca175ccdad96` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1985_re.Rds` | binary | `ca175ccdad96` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1986_a2dig.html` | text/html | `c313c9d85f29` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1986_a2dig.Rds` | binary (e.g. data files) | `18d5f7a94da5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1986_a2dig.Rds` | binary | `18d5f7a94da5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1986_cip.html` | text/html | `c5b2004e7df7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1986_cip.Rds` | binary (e.g. data files) | `0f458d0d2757` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1986_cip.Rds` | binary | `0f458d0d2757` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1987_cip.html` | text/html | `e9a0d6c5c8d0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1987_cip.Rds` | binary (e.g. data files) | `612cc135d521` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1987_cip.Rds` | binary | `612cc135d521` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1987_ic.html` | text/html | `b0f99ee0cfa8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1987_re.html` | text/html | `82b6b275fa5f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1987_re.Rds` | binary (e.g. data files) | `5332f959053d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1987_re.Rds` | binary | `5332f959053d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1988_a2dig.html` | text/html | `0f16e715119a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1988_a2dig.Rds` | binary (e.g. data files) | `b84c55f27d6f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1988_a2dig.Rds` | binary | `b84c55f27d6f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1988_cip.html` | text/html | `a9a0e47dfc63` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1988_cip.Rds` | binary (e.g. data files) | `51a8fd455f37` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1988_cip.Rds` | binary | `51a8fd455f37` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1988_ic.html` | text/html | `5ce850211445` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1989_cip.html` | text/html | `10d2c168c6b2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1989_cip.Rds` | binary (e.g. data files) | `9b30570a01ee` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1989_cip.Rds` | binary | `9b30570a01ee` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1989_ic.html` | text/html | `5c1fa3346f2a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1989_re.html` | text/html | `eb52e23ebea9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1989_re.Rds` | binary (e.g. data files) | `5b8bf118edf9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1989_re.Rds` | binary | `5b8bf118edf9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_cip.html` | text/html | `fbee0de0d7aa` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_cip.Rds` | binary (e.g. data files) | `17eb57117d9f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_cip.Rds` | binary | `17eb57117d9f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_hdr.html` | text/html | `7a5a12fc0c37` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_hdr.Rds` | binary (e.g. data files) | `cbb49b26a137` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_hdr.Rds` | binary | `cbb49b26a137` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_re.html` | text/html | `f5201b256b2e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_re.Rds` | binary (e.g. data files) | `c29e6378dc35` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1991_re.Rds` | binary | `c29e6378dc35` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1992_cip.html` | text/html | `0e443d68a1b1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1992_cip.Rds` | binary (e.g. data files) | `5ab1865d093e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1992_cip.Rds` | binary | `5ab1865d093e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1992_ic.html` | text/html | `b56b7450479d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1992_re.html` | text/html | `82ad799dbcf0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1992_re.Rds` | binary (e.g. data files) | `0b7f441b32ec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1992_re.Rds` | binary | `0b7f441b32ec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1993_cip.html` | text/html | `fb14ab5814a9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1993_cip.Rds` | binary (e.g. data files) | `59d090396063` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1993_cip.Rds` | binary | `59d090396063` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1993_ic.html` | text/html | `8c7fab3a9685` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1993_re.html` | text/html | `cbd282aeb741` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1993_re.Rds` | binary (e.g. data files) | `4f082a7f9662` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1993_re.Rds` | binary | `4f082a7f9662` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1994_cip.html` | text/html | `586e6176d77b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1994_cip.Rds` | binary (e.g. data files) | `4fd1414be3fe` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1994_cip.Rds` | binary | `4fd1414be3fe` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1994_ic.html` | text/html | `7dfc0c68fa28` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1994_re.html` | text/html | `7adda85291ad` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1994_re.Rds` | binary (e.g. data files) | `231bd9824377` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c1994_re.Rds` | binary | `231bd9824377` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2000_a.html` | text/html | `60b96046a118` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2000_a.Rds` | binary (e.g. data files) | `99343f7e07c1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2000_a.Rds` | binary | `99343f7e07c1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2000_a2dig.html` | text/html | `8be836607129` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2000_a2dig.Rds` | binary (e.g. data files) | `111df4b9dcab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2000_a2dig.Rds` | binary | `111df4b9dcab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2001_a.html` | text/html | `d70b5d776190` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2001_a.Rds` | binary (e.g. data files) | `29facc5e2986` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2001_a.Rds` | binary | `29facc5e2986` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2001_a2dig.html` | text/html | `370cd41a9104` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2001_a2dig.Rds` | binary (e.g. data files) | `82547adaa535` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2002_a.Rds` | binary (e.g. data files) | `e983a7749450` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2001_a2dig.Rds` | binary | `82547adaa535` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2002_a.Rds` | binary | `e983a7749450` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2002_a.xls` | application/vnd.ms-excel | `3ba7d818d558` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2003_a.html` | text/html | `0f8584fd241a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2003_a.Rds` | binary (e.g. data files) | `5079505aa235` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2004_a.Rds` | binary (e.g. data files) | `ea61afbed803` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2003_a.Rds` | binary | `5079505aa235` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2004_a.Rds` | binary | `ea61afbed803` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2004_a.xlsx` | unknown | `a04fa4de6e98` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2005_a.Rds` | binary (e.g. data files) | `f962666bb37f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2005_a.Rds` | binary | `f962666bb37f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2005_a.xlsx` | unknown | `7f0afbf889a3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2006_a.Rds` | binary (e.g. data files) | `220b50479872` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2006_a.Rds` | binary | `220b50479872` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2006_a.xlsx` | unknown | `1bdd3e83a4f9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2007_a.Rds` | binary (e.g. data files) | `3efb01b2c37d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2007_a.Rds` | binary | `3efb01b2c37d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2007_a.xlsx` | unknown | `48d6617193ef` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2008_a.Rds` | binary (e.g. data files) | `3b2fd1f9e376` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2008_a.Rds` | binary | `3b2fd1f9e376` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2008_a.xlsx` | unknown | `b4387b8150f1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2009_a.Rds` | binary (e.g. data files) | `5f156f7527b7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2009_a.Rds` | binary | `5f156f7527b7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2009_a.xls` | application/vnd.ms-excel | `1a047bae3dd0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2010_a.Rds` | binary (e.g. data files) | `f209f186b62f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2010_a.Rds` | binary | `f209f186b62f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2010_a.xls` | application/vnd.ms-excel | `8941d5a00afb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2011_a.Rds` | binary (e.g. data files) | `f7e9f6dfb80f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2011_a.Rds` | binary | `f7e9f6dfb80f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2011_a.xls` | application/vnd.ms-excel | `86e3056c6f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_a.Rds` | binary (e.g. data files) | `1f7749c78616` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_a.Rds` | binary | `1f7749c78616` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_a.xls` | application/vnd.ms-excel | `efcdac808642` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_b.Rds` | binary (e.g. data files) | `cc670685885b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_b.Rds` | binary | `cc670685885b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_b.xls` | application/vnd.ms-excel | `622121fe22ed` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_c.Rds` | binary (e.g. data files) | `565a2f65b4b6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_c.Rds` | binary | `565a2f65b4b6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2012_c.xls` | application/vnd.ms-excel | `38f8b85b1244` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_a.Rds` | binary (e.g. data files) | `dedb3287b5cb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_a.Rds` | binary | `dedb3287b5cb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_a.xlsx` | unknown | `89da636de6c2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_b.Rds` | binary (e.g. data files) | `508aa71ce658` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_b.Rds` | binary | `508aa71ce658` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_b.xlsx` | unknown | `f63cf9e91f2a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_c.Rds` | binary (e.g. data files) | `6c4dadc74e44` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_c.Rds` | binary | `6c4dadc74e44` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013_c.xlsx` | unknown | `e68479906be2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013dep.Rds` | binary (e.g. data files) | `4548a89d984a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013dep.Rds` | binary | `4548a89d984a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2013dep.xlsx` | unknown | `483bfed8e130` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_a.Rds` | binary (e.g. data files) | `9b00d302e722` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_a.Rds` | binary | `9b00d302e722` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_a.xlsx` | unknown | `7e05d672bc12` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_b.Rds` | binary (e.g. data files) | `8361842caa4c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_b.Rds` | binary | `8361842caa4c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_b.xlsx` | unknown | `251e89c43e57` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_c.Rds` | binary (e.g. data files) | `6a8acf686afc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_c.Rds` | binary | `6a8acf686afc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014_c.xlsx` | unknown | `abf054487a5b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014dep.Rds` | binary (e.g. data files) | `5b8a1450b5a7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014dep.Rds` | binary | `5b8a1450b5a7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2014dep.xlsx` | unknown | `fc3438f46a49` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_a.Rds` | binary (e.g. data files) | `5dd9dde26e5c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_a.Rds` | binary | `5dd9dde26e5c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_a.xlsx` | unknown | `49a5c1812f7c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_b.Rds` | binary (e.g. data files) | `fdfc22b5aa2a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_b.Rds` | binary | `fdfc22b5aa2a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_b.xlsx` | unknown | `03ccb0522be9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_c.Rds` | binary (e.g. data files) | `6372eae1a2d3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_c.Rds` | binary | `6372eae1a2d3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015_c.xlsx` | unknown | `908b66adf911` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015dep.Rds` | binary (e.g. data files) | `6da69df15d62` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015dep.Rds` | binary | `6da69df15d62` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2015dep.xlsx` | unknown | `f4639d2a1e76` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_a.Rds` | binary (e.g. data files) | `947a09b23d3d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_a.Rds` | binary | `947a09b23d3d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_a.xlsx` | unknown | `46f1cf37caec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_b.Rds` | binary (e.g. data files) | `a651a06b0741` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_b.Rds` | binary | `a651a06b0741` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_b.xlsx` | unknown | `5ac4556c4be0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_c.Rds` | binary (e.g. data files) | `968b96716845` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_c.Rds` | binary | `968b96716845` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016_c.xlsx` | unknown | `0a0b775f2782` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016dep.Rds` | binary (e.g. data files) | `5857318aefa4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016dep.Rds` | binary | `5857318aefa4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2016dep.xlsx` | unknown | `d0519c62cef6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_a.Rds` | binary (e.g. data files) | `8a8254fae26b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_a.Rds` | binary | `8a8254fae26b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_a.xlsx` | unknown | `088e813a039c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_b.Rds` | binary (e.g. data files) | `4ffd072c94fa` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_b.Rds` | binary | `4ffd072c94fa` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_b.xlsx` | unknown | `08563c0d297d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_c.Rds` | binary (e.g. data files) | `73fd01318998` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_c.Rds` | binary | `73fd01318998` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017_c.xlsx` | unknown | `df79d7f78f97` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017dep.Rds` | binary (e.g. data files) | `25692f303510` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017dep.Rds` | binary | `25692f303510` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2017dep.xlsx` | unknown | `2a0f0d22d9ac` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_a.Rds` | binary (e.g. data files) | `14767c6ea899` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_a.Rds` | binary | `14767c6ea899` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_a.xlsx` | unknown | `035884e014c9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_b.Rds` | binary (e.g. data files) | `69b972ccc2a0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_b.Rds` | binary | `69b972ccc2a0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_b.xlsx` | unknown | `8e01c6a1faab` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_c.Rds` | binary (e.g. data files) | `f10cafab6f87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_c.Rds` | binary | `f10cafab6f87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018_c.xlsx` | unknown | `ba220b2beacc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018dep.Rds` | binary (e.g. data files) | `34c04abdd204` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018dep.Rds` | binary | `34c04abdd204` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2018dep.xlsx` | unknown | `0ccbdd9e8fd9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_a.Rds` | binary (e.g. data files) | `90c6959bb6bc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_a.Rds` | binary | `90c6959bb6bc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_a.xlsx` | unknown | `358ada0dd9b4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_b.Rds` | binary (e.g. data files) | `00c3463ba62e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_b.Rds` | binary | `00c3463ba62e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_b.xlsx` | unknown | `51aa38e966ff` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_c.Rds` | binary (e.g. data files) | `f72a06355669` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_c.Rds` | binary | `f72a06355669` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019_c.xlsx` | unknown | `8e29e806f8d1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019dep.Rds` | binary (e.g. data files) | `ac0965a81654` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019dep.Rds` | binary | `ac0965a81654` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2019dep.xlsx` | unknown | `3a9514621b6c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_a.Rds` | binary (e.g. data files) | `93b3ddb925c1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_a.Rds` | binary | `93b3ddb925c1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_a.xlsx` | unknown | `f3b466e3cc17` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_b.Rds` | binary (e.g. data files) | `7feabaab6c04` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_b.Rds` | binary | `7feabaab6c04` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_b.xlsx` | unknown | `7bbda43bc49f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_c.Rds` | binary (e.g. data files) | `c5b78269a535` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_c.Rds` | binary | `c5b78269a535` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020_c.xlsx` | unknown | `a0041b783841` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020dep.Rds` | binary (e.g. data files) | `ff9f5658036e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020dep.Rds` | binary | `ff9f5658036e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2020dep.xlsx` | unknown | `a938dafe8b73` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_a.Rds` | binary (e.g. data files) | `046756cdb1b3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_a.Rds` | binary | `046756cdb1b3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_a.xlsx` | unknown | `bc02c71e58ff` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_b.Rds` | binary (e.g. data files) | `6e7737e638eb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_b.Rds` | binary | `6e7737e638eb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_b.xlsx` | unknown | `02b04bfd93a3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_c.Rds` | binary (e.g. data files) | `003d16b9936b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_c.Rds` | binary | `003d16b9936b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021_c.xlsx` | unknown | `30434cb6d452` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021dep.Rds` | binary (e.g. data files) | `f689180272f0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021dep.Rds` | binary | `f689180272f0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2021dep.xlsx` | unknown | `eef370232d2b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_a.Rds` | binary (e.g. data files) | `221175343c2c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_a.Rds` | binary | `221175343c2c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_a.xlsx` | unknown | `f6ace449df95` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_b.Rds` | binary (e.g. data files) | `5590c107349b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_b.Rds` | binary | `5590c107349b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_b.xlsx` | unknown | `57ea1c27f0e6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_c.Rds` | binary (e.g. data files) | `cba053353797` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_c.Rds` | binary | `cba053353797` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022_c.xlsx` | unknown | `a72058c6af6c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022dep.Rds` | binary (e.g. data files) | `4a5a803a5a5e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022dep.Rds` | binary | `4a5a803a5a5e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2022dep.xlsx` | unknown | `010f97000244` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_a.Rds` | binary (e.g. data files) | `11fee5cae41d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_a.Rds` | binary | `11fee5cae41d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_a.xlsx` | unknown | `99ab289a9494` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_b.Rds` | binary (e.g. data files) | `0927958af52d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_b.Rds` | binary | `0927958af52d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_b.xlsx` | unknown | `ae572684d1f4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_c.Rds` | binary (e.g. data files) | `bfd504a21d42` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_c.Rds` | binary | `bfd504a21d42` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023_c.xlsx` | unknown | `1b37c3d9f5a8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023dep.Rds` | binary (e.g. data files) | `4a5933ff41cf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023dep.Rds` | binary | `4a5933ff41cf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2023dep.xlsx` | unknown | `0bb5cd41dd1b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_a.Rds` | binary (e.g. data files) | `033fd54c60e1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_a.Rds` | binary | `033fd54c60e1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_a.xlsx` | unknown | `cafcab53eb35` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/C2024_a_dict.xlsx` | unknown | `d905e92cb395` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_b.Rds` | binary (e.g. data files) | `5f9890d18578` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_b.Rds` | binary | `5f9890d18578` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_b.xlsx` | unknown | `d2c597cbb50f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/C2024_b_dict.xlsx` | unknown | `027b200387b2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_c.Rds` | binary (e.g. data files) | `e2ac2768fe0c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_c.Rds` | binary | `e2ac2768fe0c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024_c.xlsx` | unknown | `eaccef8f51d1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/C2024_c_dict.xlsx` | unknown | `bb3078452c1c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024dep.Rds` | binary (e.g. data files) | `42dab50c9ad4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024dep.Rds` | binary | `42dab50c9ad4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c2024dep.xlsx` | unknown | `b39a7972c77b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/C2024dep_dict.xlsx` | unknown | `79c1f0cdc880` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990cip.html` | text/html | `cb9c7aec8338` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990cip.Rds` | binary (e.g. data files) | `16de96faef04` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990cip.Rds` | binary | `16de96faef04` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990hd.html` | text/html | `c5124d5be175` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990hd.Rds` | binary (e.g. data files) | `fe02d1ec0ed5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990hd.Rds` | binary | `fe02d1ec0ed5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990re.html` | text/html | `a5c5bd62675b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990re.Rds` | binary (e.g. data files) | `12591b0cfeae` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c8990re.Rds` | binary | `12591b0cfeae` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_a.html` | text/html | `53ff52731579` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_a.Rds` | binary (e.g. data files) | `aa7d393867d5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_a.Rds` | binary | `aa7d393867d5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_a2dig.html` | text/html | `d87902740d3f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_a2dig.Rds` | binary (e.g. data files) | `41eb26e6f3c5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_a2dig.Rds` | binary | `41eb26e6f3c5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_b.html` | text/html | `2f9147fa9232` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_b.Rds` | binary (e.g. data files) | `3eed45af8cac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_b.Rds` | binary | `3eed45af8cac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9495_ic.html` | text/html | `1c5eb558c64b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_a.html` | text/html | `8138fb6cdb44` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_a.Rds` | binary (e.g. data files) | `4a9b1fb667ee` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_a.Rds` | binary | `4a9b1fb667ee` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_a2dig.html` | text/html | `cdefd8a9c06f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_a2dig.Rds` | binary (e.g. data files) | `1bfb0e714c0d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_a2dig.Rds` | binary | `1bfb0e714c0d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_b.html` | text/html | `e1d076bcdf1a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_b.Rds` | binary (e.g. data files) | `c846467eb9b5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_b.Rds` | binary | `c846467eb9b5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9596_ic.html` | text/html | `a3a3efa54418` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_a.html` | text/html | `33cf09cbcc3d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_a.Rds` | binary (e.g. data files) | `5f6a2f962a5b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_a.Rds` | binary | `5f6a2f962a5b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_a2dig.html` | text/html | `a928f2b62f3c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_a2dig.Rds` | binary (e.g. data files) | `123f27845714` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_a2dig.Rds` | binary | `123f27845714` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_b.html` | text/html | `73c408be7fc8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_b.Rds` | binary (e.g. data files) | `e068bcadb6c4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_b.Rds` | binary | `e068bcadb6c4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_hdr.html` | text/html | `6b82a6d61720` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_hdr.Rds` | binary (e.g. data files) | `b023e47e6fa0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9697_hdr.Rds` | binary | `b023e47e6fa0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_a.html` | text/html | `a55287f1b671` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_a.Rds` | binary (e.g. data files) | `2d2874105f08` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_a.Rds` | binary | `2d2874105f08` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_a2dig.html` | text/html | `2c609d24d002` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_a2dig.Rds` | binary (e.g. data files) | `9686b690d4df` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_a2dig.Rds` | binary | `9686b690d4df` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_b.html` | text/html | `92ff49ff7b9e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_b.Rds` | binary (e.g. data files) | `9c75d67f8357` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_b.Rds` | binary | `9c75d67f8357` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_hd.html` | text/html | `194615b9108f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_hd.Rds` | binary (e.g. data files) | `9b18fe23d1d2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9798_hd.Rds` | binary | `9b18fe23d1d2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9899_a.html` | text/html | `90bcf5095bcc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9899_a.Rds` | binary (e.g. data files) | `6e5370a7b0df` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9899_a.Rds` | binary | `6e5370a7b0df` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9899_b.html` | text/html | `ff7491c8b5e9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9899_b.Rds` | binary (e.g. data files) | `5111fac5aba6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/c9899_b.Rds` | binary | `5111fac5aba6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Completions/Flags2024_dict.xlsx` | unknown | `4adc800b38b2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/cost1_2024.Rds` | binary (e.g. data files) | `4190975c44e0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/cost1_2024.Rds` | binary | `4190975c44e0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/COST1_2024.xlsx` | unknown | `4e1941b9e064` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/cost2_2024.Rds` | binary (e.g. data files) | `1abc0c22b1dc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/cost2_2024.Rds` | binary | `1abc0c22b1dc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/cost2_2024.xlsx` | unknown | `09950d7bf1bc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Cost/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2001.html` | text/html | `49180be8c189` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2001.Rds` | binary (e.g. data files) | `6c6f1e81438f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2001.Rds` | binary | `6c6f1e81438f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2002.html` | text/html | `adf87b443165` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2002.Rds` | binary (e.g. data files) | `a038580c1af8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2002.Rds` | binary | `a038580c1af8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2003.html` | text/html | `3d674df0b821` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2003.Rds` | binary (e.g. data files) | `1241672137c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2004.Rds` | binary (e.g. data files) | `cbfc047ee812` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2003.Rds` | binary | `1241672137c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2004.Rds` | binary | `cbfc047ee812` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2004.xlsx` | unknown | `240a1eb0ca1b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2005.Rds` | binary (e.g. data files) | `b9a5ce78eba0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2005.Rds` | binary | `b9a5ce78eba0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2005.xlsx` | unknown | `b1b83216ce1b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2006.Rds` | binary (e.g. data files) | `1f69bca07570` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2006.Rds` | binary | `1f69bca07570` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2006.xlsx` | unknown | `56843a28ec38` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2007.Rds` | binary (e.g. data files) | `731f7d3d9231` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2007.Rds` | binary | `731f7d3d9231` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2007.xlsx` | unknown | `442d7d27e066` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2008.Rds` | binary (e.g. data files) | `dcdb0847217b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2008.Rds` | binary | `dcdb0847217b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2008.xlsx` | unknown | `075792a71d92` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2009.Rds` | binary (e.g. data files) | `15b7e27d23a5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2009.Rds` | binary | `15b7e27d23a5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2009.xls` | application/vnd.ms-excel | `5ad9054773c0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2010.Rds` | binary (e.g. data files) | `de9e702d2c03` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2010.Rds` | binary | `de9e702d2c03` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2010.xls` | application/vnd.ms-excel | `179469b3cc80` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2011.Rds` | binary (e.g. data files) | `bad4ffaec995` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2011.Rds` | binary | `bad4ffaec995` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2011.xls` | application/vnd.ms-excel | `3ef0682bbfc8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2012.Rds` | binary (e.g. data files) | `ce97ce4ee0a0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2012.Rds` | binary | `ce97ce4ee0a0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2012.xlsx` | unknown | `30e189bdc3d3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2013.Rds` | binary (e.g. data files) | `bfb6878633a6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2013.Rds` | binary | `bfb6878633a6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2013.xlsx` | unknown | `6607873a298a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2014.Rds` | binary (e.g. data files) | `2012e353a813` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2014.Rds` | binary | `2012e353a813` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2014.xlsx` | unknown | `4d5eb4297c81` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2015.Rds` | binary (e.g. data files) | `29c7b11c08de` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2015.Rds` | binary | `29c7b11c08de` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2015.xlsx` | unknown | `31adbf984c25` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2016.Rds` | binary (e.g. data files) | `c92a9d4fbc54` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2016.Rds` | binary | `c92a9d4fbc54` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2016.xlsx` | unknown | `bc1a1e08bcea` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2017.Rds` | binary (e.g. data files) | `531298380474` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2017.Rds` | binary | `531298380474` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2017.xlsx` | unknown | `49741649d53a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2018.Rds` | binary (e.g. data files) | `281cfddc98c0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2018.Rds` | binary | `281cfddc98c0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2018.xlsx` | unknown | `141264d72815` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2019.Rds` | binary (e.g. data files) | `a96dc367aeff` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2019.Rds` | binary | `a96dc367aeff` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2019.xlsx` | unknown | `7c46e2125ca5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2020.Rds` | binary (e.g. data files) | `134c5cf68624` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2020.Rds` | binary | `134c5cf68624` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2020.xlsx` | unknown | `f090ec7df67b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2021.Rds` | binary (e.g. data files) | `f03f6b321e69` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2021.Rds` | binary | `f03f6b321e69` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2021.xlsx` | unknown | `e2400409ce4c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2022.Rds` | binary (e.g. data files) | `9b421e3a6117` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2022.Rds` | binary | `9b421e3a6117` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2022.xlsx` | unknown | `da833d5657eb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2023.Rds` | binary (e.g. data files) | `3c905431977f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2023.Rds` | binary | `3c905431977f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2023.xlsx` | unknown | `08a4ae6c4d88` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2024.Rds` | binary (e.g. data files) | `33cb39671c19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2024.Rds` | binary | `33cb39671c19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/eap2024.xlsx` | unknown | `19848b0f3b08` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Employees by Assigned Position/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1980_a.html` | text/html | `cef27cff2d65` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1980_a.Rds` | binary (e.g. data files) | `700d399be0e2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1980_a.Rds` | binary | `700d399be0e2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1980_acp.html` | text/html | `12f1b69e625a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1980_acp.Rds` | binary (e.g. data files) | `6d418c08a51e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1980_acp.Rds` | binary | `6d418c08a51e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1984.html` | text/html | `32db6970e883` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1984.Rds` | binary (e.g. data files) | `6880c7c10cab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1984.Rds` | binary | `6880c7c10cab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1985.html` | text/html | `cc23266851db` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1985.Rds` | binary (e.g. data files) | `4781989933a3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1985.Rds` | binary | `4781989933a3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_a.html` | text/html | `414ada606637` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_a.Rds` | binary (e.g. data files) | `a2bd1088fb56` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_a.Rds` | binary | `a2bd1088fb56` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_acp.html` | text/html | `4d97b549b402` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_acp.Rds` | binary (e.g. data files) | `8d57082cbdfa` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_acp.Rds` | binary | `8d57082cbdfa` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_c.html` | text/html | `86bac0fa93ac` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_c.Rds` | binary (e.g. data files) | `8bdef9d609b8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_c.Rds` | binary | `8bdef9d609b8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_d.html` | text/html | `36a7dea3bc4e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_d.Rds` | binary (e.g. data files) | `91bf50590016` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_d.Rds` | binary | `91bf50590016` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1986_ic.html` | text/html | `760cb8b3d3bb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_a.html` | text/html | `730d3d78d95b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_a.Rds` | binary (e.g. data files) | `f79377dbf673` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_a.Rds` | binary | `f79377dbf673` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_b.html` | text/html | `ec3923670c7c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_b.Rds` | binary (e.g. data files) | `d1081ed98cce` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_b.Rds` | binary | `d1081ed98cce` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_d.html` | text/html | `f9ef4a3c1447` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_d.Rds` | binary (e.g. data files) | `0bef6f051d3c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_d.Rds` | binary | `0bef6f051d3c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1987_ic.html` | text/html | `f74461a9614f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1988_a.html` | text/html | `d430dd503a10` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1988_a.Rds` | binary (e.g. data files) | `420a68828487` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1988_a.Rds` | binary | `420a68828487` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1988_c.html` | text/html | `6ef463e2d044` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1988_c.Rds` | binary (e.g. data files) | `bbe290628292` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1988_c.Rds` | binary | `bbe290628292` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1988_ic.html` | text/html | `68db272e7443` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1989_a.html` | text/html | `c6cd523e6076` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1989_a.Rds` | binary (e.g. data files) | `feef21ecca31` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1989_a.Rds` | binary | `feef21ecca31` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1989_ic.html` | text/html | `54d2b248ca5b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_a.html` | text/html | `dfc3e83249b2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_a.Rds` | binary (e.g. data files) | `d0f8eda5258e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_a.Rds` | binary | `d0f8eda5258e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_b.html` | text/html | `3adb868a35a3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_b.Rds` | binary (e.g. data files) | `5c330c663b2f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_b.Rds` | binary | `5c330c663b2f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_hdr.html` | text/html | `11f4a2e58c78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_hdr.Rds` | binary (e.g. data files) | `9892046c3f3a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1991_hdr.Rds` | binary | `9892046c3f3a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1992_a.html` | text/html | `8bd8da7509a7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1992_a.Rds` | binary (e.g. data files) | `8a1de62cac3b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1992_a.Rds` | binary | `8a1de62cac3b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1992_c.html` | text/html | `ae78e0768c14` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1992_c.Rds` | binary (e.g. data files) | `932c2d650cc0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1992_c.Rds` | binary | `932c2d650cc0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1992_ic.html` | text/html | `e4970ee9d123` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_a.html` | text/html | `5601df30dd68` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_a.Rds` | binary (e.g. data files) | `a9aed9b6bce3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_a.Rds` | binary | `a9aed9b6bce3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_b.html` | text/html | `ff407b61443d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_b.Rds` | binary (e.g. data files) | `ee841f15f562` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_b.Rds` | binary | `ee841f15f562` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_d.html` | text/html | `7388f6668028` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_d.Rds` | binary (e.g. data files) | `d110238e6629` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_d.Rds` | binary | `d110238e6629` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1993_ic.html` | text/html | `e7886517e0c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_acp.html` | text/html | `54358d976cbd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_acp.Rds` | binary (e.g. data files) | `c4920fcd83bf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_acp.Rds` | binary | `c4920fcd83bf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_anr.html` | text/html | `f22b12efa059` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_anr.Rds` | binary (e.g. data files) | `e205f6954009` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_anr.Rds` | binary | `e205f6954009` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_ark.html` | text/html | `416556f4ac18` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_ark.Rds` | binary (e.g. data files) | `42549351194b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_ark.Rds` | binary | `42549351194b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_c.html` | text/html | `9ba4af963b55` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_c.Rds` | binary (e.g. data files) | `e7346a2d912e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_c.Rds` | binary | `e7346a2d912e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_d.html` | text/html | `77de9f85452f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_d.Rds` | binary (e.g. data files) | `ca0c838a416e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_d.Rds` | binary | `ca0c838a416e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef1994_ic.html` | text/html | `bbf56560865c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000a.html` | text/html | `b328afb4d547` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000a.Rds` | binary (e.g. data files) | `ed7a03e4d8b3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000a.Rds` | binary | `ed7a03e4d8b3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000b.html` | text/html | `79780c4b23a8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000b.Rds` | binary (e.g. data files) | `8155f505fcc1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000b.Rds` | binary | `8155f505fcc1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000c.html` | text/html | `d04d017c8e35` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000c.Rds` | binary (e.g. data files) | `122083dd1708` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000c.Rds` | binary | `122083dd1708` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000cp.html` | text/html | `5e43a44db033` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000cp.Rds` | binary (e.g. data files) | `96f1be950825` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2000cp.Rds` | binary | `96f1be950825` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001a.html` | text/html | `02e6922cb043` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001a.Rds` | binary (e.g. data files) | `5abbdf3d0e6e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001a.Rds` | binary | `5abbdf3d0e6e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001b.html` | text/html | `5a0632266f38` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001b.Rds` | binary (e.g. data files) | `62b1a53a1f9b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001b.Rds` | binary | `62b1a53a1f9b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001c.html` | text/html | `2fa5426f7338` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001c.Rds` | binary (e.g. data files) | `213ef877ac3a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001c.Rds` | binary | `213ef877ac3a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001e.html` | text/html | `4115addb5083` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001e.Rds` | binary (e.g. data files) | `c4052ba91944` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2001e.Rds` | binary | `c4052ba91944` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002a.html` | text/html | `4553973385c6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002a.Rds` | binary (e.g. data files) | `7ff2be5f3e74` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002a.Rds` | binary | `7ff2be5f3e74` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002b.html` | text/html | `d6f81045e569` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002b.Rds` | binary (e.g. data files) | `3a22d55edb6a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002b.Rds` | binary | `3a22d55edb6a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002c.html` | text/html | `afff2695b0bc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002c.Rds` | binary (e.g. data files) | `69029c5c4f25` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002c.Rds` | binary | `69029c5c4f25` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002cp.html` | text/html | `2529778e2f35` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002cp.Rds` | binary (e.g. data files) | `7e95a39a1066` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002cp.Rds` | binary | `7e95a39a1066` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002d.html` | text/html | `4d85d9a4a1cc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002d.Rds` | binary (e.g. data files) | `e9db0c61cad8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2002d.Rds` | binary | `e9db0c61cad8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003a.html` | text/html | `f02148a863d2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003a.Rds` | binary (e.g. data files) | `40156bd1c8c5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003a.Rds` | binary | `40156bd1c8c5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003b.html` | text/html | `330d2e5f8cf6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003b.Rds` | binary (e.g. data files) | `9fd3104b73cd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003b.Rds` | binary | `9fd3104b73cd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003c.html` | text/html | `0f72a215a930` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003c.Rds` | binary (e.g. data files) | `39ee4ad9bb63` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003c.Rds` | binary | `39ee4ad9bb63` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003d.html` | text/html | `3bfe5b49498d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003d.Rds` | binary (e.g. data files) | `7e9100a1f0a7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004a.Rds` | binary (e.g. data files) | `6d5c0233cff2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2003d.Rds` | binary | `7e9100a1f0a7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004a.Rds` | binary | `6d5c0233cff2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004a.xlsx` | unknown | `817f054a29c8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004b.Rds` | binary (e.g. data files) | `28a5efcfb8e9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004b.Rds` | binary | `28a5efcfb8e9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004b.xlsx` | unknown | `b27839f4f76f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004c.Rds` | binary (e.g. data files) | `ffdbe6ff309c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004c.Rds` | binary | `ffdbe6ff309c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004c.xlsx` | unknown | `cedf2335e178` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004cp.Rds` | binary (e.g. data files) | `4fb9d2a4848c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004cp.Rds` | binary | `4fb9d2a4848c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004cp.xlsx` | unknown | `53a63bd87e72` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004d.Rds` | binary (e.g. data files) | `16cdfda472dc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004d.Rds` | binary | `16cdfda472dc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2004d.xlsx` | unknown | `17e7acab9dbf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005a.Rds` | binary (e.g. data files) | `f814a45ce24e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005a.Rds` | binary | `f814a45ce24e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005a.xlsx` | unknown | `2d3192bd8782` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005b.Rds` | binary (e.g. data files) | `bc076b8f6c21` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005b.Rds` | binary | `bc076b8f6c21` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005b.xlsx` | unknown | `be842b62576f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005c.Rds` | binary (e.g. data files) | `2fba0ab17eae` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005c.Rds` | binary | `2fba0ab17eae` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005c.xlsx` | unknown | `ce405092cfe5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005d.Rds` | binary (e.g. data files) | `ff0f3115138a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005d.Rds` | binary | `ff0f3115138a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2005d.xlsx` | unknown | `13ba6ead147d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006a.Rds` | binary (e.g. data files) | `fc7fcce6a855` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006a.Rds` | binary | `fc7fcce6a855` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006a.xlsx` | unknown | `8729df368580` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006b.Rds` | binary (e.g. data files) | `9f4ecdbed506` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006b.Rds` | binary | `9f4ecdbed506` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006b.xlsx` | unknown | `0afd53a0ca66` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006c.Rds` | binary (e.g. data files) | `4e2c385d7570` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006c.Rds` | binary | `4e2c385d7570` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006c.xlsx` | unknown | `32028cf6cb44` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006cp.Rds` | binary (e.g. data files) | `4126f5b15b86` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006cp.Rds` | binary | `4126f5b15b86` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006cp.xlsx` | unknown | `594bbf4341cc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006d.Rds` | binary (e.g. data files) | `f1f044d1cd8d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006d.Rds` | binary | `f1f044d1cd8d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2006d.xlsx` | unknown | `559a5f2e5628` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007a.Rds` | binary (e.g. data files) | `70343441655d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007a.Rds` | binary | `70343441655d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007a.xlsx` | unknown | `3f0e1bfc9d66` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007b.Rds` | binary (e.g. data files) | `36cbee68290e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007b.Rds` | binary | `36cbee68290e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007b.xlsx` | unknown | `311238b6fa22` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007c.Rds` | binary (e.g. data files) | `7c3554e6807b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007c.Rds` | binary | `7c3554e6807b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007c.xlsx` | unknown | `a552a97f16a4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007d.Rds` | binary (e.g. data files) | `55e20a34aa9e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007d.Rds` | binary | `55e20a34aa9e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2007d.xlsx` | unknown | `6a6431b9a09b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008a.Rds` | binary (e.g. data files) | `b486e1ac8ccb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008a.Rds` | binary | `b486e1ac8ccb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008a.xlsx` | unknown | `36b55c7d83d2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008b.Rds` | binary (e.g. data files) | `f4a3984f8a75` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008b.Rds` | binary | `f4a3984f8a75` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008b.xlsx` | unknown | `ce0178d7129e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008c.Rds` | binary (e.g. data files) | `a0294f4e71d7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008c.Rds` | binary | `a0294f4e71d7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008c.xlsx` | unknown | `fba96b3d32af` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008cp.Rds` | binary (e.g. data files) | `b216e20caa2a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008cp.Rds` | binary | `b216e20caa2a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008cp.xlsx` | unknown | `4da448520659` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008d.Rds` | binary (e.g. data files) | `f6570ba1efc4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008d.Rds` | binary | `f6570ba1efc4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2008d.xlsx` | unknown | `4f9f3e57c44c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009a.Rds` | binary (e.g. data files) | `6f37abdb0d16` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009a.Rds` | binary | `6f37abdb0d16` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009a.xls` | application/vnd.ms-excel | `677b450260f7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009b.Rds` | binary (e.g. data files) | `09ed17082a02` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009b.Rds` | binary | `09ed17082a02` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009b.xls` | application/vnd.ms-excel | `3603e10923aa` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009c.Rds` | binary (e.g. data files) | `ca96bbe8759c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009c.Rds` | binary | `ca96bbe8759c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009c.xls` | application/vnd.ms-excel | `88d33362dfb6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009d.Rds` | binary (e.g. data files) | `7df78e77441d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009d.Rds` | binary | `7df78e77441d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2009d.xls` | application/vnd.ms-excel | `bb5bbe4063e7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010a.Rds` | binary (e.g. data files) | `0c91654bff40` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010a.Rds` | binary | `0c91654bff40` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010a.xls` | application/vnd.ms-excel | `4d37c9cd8c0d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010b.Rds` | binary (e.g. data files) | `b056dad8214d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010b.Rds` | binary | `b056dad8214d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010b.xls` | application/vnd.ms-excel | `2acd7b5e062d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010c.Rds` | binary (e.g. data files) | `7f816cea66a4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010c.Rds` | binary | `7f816cea66a4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010c.xls` | application/vnd.ms-excel | `c5888b5b0ba6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010cp.Rds` | binary (e.g. data files) | `a36b436973bd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010cp.Rds` | binary | `a36b436973bd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010cp.xls` | application/vnd.ms-excel | `49c4561b67d0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010d.Rds` | binary (e.g. data files) | `20862f9de767` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010d.Rds` | binary | `20862f9de767` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2010d.xls` | application/vnd.ms-excel | `4751af1c8dbf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011a.Rds` | binary (e.g. data files) | `b09de6cab24f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011a.Rds` | binary | `b09de6cab24f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011a.xls` | application/vnd.ms-excel | `613b2ef32e47` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011b.Rds` | binary (e.g. data files) | `98860360c7c6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011b.Rds` | binary | `98860360c7c6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011b.xls` | application/vnd.ms-excel | `b2456535f14f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011c.Rds` | binary (e.g. data files) | `10a5c86dd619` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011c.Rds` | binary | `10a5c86dd619` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011c.xls` | application/vnd.ms-excel | `c044c9c0a83e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011d.Rds` | binary (e.g. data files) | `86f3732c2acf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011d.Rds` | binary | `86f3732c2acf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2011d.xls` | application/vnd.ms-excel | `11da361bf318` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012a.Rds` | binary (e.g. data files) | `c4bd2a0306c6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012a.Rds` | binary | `c4bd2a0306c6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012a.xlsx` | unknown | `22f7ac870667` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012a_dist.Rds` | binary (e.g. data files) | `14af7651c805` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012a_dist.Rds` | binary | `14af7651c805` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012a_dist.xlsx` | unknown | `498ee22f8eb0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012b.Rds` | binary (e.g. data files) | `530d6b560270` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012b.Rds` | binary | `530d6b560270` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012b.xlsx` | unknown | `f86e56ada49f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012c.Rds` | binary (e.g. data files) | `c2221db6a187` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012c.Rds` | binary | `c2221db6a187` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012c.xlsx` | unknown | `dc14f65d2256` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012cp.Rds` | binary (e.g. data files) | `acbbaa98b279` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012cp.Rds` | binary | `acbbaa98b279` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012cp.xlsx` | unknown | `a7fd10e85478` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012d.Rds` | binary (e.g. data files) | `64abf61fd4c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012d.Rds` | binary | `64abf61fd4c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2012d.xlsx` | unknown | `1e2a2e536a3a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013a.Rds` | binary (e.g. data files) | `aee259bf9b78` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013a.Rds` | binary | `aee259bf9b78` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013a.xlsx` | unknown | `b6e4966926a0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013a_dist.Rds` | binary (e.g. data files) | `12f5d082e2f9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013a_dist.Rds` | binary | `12f5d082e2f9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013a_dist.xlsx` | unknown | `cf95f2c6637d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013b.Rds` | binary (e.g. data files) | `6af8e61f3006` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013b.Rds` | binary | `6af8e61f3006` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013b.xlsx` | unknown | `1416723e086a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013c.Rds` | binary (e.g. data files) | `11c915cbc2bd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013c.Rds` | binary | `11c915cbc2bd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013c.xlsx` | unknown | `b662d9d8c650` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013d.Rds` | binary (e.g. data files) | `7d58e476805a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013d.Rds` | binary | `7d58e476805a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2013d.xlsx` | unknown | `79e00818800c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014a.Rds` | binary (e.g. data files) | `9fc3b1168ece` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014a.Rds` | binary | `9fc3b1168ece` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014a.xlsx` | unknown | `c282b8c58298` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014a_dist.Rds` | binary (e.g. data files) | `4b4f2d826b05` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014a_dist.Rds` | binary | `4b4f2d826b05` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014a_dist.xlsx` | unknown | `c9faae8b8987` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014b.Rds` | binary (e.g. data files) | `96b979d8ce61` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014b.Rds` | binary | `96b979d8ce61` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014b.xlsx` | unknown | `15dec1353d5b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014c.Rds` | binary (e.g. data files) | `b17fe74a9c87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014c.Rds` | binary | `b17fe74a9c87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014c.xlsx` | unknown | `8017bcf8445a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014cp.Rds` | binary (e.g. data files) | `5326638d40bf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014cp.Rds` | binary | `5326638d40bf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014cp.xlsx` | unknown | `6efea2700569` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014d.Rds` | binary (e.g. data files) | `3d73a2acee1e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014d.Rds` | binary | `3d73a2acee1e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2014d.xlsx` | unknown | `4ff6dde9330b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015a.Rds` | binary (e.g. data files) | `f385ee4b06d8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015a.Rds` | binary | `f385ee4b06d8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015a.xlsx` | unknown | `80c2cdb14e49` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015a_dist.Rds` | binary (e.g. data files) | `fb0d73cf1b46` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015a_dist.Rds` | binary | `fb0d73cf1b46` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015a_dist.xlsx` | unknown | `df0ac6d6e87d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015b.Rds` | binary (e.g. data files) | `f45055e5ddc1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015b.Rds` | binary | `f45055e5ddc1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015b.xlsx` | unknown | `f7c51bb7bb0d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015c.Rds` | binary (e.g. data files) | `bf6517cfb556` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015c.Rds` | binary | `bf6517cfb556` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015c.xlsx` | unknown | `4b4be967f7e8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015d.Rds` | binary (e.g. data files) | `31ac1202442e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015d.Rds` | binary | `31ac1202442e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2015d.xlsx` | unknown | `595bfcfc1f2e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016a.Rds` | binary (e.g. data files) | `6717af54905b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016a.Rds` | binary | `6717af54905b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016a.xlsx` | unknown | `dc5dde02b0d3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016a_dist.Rds` | binary (e.g. data files) | `7a60452c9290` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016a_dist.Rds` | binary | `7a60452c9290` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016a_dist.xlsx` | unknown | `48921ea6e1c5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016b.Rds` | binary (e.g. data files) | `7bd738405937` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016b.Rds` | binary | `7bd738405937` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016b.xlsx` | unknown | `4c4b63af2dfe` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016c.Rds` | binary (e.g. data files) | `042e9bda3353` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016c.Rds` | binary | `042e9bda3353` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016c.xlsx` | unknown | `fc03a5b4f662` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016cp.Rds` | binary (e.g. data files) | `e1b46e7df642` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016cp.Rds` | binary | `e1b46e7df642` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016cp.xlsx` | unknown | `0a8092efb654` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016d.Rds` | binary (e.g. data files) | `0368e517c143` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016d.Rds` | binary | `0368e517c143` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2016d.xlsx` | unknown | `2c0d620c8329` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017a.Rds` | binary (e.g. data files) | `78de1d54fce2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017a.Rds` | binary | `78de1d54fce2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017a.xlsx` | unknown | `1f490e7e560d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017a_dist.Rds` | binary (e.g. data files) | `1fa105d19ef2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017a_dist.Rds` | binary | `1fa105d19ef2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017a_dist.xlsx` | unknown | `122a8e0800a8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017b.Rds` | binary (e.g. data files) | `93a75e232df1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017b.Rds` | binary | `93a75e232df1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017b.xlsx` | unknown | `8ace0b035fa5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017c.Rds` | binary (e.g. data files) | `97d4676798ba` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017c.Rds` | binary | `97d4676798ba` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017c.xlsx` | unknown | `1f909b5a8fb9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017d.Rds` | binary (e.g. data files) | `bce1e2e86963` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017d.Rds` | binary | `bce1e2e86963` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2017d.xlsx` | unknown | `9f9d1fec4544` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018a.Rds` | binary (e.g. data files) | `7439ce6a1e2b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018a.Rds` | binary | `7439ce6a1e2b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018a.xlsx` | unknown | `cefe31067d8e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018a_dist.Rds` | binary (e.g. data files) | `975f32690a2e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018a_dist.Rds` | binary | `975f32690a2e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018a_dist.xlsx` | unknown | `001796142c00` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018b.Rds` | binary (e.g. data files) | `979e1dab18da` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018b.Rds` | binary | `979e1dab18da` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018b.xlsx` | unknown | `70afa5d93d13` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018c.Rds` | binary (e.g. data files) | `aee4167673b1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018c.Rds` | binary | `aee4167673b1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018c.xlsx` | unknown | `e4a48ed27807` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018cp.Rds` | binary (e.g. data files) | `288ab2a1cc1e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018cp.Rds` | binary | `288ab2a1cc1e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018cp.xlsx` | unknown | `aa0cb587bb96` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018d.Rds` | binary (e.g. data files) | `20a1c14dd579` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018d.Rds` | binary | `20a1c14dd579` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2018d.xlsx` | unknown | `4e6eb6dd5427` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019a.Rds` | binary (e.g. data files) | `4654c10cb102` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019a.Rds` | binary | `4654c10cb102` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019a.xlsx` | unknown | `14be5a6969c1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019a_dist.Rds` | binary (e.g. data files) | `00402359b9a9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019a_dist.Rds` | binary | `00402359b9a9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019a_dist.xlsx` | unknown | `c19f2890ba5b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019b.Rds` | binary (e.g. data files) | `4d9a4b3ea5d6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019b.Rds` | binary | `4d9a4b3ea5d6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019b.xlsx` | unknown | `6379d2a03988` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019c.Rds` | binary (e.g. data files) | `8706117fbdf4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019c.Rds` | binary | `8706117fbdf4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019c.xlsx` | unknown | `547e9ec8c6c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019d.Rds` | binary (e.g. data files) | `c75e0746be0a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019d.Rds` | binary | `c75e0746be0a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2019d.xlsx` | unknown | `284d4a042f7f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020a.Rds` | binary (e.g. data files) | `0022bfe33c28` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020a.Rds` | binary | `0022bfe33c28` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020a.xlsx` | unknown | `ee0b64c63562` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020a_dist.Rds` | binary (e.g. data files) | `6e2ac98a642b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020a_dist.Rds` | binary | `6e2ac98a642b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020a_dist.xlsx` | unknown | `b2defd546583` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020b.Rds` | binary (e.g. data files) | `32fdbde6eea2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020b.Rds` | binary | `32fdbde6eea2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020b.xlsx` | unknown | `a851b6a6fc3f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020c.Rds` | binary (e.g. data files) | `ddaa27ed69ec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020c.Rds` | binary | `ddaa27ed69ec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020c.xlsx` | unknown | `2a3bf78525a6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020cp.Rds` | binary (e.g. data files) | `ef472444b1a2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020cp.Rds` | binary | `ef472444b1a2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020cp.xlsx` | unknown | `1bdc2a10597a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020d.Rds` | binary (e.g. data files) | `0f562b541c7b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020d.Rds` | binary | `0f562b541c7b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2020d.xlsx` | unknown | `6d4568191214` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021a.Rds` | binary (e.g. data files) | `e0ede2aa4407` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021a.Rds` | binary | `e0ede2aa4407` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021a.xlsx` | unknown | `7e48b86bcd72` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021a_dist.Rds` | binary (e.g. data files) | `9568944b7aad` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021a_dist.Rds` | binary | `9568944b7aad` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021a_dist.xlsx` | unknown | `9a77d92b39af` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021b.Rds` | binary (e.g. data files) | `ecd7596d4a62` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021b.Rds` | binary | `ecd7596d4a62` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021b.xlsx` | unknown | `c04bc2eb3677` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021c.Rds` | binary (e.g. data files) | `4405b6492d68` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021c.Rds` | binary | `4405b6492d68` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021c.xlsx` | unknown | `720a9f797643` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021d.Rds` | binary (e.g. data files) | `aee1dea6457c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021d.Rds` | binary | `aee1dea6457c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2021d.xlsx` | unknown | `f96f1bc05891` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022a.Rds` | binary (e.g. data files) | `ab911fa28339` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022a.Rds` | binary | `ab911fa28339` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022a.xlsx` | unknown | `415012397eaa` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022a_dist.Rds` | binary (e.g. data files) | `b107ab273e9f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022a_dist.Rds` | binary | `b107ab273e9f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022a_dist.xlsx` | unknown | `92f3b471d740` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022b.Rds` | binary (e.g. data files) | `75c17bb19b7f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022b.Rds` | binary | `75c17bb19b7f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022b.xlsx` | unknown | `ef8d6d4ea5c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022c.Rds` | binary (e.g. data files) | `7f7dd9acbd81` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022c.Rds` | binary | `7f7dd9acbd81` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022c.xlsx` | unknown | `0d168d78cf96` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022cp.Rds` | binary (e.g. data files) | `08afe005c918` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022cp.Rds` | binary | `08afe005c918` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022cp.xlsx` | unknown | `41bd0a1e313f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022d.Rds` | binary (e.g. data files) | `74fb181ffc9e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022d.Rds` | binary | `74fb181ffc9e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2022d.xlsx` | unknown | `43069160dd80` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023a.Rds` | binary (e.g. data files) | `9b85c4b4dd03` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023a.Rds` | binary | `9b85c4b4dd03` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023a.xlsx` | unknown | `cc116fe03b8a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023a_dist.Rds` | binary (e.g. data files) | `16dcc371771a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023a_dist.Rds` | binary | `16dcc371771a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023a_dist.xlsx` | unknown | `ef6a29051374` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023b.Rds` | binary (e.g. data files) | `fe0b8bbbb63f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023b.Rds` | binary | `fe0b8bbbb63f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023b.xlsx` | unknown | `e80a7c23ef88` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023c.Rds` | binary (e.g. data files) | `0fdaec4ef64a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023c.Rds` | binary | `0fdaec4ef64a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023c.xlsx` | unknown | `41e9e5132433` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023d.Rds` | binary (e.g. data files) | `ccc84838d9d4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023d.Rds` | binary | `ccc84838d9d4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2023d.xlsx` | unknown | `b9e8094bfa74` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024a.Rds` | binary (e.g. data files) | `6ea6980f5d4d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024a.Rds` | binary | `6ea6980f5d4d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024a.xlsx` | unknown | `13b3260285c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024a_dist.Rds` | binary (e.g. data files) | `5df80f12b67d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024a_dist.Rds` | binary | `5df80f12b67d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024a_dist.xlsx` | unknown | `19f91f33303a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024b.Rds` | binary (e.g. data files) | `066b9bffdcd3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024b.Rds` | binary | `066b9bffdcd3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024b.xlsx` | unknown | `d8bc4dbe2e7e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024c.Rds` | binary (e.g. data files) | `43bd923e6d59` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024c.Rds` | binary | `43bd923e6d59` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024c.xlsx` | unknown | `5750fdfeece6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024cp.Rds` | binary (e.g. data files) | `21fa724da04c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024cp.Rds` | binary | `21fa724da04c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024cp.xlsx` | unknown | `bfa3fdb81430` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024d.Rds` | binary (e.g. data files) | `783fa296bca9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024d.Rds` | binary | `783fa296bca9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef2024d.xlsx` | unknown | `48ccb273364f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef90_a.html` | text/html | `7baeea996553` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef90_a.Rds` | binary (e.g. data files) | `2ef0f04a2f11` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef90_a.Rds` | binary | `2ef0f04a2f11` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef90_hd.html` | text/html | `67be234c1463` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef90_hd.Rds` | binary (e.g. data files) | `7b8930444de3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef90_hd.Rds` | binary | `7b8930444de3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_anr.html` | text/html | `e66e7a4f913b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_anr.Rds` | binary (e.g. data files) | `b394ebf16b45` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_anr.Rds` | binary | `b394ebf16b45` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_ark.html` | text/html | `59c87efff533` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_ark.Rds` | binary (e.g. data files) | `fdd8b3b1d953` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_ark.Rds` | binary | `fdd8b3b1d953` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_b.html` | text/html | `14ac1d6f1496` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_b.Rds` | binary (e.g. data files) | `98ca4f4c679b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_b.Rds` | binary | `98ca4f4c679b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_d.html` | text/html | `fc25fd5b0d42` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_d.Rds` | binary (e.g. data files) | `d105607dbd07` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_d.Rds` | binary | `d105607dbd07` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef95_ic.html` | text/html | `8629a7e4e9bf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_acp.html` | text/html | `5bc2559f5a61` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_acp.Rds` | binary (e.g. data files) | `f3af5e6e5de3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_acp.Rds` | binary | `f3af5e6e5de3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_anr.html` | text/html | `8c90cdc2511b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_anr.Rds` | binary (e.g. data files) | `01fa9a3cc59f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_anr.Rds` | binary | `01fa9a3cc59f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_ark.html` | text/html | `058b7fa435fc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_ark.Rds` | binary (e.g. data files) | `da6bbd0b4f46` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_ark.Rds` | binary | `da6bbd0b4f46` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_c.html` | text/html | `7f9a822295bd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_c.Rds` | binary (e.g. data files) | `ad1335e6250c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_c.Rds` | binary | `ad1335e6250c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_d.html` | text/html | `81c9af8c17f9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_d.Rds` | binary (e.g. data files) | `4cb9fcad379d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_d.Rds` | binary | `4cb9fcad379d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef96_ic.html` | text/html | `3144368fa2f7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_anr.html` | text/html | `da4fcbe38154` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_anr.Rds` | binary (e.g. data files) | `ffaeaf3c001c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_anr.Rds` | binary | `ffaeaf3c001c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_ark.html` | text/html | `cec197e71dad` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_ark.Rds` | binary (e.g. data files) | `b8db58e64bf2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_ark.Rds` | binary | `b8db58e64bf2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_b.html` | text/html | `a276131847ad` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_b.Rds` | binary (e.g. data files) | `20a0652a68c8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_b.Rds` | binary | `20a0652a68c8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_d.html` | text/html | `8021014aa9b3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_d.Rds` | binary (e.g. data files) | `2c0d89b64efe` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_d.Rds` | binary | `2c0d89b64efe` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_hdr.html` | text/html | `a940f129a513` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_hdr.Rds` | binary (e.g. data files) | `e5402e70fa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef97_hdr.Rds` | binary | `e5402e70fa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_acp.html` | text/html | `dd2eff6b3c8d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_acp.Rds` | binary (e.g. data files) | `26b261658b5f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_acp.Rds` | binary | `26b261658b5f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_anr.html` | text/html | `c553dbe4cb3d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_anr.Rds` | binary (e.g. data files) | `25f947f0e1ea` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_anr.Rds` | binary | `25f947f0e1ea` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_ark.html` | text/html | `b2b3458c2eb6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_ark.Rds` | binary (e.g. data files) | `7b441c51d09d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_ark.Rds` | binary | `7b441c51d09d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_c.html` | text/html | `67fdb117e32a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_c.Rds` | binary (e.g. data files) | `da1d355d9ac4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_c.Rds` | binary | `da1d355d9ac4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_d.html` | text/html | `b582b23ab77f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_d.Rds` | binary (e.g. data files) | `3295452db276` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_d.Rds` | binary | `3295452db276` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_hd.html` | text/html | `949e8e212eb3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_hd.Rds` | binary (e.g. data files) | `2c1f874fa9b5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef98_hd.Rds` | binary | `2c1f874fa9b5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_anr.html` | text/html | `18b60e7ca63c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_anr.Rds` | binary (e.g. data files) | `5327ce96d934` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_anr.Rds` | binary | `5327ce96d934` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_b.html` | text/html | `92b96a543a2a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_b.Rds` | binary (e.g. data files) | `00c4886cd7c5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_b.Rds` | binary | `00c4886cd7c5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_d.html` | text/html | `42988d4b8fa3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_d.Rds` | binary (e.g. data files) | `87ec4be34e1a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/ef99_d.Rds` | binary | `87ec4be34e1a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2007.html` | text/html | `b39ecf380803` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2007.Rds` | binary (e.g. data files) | `81c0dd0b9df7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2007.Rds` | binary | `81c0dd0b9df7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2008.html` | text/html | `becc71bd51bf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2008.Rds` | binary (e.g. data files) | `f035eed44f4b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2008.Rds` | binary | `f035eed44f4b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2009.html` | text/html | `38df34e53da2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2009.Rds` | binary (e.g. data files) | `35074f70ad25` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/efest2009.Rds` | binary | `35074f70ad25` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/res1986_ic.html` | text/html | `85fb2ea3311f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Enrollment/res1988_ic.html` | text/html | `773ce177e954` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1987.html` | text/html | `52bc728e316e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1987.Rds` | binary (e.g. data files) | `4fcbe1ca0cdf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1987.Rds` | binary | `4fcbe1ca0cdf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1987_ic.html` | text/html | `df9eaa8bfbfe` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1989.html` | text/html | `a2f61964bb17` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1989.Rds` | binary (e.g. data files) | `5801ec885530` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1989.Rds` | binary | `5801ec885530` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1989_ic.html` | text/html | `cd8c24de05f3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_a.html` | text/html | `9c5b5d089058` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_a.Rds` | binary (e.g. data files) | `a719058960c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_a.Rds` | binary | `a719058960c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_b.html` | text/html | `53a9c41fb47e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_b.Rds` | binary (e.g. data files) | `df78c16772b0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_b.Rds` | binary | `df78c16772b0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_hdr.html` | text/html | `ba9c7106b758` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_hdr.Rds` | binary (e.g. data files) | `be413f2768fd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1991_hdr.Rds` | binary | `be413f2768fd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1993_abcef.html` | text/html | `74683313417e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1993_abcef.Rds` | binary (e.g. data files) | `17bd49e6129d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1993_abcef.Rds` | binary | `17bd49e6129d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1993_cn.html` | text/html | `a2c2718c65aa` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1993_cn.Rds` | binary (e.g. data files) | `0bb122bd6d4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1993_cn.Rds` | binary | `0bb122bd6d4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1993_ic.html` | text/html | `d71880c4b82a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_abd.html` | text/html | `dc33dad3b16a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_abd.Rds` | binary (e.g. data files) | `406bfa9b689d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_abd.Rds` | binary | `406bfa9b689d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_f.html` | text/html | `21b57c0c2666` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_f.Rds` | binary (e.g. data files) | `969d4e3497e9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_f.Rds` | binary | `969d4e3497e9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_g.html` | text/html | `fb775c8e68a5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_g.Rds` | binary (e.g. data files) | `5b523b317a3c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s1999_g.Rds` | binary | `5b523b317a3c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_abd.html` | text/html | `059525388836` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_abd.Rds` | binary (e.g. data files) | `fec3b16e1cc4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_abd.Rds` | binary | `fec3b16e1cc4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_cn.html` | text/html | `f57955c63ef0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_cn.Rds` | binary (e.g. data files) | `a34e6f836278` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_cn.Rds` | binary | `a34e6f836278` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_f.html` | text/html | `5f2d7f3c6b50` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_f.Rds` | binary (e.g. data files) | `ae5442c0b5c6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_f.Rds` | binary | `ae5442c0b5c6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_g.html` | text/html | `42f70dade2bf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_g.Rds` | binary (e.g. data files) | `ee7580b2e3b3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2001_g.Rds` | binary | `ee7580b2e3b3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_abd.html` | text/html | `a179df0a514a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_abd.Rds` | binary (e.g. data files) | `2c7adcbf64db` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_abd.Rds` | binary | `2c7adcbf64db` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_cn.html` | text/html | `48f3656f6c74` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_cn.Rds` | binary (e.g. data files) | `d581d170eeed` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_cn.Rds` | binary | `d581d170eeed` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_f.html` | text/html | `408257c9c364` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_f.Rds` | binary (e.g. data files) | `e80f941e0298` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_f.Rds` | binary | `e80f941e0298` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_g.html` | text/html | `e75280d237bf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_g.Rds` | binary (e.g. data files) | `a662c17acd88` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2002_g.Rds` | binary | `a662c17acd88` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_abd.html` | text/html | `b9c942c66b95` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_abd.Rds` | binary (e.g. data files) | `cca1dcb2e28e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_abd.Rds` | binary | `cca1dcb2e28e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_cn.html` | text/html | `b2b8d4d8b557` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_cn.Rds` | binary (e.g. data files) | `bcb72fd465d7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_cn.Rds` | binary | `bcb72fd465d7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_f.html` | text/html | `9a6b96c56a84` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_f.Rds` | binary (e.g. data files) | `e543a6b00012` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_f.Rds` | binary | `e543a6b00012` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_g.html` | text/html | `d87bd37a78de` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_g.Rds` | binary (e.g. data files) | `60009cabf296` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_abd.Rds` | binary (e.g. data files) | `cc6a98a76b9a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2003_g.Rds` | binary | `60009cabf296` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_abd.Rds` | binary | `cc6a98a76b9a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_abd.xlsx` | unknown | `b83563b0fa75` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_cn.Rds` | binary (e.g. data files) | `6a0da5cf08f8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_cn.Rds` | binary | `6a0da5cf08f8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_cn.xlsx` | unknown | `122ded3a27ed` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_f.Rds` | binary (e.g. data files) | `60d80e8207ee` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_f.Rds` | binary | `60d80e8207ee` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_f.xlsx` | unknown | `1f41223fc6e1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_g.Rds` | binary (e.g. data files) | `d1b4e9fe515f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_g.Rds` | binary | `d1b4e9fe515f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2004_g.xlsx` | unknown | `c89792a2be5e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_abd.Rds` | binary (e.g. data files) | `0af913cca523` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_abd.Rds` | binary | `0af913cca523` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_abd.xlsx` | unknown | `d936a05cab29` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_cn.Rds` | binary (e.g. data files) | `79675f95a7ce` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_cn.Rds` | binary | `79675f95a7ce` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_cn.xlsx` | unknown | `35187a86e9c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_f.Rds` | binary (e.g. data files) | `f2b6e0b2daa5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_f.Rds` | binary | `f2b6e0b2daa5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_f.xlsx` | unknown | `36af2b048794` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_g.Rds` | binary (e.g. data files) | `1765dec7f1a2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_g.Rds` | binary | `1765dec7f1a2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2005_g.xlsx` | unknown | `c6e33b02a74d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_abd.Rds` | binary (e.g. data files) | `bb83bc79063e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_abd.Rds` | binary | `bb83bc79063e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_abd.xlsx` | unknown | `d69b3008d65c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_cn.Rds` | binary (e.g. data files) | `a2ef6cd685c2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_cn.Rds` | binary | `a2ef6cd685c2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_cn.xlsx` | unknown | `a5a1117db344` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_f.Rds` | binary (e.g. data files) | `ba3bebb067fb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_f.Rds` | binary | `ba3bebb067fb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_f.xlsx` | unknown | `b9582aebef1d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_g.Rds` | binary (e.g. data files) | `8ed2c67b0d0d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_g.Rds` | binary | `8ed2c67b0d0d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2006_g.xlsx` | unknown | `bef22d8f3a8c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_abd.Rds` | binary (e.g. data files) | `7d1df609d0fd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_abd.Rds` | binary | `7d1df609d0fd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_abd.xlsx` | unknown | `a9cb551a4818` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_cn.Rds` | binary (e.g. data files) | `08b4a10ef648` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_cn.Rds` | binary | `08b4a10ef648` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_cn.xlsx` | unknown | `41388adfc2dc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_f.Rds` | binary (e.g. data files) | `653fe108f727` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_f.Rds` | binary | `653fe108f727` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_f.xlsx` | unknown | `1928a60f048c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_g.Rds` | binary (e.g. data files) | `7c661f189560` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_g.Rds` | binary | `7c661f189560` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2007_g.xlsx` | unknown | `dcbc828eb366` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_abd.Rds` | binary (e.g. data files) | `301cc67f64ec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_abd.Rds` | binary | `301cc67f64ec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_abd.xlsx` | unknown | `a17c7645aa02` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_cn.Rds` | binary (e.g. data files) | `dd2a14bfd2a9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_cn.Rds` | binary | `dd2a14bfd2a9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_cn.xlsx` | unknown | `1b82770373bd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_f.Rds` | binary (e.g. data files) | `36fbec3c1920` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_f.Rds` | binary | `36fbec3c1920` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_f.xlsx` | unknown | `e189ec716c89` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_g.Rds` | binary (e.g. data files) | `29c0ac4f3e91` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_g.Rds` | binary | `29c0ac4f3e91` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2008_g.xlsx` | unknown | `fe6d5c6afcdc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_abd.Rds` | binary (e.g. data files) | `00fb5bd3825a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_abd.Rds` | binary | `00fb5bd3825a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_abd.xls` | application/vnd.ms-excel | `5fe696123335` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_cn.Rds` | binary (e.g. data files) | `6491c36f2e54` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_cn.Rds` | binary | `6491c36f2e54` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_cn.xls` | application/vnd.ms-excel | `74d1ddb30a1d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_f.Rds` | binary (e.g. data files) | `c4d56e532bb7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_f.Rds` | binary | `c4d56e532bb7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_f.xls` | application/vnd.ms-excel | `42112966a23a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_g.Rds` | binary (e.g. data files) | `1cfe925ef54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_g.Rds` | binary | `1cfe925ef54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2009_g.xls` | application/vnd.ms-excel | `b44e29f31816` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_abd.Rds` | binary (e.g. data files) | `799a7d400ced` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_abd.Rds` | binary | `799a7d400ced` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_abd.xls` | application/vnd.ms-excel | `eac09525b4e3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_cn.Rds` | binary (e.g. data files) | `609eb7cd06ef` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_cn.Rds` | binary | `609eb7cd06ef` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_cn.xls` | application/vnd.ms-excel | `306cba7e9907` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_f.Rds` | binary (e.g. data files) | `20369b4c5a6d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_f.Rds` | binary | `20369b4c5a6d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_f.xls` | application/vnd.ms-excel | `2037c166d1b8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_g.Rds` | binary (e.g. data files) | `962679ce9906` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_g.Rds` | binary | `962679ce9906` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2010_g.xls` | application/vnd.ms-excel | `f2787bb6e308` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_abd.Rds` | binary (e.g. data files) | `534f41f42729` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_abd.Rds` | binary | `534f41f42729` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_abd.xls` | application/vnd.ms-excel | `184f4bb56c04` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_cn.Rds` | binary (e.g. data files) | `0a919988b2d1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_cn.Rds` | binary | `0a919988b2d1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_cn.xls` | application/vnd.ms-excel | `317d6d30d2e2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_f.Rds` | binary (e.g. data files) | `7baec7897ca5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_f.Rds` | binary | `7baec7897ca5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_f.xls` | application/vnd.ms-excel | `26b9fe9e313a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_g.Rds` | binary (e.g. data files) | `a0bccd51bd3f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_g.Rds` | binary | `a0bccd51bd3f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2011_g.xls` | application/vnd.ms-excel | `b24501e0a536` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_is.Rds` | binary (e.g. data files) | `9b17e1c53f49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_is.Rds` | binary | `9b17e1c53f49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_is.xlsx` | unknown | `d92f41692fdb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_nh.Rds` | binary (e.g. data files) | `ecdb67bc8da5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_nh.Rds` | binary | `ecdb67bc8da5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_nh.xlsx` | unknown | `6e079db57b34` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_oc.Rds` | binary (e.g. data files) | `116afc8227ec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_oc.Rds` | binary | `116afc8227ec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_oc.xlsx` | unknown | `d699c962aa1f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_sis.Rds` | binary (e.g. data files) | `3b0b77f4be22` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_sis.Rds` | binary | `3b0b77f4be22` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2012_sis.xlsx` | unknown | `0847b798ad04` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_is.Rds` | binary (e.g. data files) | `43f1040a859b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_is.Rds` | binary | `43f1040a859b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_is.xlsx` | unknown | `af65e02ea705` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_nh.Rds` | binary (e.g. data files) | `9624a5e8823b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_nh.Rds` | binary | `9624a5e8823b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_nh.xlsx` | unknown | `d6302db8c156` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_oc.Rds` | binary (e.g. data files) | `18e97992f35b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_oc.Rds` | binary | `18e97992f35b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_oc.xlsx` | unknown | `5900057bd43e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_sis.Rds` | binary (e.g. data files) | `b8a7bd4c7079` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_sis.Rds` | binary | `b8a7bd4c7079` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2013_sis.xlsx` | unknown | `1d5090274736` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_is.Rds` | binary (e.g. data files) | `2e196ed33a39` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_is.Rds` | binary | `2e196ed33a39` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_is.xlsx` | unknown | `c22691b81359` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_nh.Rds` | binary (e.g. data files) | `6c23f8d2b56e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_nh.Rds` | binary | `6c23f8d2b56e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_nh.xlsx` | unknown | `2a8be73b4e16` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_oc.Rds` | binary (e.g. data files) | `270191153640` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_oc.Rds` | binary | `270191153640` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_oc.xlsx` | unknown | `9b7a8b7e7c3b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_sis.Rds` | binary (e.g. data files) | `bbf9bcd73b6d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_sis.Rds` | binary | `bbf9bcd73b6d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2014_sis.xlsx` | unknown | `c95ddac12b5e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_is.Rds` | binary (e.g. data files) | `7fa151768c35` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_is.Rds` | binary | `7fa151768c35` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_is.xlsx` | unknown | `ca3516b12d9d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_nh.Rds` | binary (e.g. data files) | `c85fcb64920b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_nh.Rds` | binary | `c85fcb64920b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_nh.xlsx` | unknown | `9acebf2894dd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_oc.Rds` | binary (e.g. data files) | `c04553712838` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_oc.Rds` | binary | `c04553712838` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_oc.xlsx` | unknown | `9928ac9a810a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_sis.Rds` | binary (e.g. data files) | `72523614e897` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_sis.Rds` | binary | `72523614e897` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2015_sis.xlsx` | unknown | `3e6a7d13b9d8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_is.Rds` | binary (e.g. data files) | `f4ffe8ef6ca0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_is.Rds` | binary | `f4ffe8ef6ca0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_is.xlsx` | unknown | `6d476edb0759` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_nh.Rds` | binary (e.g. data files) | `b16325e2830f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_nh.Rds` | binary | `b16325e2830f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_nh.xlsx` | unknown | `afd4ddbee8c4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_oc.Rds` | binary (e.g. data files) | `d8cc7d7c2fe9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_oc.Rds` | binary | `d8cc7d7c2fe9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_oc.xlsx` | unknown | `bcf058f21286` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_sis.Rds` | binary (e.g. data files) | `e3555e0f2e4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_sis.Rds` | binary | `e3555e0f2e4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2016_sis.xlsx` | unknown | `3397bff3c6d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_is.Rds` | binary (e.g. data files) | `78f13e4dc95f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_is.Rds` | binary | `78f13e4dc95f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_is.xlsx` | unknown | `8187a627734d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_nh.Rds` | binary (e.g. data files) | `1650c547af98` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_nh.Rds` | binary | `1650c547af98` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_nh.xlsx` | unknown | `ea96fa2bc910` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_oc.Rds` | binary (e.g. data files) | `c9c47796eb56` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_oc.Rds` | binary | `c9c47796eb56` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_oc.xlsx` | unknown | `ef795e79f129` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_sis.Rds` | binary (e.g. data files) | `9691349a032c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_sis.Rds` | binary | `9691349a032c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2017_sis.xlsx` | unknown | `9a868dd33014` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_is.Rds` | binary (e.g. data files) | `821e2a298749` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_is.Rds` | binary | `821e2a298749` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_is.xlsx` | unknown | `6b5d89974636` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_nh.Rds` | binary (e.g. data files) | `1013f8237668` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_nh.Rds` | binary | `1013f8237668` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_nh.xlsx` | unknown | `733b15623a85` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_oc.Rds` | binary (e.g. data files) | `e9f9da2e2294` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_oc.Rds` | binary | `e9f9da2e2294` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_oc.xlsx` | unknown | `d68704b64274` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_sis.Rds` | binary (e.g. data files) | `e96c4a7a25ae` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_sis.Rds` | binary | `e96c4a7a25ae` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2018_sis.xlsx` | unknown | `32e70000041d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_is.Rds` | binary (e.g. data files) | `7276670ac823` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_is.Rds` | binary | `7276670ac823` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_is.xlsx` | unknown | `33e7b765d04c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_nh.Rds` | binary (e.g. data files) | `c3e40e74628c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_nh.Rds` | binary | `c3e40e74628c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_nh.xlsx` | unknown | `e8c3907c0c18` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_oc.Rds` | binary (e.g. data files) | `58cde78e6d64` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_oc.Rds` | binary | `58cde78e6d64` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_oc.xlsx` | unknown | `dcbe64b2d4d9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_sis.Rds` | binary (e.g. data files) | `69267fb30429` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_sis.Rds` | binary | `69267fb30429` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2019_sis.xlsx` | unknown | `79de79e542f3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_is.Rds` | binary (e.g. data files) | `6489f8407184` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_is.Rds` | binary | `6489f8407184` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_is.xlsx` | unknown | `fb92bccbbbaf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_nh.Rds` | binary (e.g. data files) | `00a8a27a25df` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_nh.Rds` | binary | `00a8a27a25df` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_nh.xlsx` | unknown | `cd55ef96107a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_oc.Rds` | binary (e.g. data files) | `bb3a5f135047` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_oc.Rds` | binary | `bb3a5f135047` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_oc.xlsx` | unknown | `1c5be7aa20b8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_sis.Rds` | binary (e.g. data files) | `b021742422d5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_sis.Rds` | binary | `b021742422d5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2020_sis.xlsx` | unknown | `89c5f4bca855` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_is.Rds` | binary (e.g. data files) | `e244301c626a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_is.Rds` | binary | `e244301c626a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_is.xlsx` | unknown | `f83e92d89f66` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_nh.Rds` | binary (e.g. data files) | `2080681828f3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_nh.Rds` | binary | `2080681828f3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_nh.xlsx` | unknown | `c1fb8f78dd25` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_oc.Rds` | binary (e.g. data files) | `eb308ba71453` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_oc.Rds` | binary | `eb308ba71453` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_oc.xlsx` | unknown | `3d5fa8cb3c31` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_sis.Rds` | binary (e.g. data files) | `7ae9f4411e20` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_sis.Rds` | binary | `7ae9f4411e20` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2021_sis.xlsx` | unknown | `5e5998b8d0c6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_is.Rds` | binary (e.g. data files) | `ec32825d31e9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_is.Rds` | binary | `ec32825d31e9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_is.xlsx` | unknown | `adb5fc902385` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_nh.Rds` | binary (e.g. data files) | `cabbce737e48` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_nh.Rds` | binary | `cabbce737e48` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_nh.xlsx` | unknown | `df6a87fe0e48` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_oc.Rds` | binary (e.g. data files) | `76d873d9acf3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_oc.Rds` | binary | `76d873d9acf3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_oc.xlsx` | unknown | `1527a6c51720` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_sis.Rds` | binary (e.g. data files) | `deeb0b26648d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_sis.Rds` | binary | `deeb0b26648d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2022_sis.xlsx` | unknown | `e40b8d037965` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_is.Rds` | binary (e.g. data files) | `bece427c2a02` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_is.Rds` | binary | `bece427c2a02` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_is.xlsx` | unknown | `47185a3da2cb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_nh.Rds` | binary (e.g. data files) | `543418e8760f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_nh.Rds` | binary | `543418e8760f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_nh.xlsx` | unknown | `49aa7dfacac1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_oc.Rds` | binary (e.g. data files) | `e67fe17636ef` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_oc.Rds` | binary | `e67fe17636ef` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_oc.xlsx` | unknown | `6cf09096df71` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_sis.Rds` | binary (e.g. data files) | `9533e9f79ac8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_sis.Rds` | binary | `9533e9f79ac8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2023_sis.xlsx` | unknown | `201a804f53b4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_is.Rds` | binary (e.g. data files) | `284151199928` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_is.Rds` | binary | `284151199928` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_is.xlsx` | unknown | `cb7550f3e926` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_nh.Rds` | binary (e.g. data files) | `3d1f7016d340` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_nh.Rds` | binary | `3d1f7016d340` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_nh.xlsx` | unknown | `460d13b1fc86` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_oc.Rds` | binary (e.g. data files) | `4267b1f7d65f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_oc.Rds` | binary | `4267b1f7d65f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_oc.xlsx` | unknown | `909d6ae82e70` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_sis.Rds` | binary (e.g. data files) | `fe56913c7eab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_sis.Rds` | binary | `fe56913c7eab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s2024_sis.xlsx` | unknown | `40f25edc2712` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_cn.html` | text/html | `15b7942e39ae` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_cn.Rds` | binary (e.g. data files) | `ac2e2723947d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_cn.Rds` | binary | `ac2e2723947d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_e.html` | text/html | `8be5a4555248` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_e.Rds` | binary (e.g. data files) | `c01ecade86aa` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_e.Rds` | binary | `c01ecade86aa` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_ic.html` | text/html | `2871e448cb3d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_s.html` | text/html | `8b230064cbf8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_s.Rds` | binary (e.g. data files) | `fbb977b2ea8d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s95_s.Rds` | binary | `fbb977b2ea8d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_cn.html` | text/html | `a6d93da1f3e2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_cn.Rds` | binary (e.g. data files) | `e85207e0338d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_cn.Rds` | binary | `e85207e0338d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_e.html` | text/html | `34d0d340e613` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_e.Rds` | binary (e.g. data files) | `7bfd734df100` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_e.Rds` | binary | `7bfd734df100` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_ic.html` | text/html | `d2800ead4535` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_s.html` | text/html | `0ad1fa68f3db` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_s.Rds` | binary (e.g. data files) | `6307e69fca3d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s97_s.Rds` | binary | `6307e69fca3d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s99_cn.html` | text/html | `c6109cfae676` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s99_cn.Rds` | binary (e.g. data files) | `2e62e853f0f4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s99_cn.Rds` | binary | `2e62e853f0f4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s99_e.html` | text/html | `aae39e44fe0e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s99_e.Rds` | binary (e.g. data files) | `0e7fa7be4597` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Fall Staff/s99_e.Rds` | binary | `0e7fa7be4597` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f1.html` | text/html | `7c93e19a8d46` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f1.Rds` | binary (e.g. data files) | `ecce51e83324` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f1.Rds` | binary | `ecce51e83324` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f2.html` | text/html | `ebcde468c818` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f2.Rds` | binary (e.g. data files) | `4de35567d25e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f2.Rds` | binary | `4de35567d25e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f3.html` | text/html | `ef0868084457` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f3.Rds` | binary (e.g. data files) | `0ea270b45bf1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0001_f3.Rds` | binary | `0ea270b45bf1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1.html` | text/html | `66a78de46253` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1.Rds` | binary (e.g. data files) | `db3fff99105e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1.Rds` | binary | `db3fff99105e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a.html` | text/html | `5b48613a9677` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a.Rds` | binary (e.g. data files) | `7e0444fa607c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a.Rds` | binary | `7e0444fa607c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a_f.html` | text/html | `68d7ca3ef2a1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a_f.Rds` | binary (e.g. data files) | `a39be3711738` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a_f.Rds` | binary | `a39be3711738` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a_g.html` | text/html | `243ff63b7f06` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a_g.Rds` | binary (e.g. data files) | `f2010a74ad54` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f1a_g.Rds` | binary | `f2010a74ad54` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f2.html` | text/html | `b36721c30a03` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f2.Rds` | binary (e.g. data files) | `90f0bdad5f29` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f2.Rds` | binary | `90f0bdad5f29` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f3.html` | text/html | `b649f72e7cd4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f3.Rds` | binary (e.g. data files) | `ea1f18bbf721` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0102_f3.Rds` | binary | `ea1f18bbf721` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1.html` | text/html | `5753591c1fe7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1.Rds` | binary (e.g. data files) | `f53ff91139b9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1.Rds` | binary | `f53ff91139b9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a.html` | text/html | `44af637106e1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a.Rds` | binary (e.g. data files) | `146b64a03be2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a.Rds` | binary | `146b64a03be2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a_f.html` | text/html | `d54aa365925a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a_f.Rds` | binary (e.g. data files) | `54a273223cd5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a_f.Rds` | binary | `54a273223cd5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a_g.html` | text/html | `71a30ad9ea02` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a_g.Rds` | binary (e.g. data files) | `862f62ad5e92` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f1a_g.Rds` | binary | `862f62ad5e92` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f2.html` | text/html | `a45622aa2900` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f2.Rds` | binary (e.g. data files) | `41dc2c25d878` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f2.Rds` | binary | `41dc2c25d878` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f3.html` | text/html | `4590d0d148b6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f3.Rds` | binary (e.g. data files) | `edfcd637877f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a.Rds` | binary (e.g. data files) | `284f7acee367` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0203_f3.Rds` | binary | `edfcd637877f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a.Rds` | binary | `284f7acee367` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a.xlsx` | unknown | `ff32dfd1b61b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a_f.Rds` | binary (e.g. data files) | `96fdff09b933` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a_f.Rds` | binary | `96fdff09b933` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a_f.xlsx` | unknown | `1d0cfb6eceda` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a_g.Rds` | binary (e.g. data files) | `a9799658f689` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a_g.Rds` | binary | `a9799658f689` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f1a_g.xlsx` | unknown | `9eb4e662f49e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f2.Rds` | binary (e.g. data files) | `4e3eac63e69c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f2.Rds` | binary | `4e3eac63e69c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f2.xlsx` | unknown | `ffb183c1d82a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f3.Rds` | binary (e.g. data files) | `ef8a7e3f0aa2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f3.Rds` | binary | `ef8a7e3f0aa2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0304_f3.xlsx` | unknown | `b63ee60c57d0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a.Rds` | binary (e.g. data files) | `4c023539fd37` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a.Rds` | binary | `4c023539fd37` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a.xlsx` | unknown | `7755ebdb4aaf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a_f.Rds` | binary (e.g. data files) | `36a07e3cb65d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a_f.Rds` | binary | `36a07e3cb65d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a_f.xlsx` | unknown | `ad897bc9ee7a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a_g.Rds` | binary (e.g. data files) | `527f847ea237` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a_g.Rds` | binary | `527f847ea237` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f1a_g.xlsx` | unknown | `4807748cba17` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f2.Rds` | binary (e.g. data files) | `3aa5421d5dfb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f2.Rds` | binary | `3aa5421d5dfb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f2.xlsx` | unknown | `cd704ec7f85c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f3.Rds` | binary (e.g. data files) | `bd0e452a4731` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f3.Rds` | binary | `bd0e452a4731` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0405_f3.xlsx` | unknown | `b62e09ca3670` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a.Rds` | binary (e.g. data files) | `1928981498a8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a.Rds` | binary | `1928981498a8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a.xlsx` | unknown | `380abcdcfa15` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a_f.Rds` | binary (e.g. data files) | `d487d52828ed` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a_f.Rds` | binary | `d487d52828ed` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a_f.xlsx` | unknown | `e31ee5540c10` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a_g.Rds` | binary (e.g. data files) | `e3bb221db591` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a_g.Rds` | binary | `e3bb221db591` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f1a_g.xlsx` | unknown | `07060fe47b91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f2.Rds` | binary (e.g. data files) | `f10d41c897f2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f2.Rds` | binary | `f10d41c897f2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f2.xlsx` | unknown | `c8ce1be07040` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f3.Rds` | binary (e.g. data files) | `2faa0f9eeb9c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f3.Rds` | binary | `2faa0f9eeb9c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0506_f3.xlsx` | unknown | `850b507bfc12` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a.Rds` | binary (e.g. data files) | `e54bedd6e1fb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a.Rds` | binary | `e54bedd6e1fb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a.xlsx` | unknown | `df8f747bd99e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a_f.Rds` | binary (e.g. data files) | `366ca78959f5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a_f.Rds` | binary | `366ca78959f5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a_f.xlsx` | unknown | `0e0a0afa51b0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a_g.Rds` | binary (e.g. data files) | `a943b71c36d7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a_g.Rds` | binary | `a943b71c36d7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f1a_g.xlsx` | unknown | `c7f83e6d5a41` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f2.Rds` | binary (e.g. data files) | `7be138836a8a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f2.Rds` | binary | `7be138836a8a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f2.xlsx` | unknown | `07cfbcf30823` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f3.Rds` | binary (e.g. data files) | `44380ff2f877` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f3.Rds` | binary | `44380ff2f877` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0607_f3.xlsx` | unknown | `bf66a281d3a2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f1a.Rds` | binary (e.g. data files) | `31d4cba9b6dc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f1a.Rds` | binary | `31d4cba9b6dc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f1a.xlsx` | unknown | `c07ec2f6a0dc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f2.Rds` | binary (e.g. data files) | `effb9264aa6a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f2.Rds` | binary | `effb9264aa6a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f2.xlsx` | unknown | `8afea778073a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f3.Rds` | binary (e.g. data files) | `5bc71bac5ba0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f3.Rds` | binary | `5bc71bac5ba0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0708_f3.xlsx` | unknown | `370ec993cbdc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f1a.Rds` | binary (e.g. data files) | `419a7360d022` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f1a.Rds` | binary | `419a7360d022` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f1a.xls` | application/vnd.ms-excel | `23c3c5803ba2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f2.Rds` | binary (e.g. data files) | `411ff6f55926` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f2.Rds` | binary | `411ff6f55926` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f2.xls` | application/vnd.ms-excel | `341a04aff9c8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f3.Rds` | binary (e.g. data files) | `15ec1b0fc602` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f3.Rds` | binary | `15ec1b0fc602` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0809_f3.xls` | application/vnd.ms-excel | `7d04ffd83ab3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f1a.Rds` | binary (e.g. data files) | `c71603d47407` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f1a.Rds` | binary | `c71603d47407` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f1a.xls` | application/vnd.ms-excel | `9cb1597a86cb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f2.Rds` | binary (e.g. data files) | `9e36e918dc0c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f2.Rds` | binary | `9e36e918dc0c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f2.xls` | application/vnd.ms-excel | `cffd038d7659` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f3.Rds` | binary (e.g. data files) | `a150d5ff88fb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f3.Rds` | binary | `a150d5ff88fb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f0910_f3.xls` | application/vnd.ms-excel | `d394554ba9c1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f1a.Rds` | binary (e.g. data files) | `c80ff5e6e61d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f1a.Rds` | binary | `c80ff5e6e61d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f1a.xls` | application/vnd.ms-excel | `fc2632971575` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f2.Rds` | binary (e.g. data files) | `e37d4f034d63` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f2.Rds` | binary | `e37d4f034d63` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f2.xls` | application/vnd.ms-excel | `7a2e300bc43f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f3.Rds` | binary (e.g. data files) | `255b9bfb15fc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f3.Rds` | binary | `255b9bfb15fc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1011_f3.xls` | application/vnd.ms-excel | `ecf8bd3d5e25` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f1a.Rds` | binary (e.g. data files) | `5e9230e6e0d4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f1a.Rds` | binary | `5e9230e6e0d4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f1a.xlsx` | unknown | `38024c0d8c61` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f2.Rds` | binary (e.g. data files) | `68817643fa64` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f2.Rds` | binary | `68817643fa64` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f2.xlsx` | unknown | `9101b0eb10c9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f3.Rds` | binary (e.g. data files) | `ea90256b2ac9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f3.Rds` | binary | `ea90256b2ac9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1112_f3.xlsx` | unknown | `1d56122d447a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f1a.Rds` | binary (e.g. data files) | `cfc3ed285c96` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f1a.Rds` | binary | `cfc3ed285c96` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f1a.xlsx` | unknown | `5a8bbf92eecf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f2.Rds` | binary (e.g. data files) | `1082fc93b572` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f2.Rds` | binary | `1082fc93b572` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f2.xlsx` | unknown | `710429fd564d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f3.Rds` | binary (e.g. data files) | `43af65edead0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f3.Rds` | binary | `43af65edead0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1213_f3.xlsx` | unknown | `75506d797d84` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f1a.Rds` | binary (e.g. data files) | `22b740b14765` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f1a.Rds` | binary | `22b740b14765` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f1a.xlsx` | unknown | `3a6852dc9a4c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f2.Rds` | binary (e.g. data files) | `bc76554c696d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f2.Rds` | binary | `bc76554c696d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f2.xlsx` | unknown | `46d533cbffa2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f3.Rds` | binary (e.g. data files) | `eddff4613584` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f3.Rds` | binary | `eddff4613584` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1314_f3.xlsx` | unknown | `1c22c91d46d3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f1a.Rds` | binary (e.g. data files) | `dcaabac7c73e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f1a.Rds` | binary | `dcaabac7c73e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f1a.xlsx` | unknown | `25e17d0b41d0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f2.Rds` | binary (e.g. data files) | `be8bb7f11432` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f2.Rds` | binary | `be8bb7f11432` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f2.xlsx` | unknown | `cba41458e92f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f3.Rds` | binary (e.g. data files) | `f68632a821bc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f3.Rds` | binary | `f68632a821bc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1415_f3.xlsx` | unknown | `c7a09c0ecfe7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f1a.Rds` | binary (e.g. data files) | `b7718202ff72` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f1a.Rds` | binary | `b7718202ff72` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f1a.xlsx` | unknown | `5d6391452cfc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f2.Rds` | binary (e.g. data files) | `c14254c5ffe3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f2.Rds` | binary | `c14254c5ffe3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f2.xlsx` | unknown | `fbca4a9d81e5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f3.Rds` | binary (e.g. data files) | `0ccbe4f74637` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f3.Rds` | binary | `0ccbe4f74637` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1516_f3.xlsx` | unknown | `f31a8d00100b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f1a.Rds` | binary (e.g. data files) | `7eb3e1e72fc8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f1a.Rds` | binary | `7eb3e1e72fc8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f1a.xlsx` | unknown | `4f0970bc8ba7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f2.Rds` | binary (e.g. data files) | `7cb702a71713` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f2.Rds` | binary | `7cb702a71713` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f2.xlsx` | unknown | `b9a6a9e74802` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f3.Rds` | binary (e.g. data files) | `b6dd7aa09742` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f3.Rds` | binary | `b6dd7aa09742` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1617_f3.xlsx` | unknown | `9d9cedba6634` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f1a.Rds` | binary (e.g. data files) | `4ac3282ab300` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f1a.Rds` | binary | `4ac3282ab300` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f1a.xlsx` | unknown | `6acd18943408` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f2.Rds` | binary (e.g. data files) | `92b3dcbd3f6c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f2.Rds` | binary | `92b3dcbd3f6c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f2.xlsx` | unknown | `d26c218ec761` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f3.Rds` | binary (e.g. data files) | `7ade6a429727` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f3.Rds` | binary | `7ade6a429727` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1718_f3.xlsx` | unknown | `6f4883e8308c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f1a.Rds` | binary (e.g. data files) | `26cc088a2778` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f1a.Rds` | binary | `26cc088a2778` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f1a.xlsx` | unknown | `ea69d1fe553c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f2.Rds` | binary (e.g. data files) | `2c36183833bd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f2.Rds` | binary | `2c36183833bd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f2.xlsx` | unknown | `ec2e10bddf94` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f3.Rds` | binary (e.g. data files) | `bdbfed9b4bc8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f3.Rds` | binary | `bdbfed9b4bc8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1819_f3.xlsx` | unknown | `5dfe038b0599` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f1a.Rds` | binary (e.g. data files) | `f03b51ffa6ab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f1a.Rds` | binary | `f03b51ffa6ab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f1a.xlsx` | unknown | `695ee4a443a7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f2.Rds` | binary (e.g. data files) | `89ec66372337` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f2.Rds` | binary | `89ec66372337` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f2.xlsx` | unknown | `40dfd9a7804e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f3.Rds` | binary (e.g. data files) | `4978d2e1bcdf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f3.Rds` | binary | `4978d2e1bcdf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1920_f3.xlsx` | unknown | `b38d1b3aabec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1980.html` | text/html | `522a14da4197` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1980.Rds` | binary (e.g. data files) | `e847782eaed8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1980.Rds` | binary | `e847782eaed8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1984.html` | text/html | `fce013c069b2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1984.Rds` | binary (e.g. data files) | `0fc33e4b87ce` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1984.Rds` | binary | `0fc33e4b87ce` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1985.html` | text/html | `ddb3167c9137` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1985.Rds` | binary (e.g. data files) | `e3ebb37bdc66` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1985.Rds` | binary | `e3ebb37bdc66` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1986.html` | text/html | `240e1b2ac16a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1986.Rds` | binary (e.g. data files) | `ef8632018056` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1986.Rds` | binary | `ef8632018056` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_a.html` | text/html | `6a1f11d7bd5a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_a.Rds` | binary (e.g. data files) | `5a3b8cb19426` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_a.Rds` | binary | `5a3b8cb19426` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_b.html` | text/html | `61607de47689` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_b.Rds` | binary (e.g. data files) | `62327e2551d0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_b.Rds` | binary | `62327e2551d0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_e.html` | text/html | `6516defc9766` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_e.Rds` | binary (e.g. data files) | `0fec0a3e1929` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_e.Rds` | binary | `0fec0a3e1929` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1987_ic.html` | text/html | `0d7eef71c4be` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1988.html` | text/html | `0258143f99cf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1988.Rds` | binary (e.g. data files) | `b52dca298887` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1988.Rds` | binary | `b52dca298887` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_a.html` | text/html | `6af714fee1a6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_a.Rds` | binary (e.g. data files) | `ebc867430443` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_a.Rds` | binary | `ebc867430443` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_b.html` | text/html | `b3e6d14008f6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_b.Rds` | binary (e.g. data files) | `33a31a33cde3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_b.Rds` | binary | `33a31a33cde3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_c.html` | text/html | `cb40e9e273f6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_c.Rds` | binary (e.g. data files) | `550f3407fdb2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_c.Rds` | binary | `550f3407fdb2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_d.html` | text/html | `dcdd9f4c0319` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_d.Rds` | binary (e.g. data files) | `828f0c840dbc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_d.Rds` | binary | `828f0c840dbc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_e.html` | text/html | `7c714d676445` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_e.Rds` | binary (e.g. data files) | `b9fee8bb6079` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_e.Rds` | binary | `b9fee8bb6079` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_f.html` | text/html | `422c6081478e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_f.Rds` | binary (e.g. data files) | `861c015721f5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_f.Rds` | binary | `861c015721f5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_g.html` | text/html | `362f17fc5f42` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_g.Rds` | binary (e.g. data files) | `69f42f2b0a43` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_g.Rds` | binary | `69f42f2b0a43` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_h.html` | text/html | `28a4557b2631` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_h.Rds` | binary (e.g. data files) | `00c4cac7074b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_h.Rds` | binary | `00c4cac7074b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_i.html` | text/html | `32426e83e070` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_i.Rds` | binary (e.g. data files) | `aaa4551c2cb5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_i.Rds` | binary | `aaa4551c2cb5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_ic.html` | text/html | `a2b915dba238` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_j.html` | text/html | `631767597e82` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_j.Rds` | binary (e.g. data files) | `2d3fe2efc8b3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_j.Rds` | binary | `2d3fe2efc8b3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_k.html` | text/html | `9fda91f75813` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_k.Rds` | binary (e.g. data files) | `6ab84e8dd500` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1989_k.Rds` | binary | `6ab84e8dd500` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_a.html` | text/html | `b0d1140f615c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_a.Rds` | binary (e.g. data files) | `a5366b2ad94e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_a.Rds` | binary | `a5366b2ad94e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_b.html` | text/html | `24a225ffabaa` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_b.Rds` | binary (e.g. data files) | `2ed26490eec4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_b.Rds` | binary | `2ed26490eec4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_c.html` | text/html | `6771b08c11b5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_c.Rds` | binary (e.g. data files) | `5ec545185a35` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_c.Rds` | binary | `5ec545185a35` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_d.html` | text/html | `47cebbf4fd5e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_d.Rds` | binary (e.g. data files) | `f0c763b4b873` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_d.Rds` | binary | `f0c763b4b873` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_e.html` | text/html | `8417725ab79d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_e.Rds` | binary (e.g. data files) | `67bda93475a9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_e.Rds` | binary | `67bda93475a9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_f.html` | text/html | `f7ae476f2014` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_f.Rds` | binary (e.g. data files) | `2eb9a933c030` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_f.Rds` | binary | `2eb9a933c030` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_g.html` | text/html | `655f39d8e433` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_g.Rds` | binary (e.g. data files) | `7f146e68db10` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_g.Rds` | binary | `7f146e68db10` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_h.html` | text/html | `4929efe2ab05` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_h.Rds` | binary (e.g. data files) | `b85ce16424b7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_h.Rds` | binary | `b85ce16424b7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_hdr.html` | text/html | `b7d306460aa1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_hdr.Rds` | binary (e.g. data files) | `d683e0858f2b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_hdr.Rds` | binary | `d683e0858f2b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_i.html` | text/html | `639f9e2700fc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_i.Rds` | binary (e.g. data files) | `09e26af92e64` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_i.Rds` | binary | `09e26af92e64` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_j.html` | text/html | `b51cd7dddafc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_j.Rds` | binary (e.g. data files) | `b3d17c580272` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_j.Rds` | binary | `b3d17c580272` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_k.html` | text/html | `8b49dfff4812` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_k.Rds` | binary (e.g. data files) | `a6a2ade79ebc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1991_k.Rds` | binary | `a6a2ade79ebc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_a.html` | text/html | `a2408c758e94` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_a.Rds` | binary (e.g. data files) | `e80cc6a56279` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_a.Rds` | binary | `e80cc6a56279` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_b.html` | text/html | `de0d58edbdd4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_b.Rds` | binary (e.g. data files) | `caea715d94cc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_b.Rds` | binary | `caea715d94cc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_c.html` | text/html | `8ffc1d88bc83` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_c.Rds` | binary (e.g. data files) | `c7ba1b182771` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_c.Rds` | binary | `c7ba1b182771` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_d.html` | text/html | `961388f57969` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_d.Rds` | binary (e.g. data files) | `f589cc0f6c72` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_d.Rds` | binary | `f589cc0f6c72` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_e.html` | text/html | `4994b2156e73` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_e.Rds` | binary (e.g. data files) | `78b712ca6548` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_e.Rds` | binary | `78b712ca6548` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_f.html` | text/html | `85eddf677842` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_f.Rds` | binary (e.g. data files) | `ab1150022223` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_f.Rds` | binary | `ab1150022223` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_g.html` | text/html | `e22c0f87442a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_g.Rds` | binary (e.g. data files) | `4a26366792e2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_g.Rds` | binary | `4a26366792e2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_h.html` | text/html | `0c1b54693d7c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_h.Rds` | binary (e.g. data files) | `804262258a38` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_h.Rds` | binary | `804262258a38` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_i.html` | text/html | `c14239115961` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_i.Rds` | binary (e.g. data files) | `f946c5fbd23f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_i.Rds` | binary | `f946c5fbd23f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_ic.html` | text/html | `08025bfadbcb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_j.html` | text/html | `c1fd9dee80dc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_j.Rds` | binary (e.g. data files) | `636d99302cc4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_j.Rds` | binary | `636d99302cc4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_k.html` | text/html | `832f49f4ec07` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_k.Rds` | binary (e.g. data files) | `2de122b6d3b2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1992_k.Rds` | binary | `2de122b6d3b2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_a.html` | text/html | `354454244aee` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_a.Rds` | binary (e.g. data files) | `b86ae3f4923a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_a.Rds` | binary | `b86ae3f4923a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_b.html` | text/html | `315691760cba` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_b.Rds` | binary (e.g. data files) | `7f5d558f646e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_b.Rds` | binary | `7f5d558f646e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_c.html` | text/html | `0a13d143897b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_c.Rds` | binary (e.g. data files) | `cd515b26162d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_c.Rds` | binary | `cd515b26162d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_d.html` | text/html | `9289f7e0cf10` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_d.Rds` | binary (e.g. data files) | `be07f527e433` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_d.Rds` | binary | `be07f527e433` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_e.html` | text/html | `6c0750e02240` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_e.Rds` | binary (e.g. data files) | `2d7678156406` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_e.Rds` | binary | `2d7678156406` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_f.html` | text/html | `55aada9ca50c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_f.Rds` | binary (e.g. data files) | `2c3deb1918f6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_f.Rds` | binary | `2c3deb1918f6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_g.html` | text/html | `70b4f4b70c08` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_g.Rds` | binary (e.g. data files) | `bf900adf6106` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_g.Rds` | binary | `bf900adf6106` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_h.html` | text/html | `c6a1296cb705` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_h.Rds` | binary (e.g. data files) | `c66d57f25e1f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_h.Rds` | binary | `c66d57f25e1f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_i.html` | text/html | `6bd90abcfb73` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_i.Rds` | binary (e.g. data files) | `0794af9a15a3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_i.Rds` | binary | `0794af9a15a3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_ic.html` | text/html | `2930af6cb4f4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_j.html` | text/html | `b885e99fed69` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_j.Rds` | binary (e.g. data files) | `b1d24ccd73e1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_j.Rds` | binary | `b1d24ccd73e1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_k.html` | text/html | `2dce285b4eb0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_k.Rds` | binary (e.g. data files) | `79c20bb7c743` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1993_k.Rds` | binary | `79c20bb7c743` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_a.html` | text/html | `de5f19c4c803` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_a.Rds` | binary (e.g. data files) | `fc136bac0344` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_a.Rds` | binary | `fc136bac0344` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_b.html` | text/html | `6137c36d041f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_b.Rds` | binary (e.g. data files) | `e71eb80a2044` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_b.Rds` | binary | `e71eb80a2044` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_c.html` | text/html | `9d5ed1af90d5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_c.Rds` | binary (e.g. data files) | `e0e505290893` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_c.Rds` | binary | `e0e505290893` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_d.html` | text/html | `8e89dbc79d4b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_d.Rds` | binary (e.g. data files) | `34e8ecba6518` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_d.Rds` | binary | `34e8ecba6518` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_e.html` | text/html | `27b20e938b66` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_e.Rds` | binary (e.g. data files) | `eea839a8a725` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_e.Rds` | binary | `eea839a8a725` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_f.html` | text/html | `9d9247e45708` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_f.Rds` | binary (e.g. data files) | `815d8749ee56` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_f.Rds` | binary | `815d8749ee56` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_g.html` | text/html | `c0bfe47a8f8a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_g.Rds` | binary (e.g. data files) | `ac6522fe41d8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_g.Rds` | binary | `ac6522fe41d8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_h.html` | text/html | `6624a1c48dce` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_h.Rds` | binary (e.g. data files) | `aeb87799905e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_h.Rds` | binary | `aeb87799905e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_i.html` | text/html | `6b0c7320acec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_i.Rds` | binary (e.g. data files) | `286f7be02871` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_i.Rds` | binary | `286f7be02871` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_ic.html` | text/html | `9a3e16142e4a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_j.html` | text/html | `e0664da3f7a8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_j.Rds` | binary (e.g. data files) | `eca67771218b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_j.Rds` | binary | `eca67771218b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_k.html` | text/html | `f3bb252f93f2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_k.Rds` | binary (e.g. data files) | `f69cf0838537` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f1a.Rds` | binary (e.g. data files) | `8d6da6ff4e54` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f1994_k.Rds` | binary | `f69cf0838537` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f1a.Rds` | binary | `8d6da6ff4e54` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f1a.xlsx` | unknown | `a23130b34eeb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f2.Rds` | binary (e.g. data files) | `2fe3c054c470` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f2.Rds` | binary | `2fe3c054c470` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f2.xlsx` | unknown | `a8c5b00c0519` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f3.Rds` | binary (e.g. data files) | `010f169f8bd3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f3.Rds` | binary | `010f169f8bd3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2021_f3.xlsx` | unknown | `008bfaea16c1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f1a.Rds` | binary (e.g. data files) | `55e03474973b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f1a.Rds` | binary | `55e03474973b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f1a.xlsx` | unknown | `17862059ee08` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f2.Rds` | binary (e.g. data files) | `5bbe1af89b76` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f2.Rds` | binary | `5bbe1af89b76` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f2.xlsx` | unknown | `2031514d2983` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f3.Rds` | binary (e.g. data files) | `8cbd819687e0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f3.Rds` | binary | `8cbd819687e0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2122_f3.xlsx` | unknown | `3918352c5cc6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f1a.Rds` | binary (e.g. data files) | `f1521ded5a0c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f1a.Rds` | binary | `f1521ded5a0c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f1a.xlsx` | unknown | `fb3e881df935` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f2.Rds` | binary (e.g. data files) | `ccb4b02e2918` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f2.Rds` | binary | `ccb4b02e2918` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f2.xlsx` | unknown | `bb97db634e69` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f3.Rds` | binary (e.g. data files) | `0273a2ef67ef` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f3.Rds` | binary | `0273a2ef67ef` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f2324_f3.xlsx` | unknown | `fad8969019fa` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_a.html` | text/html | `4e9b09d0014c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_a.Rds` | binary (e.g. data files) | `447d41e2e425` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_a.Rds` | binary | `447d41e2e425` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_b.html` | text/html | `ec19afd6c512` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_b.Rds` | binary (e.g. data files) | `58e49d72c515` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_b.Rds` | binary | `58e49d72c515` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_e.html` | text/html | `4a8ede95f000` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_e.Rds` | binary (e.g. data files) | `cf5b574c6c01` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_e.Rds` | binary | `cf5b574c6c01` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_hd.html` | text/html | `7cbebfaedd7a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_hd.Rds` | binary (e.g. data files) | `e5c8b6259c9a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f8990_hd.Rds` | binary | `e5c8b6259c9a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_a.html` | text/html | `1b52e9a7da33` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_a.Rds` | binary (e.g. data files) | `b1a348962e7f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_a.Rds` | binary | `b1a348962e7f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_b.html` | text/html | `c0ed5ce0e6f7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_b.Rds` | binary (e.g. data files) | `496de8a7fc3f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_b.Rds` | binary | `496de8a7fc3f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_c.html` | text/html | `596795aa857c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_c.Rds` | binary (e.g. data files) | `fb5b9f7138b9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_c.Rds` | binary | `fb5b9f7138b9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_c5.html` | text/html | `6f93469d3826` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_c5.Rds` | binary (e.g. data files) | `a0de46a0da1b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_c5.Rds` | binary | `a0de46a0da1b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_d.html` | text/html | `818a5ea335d1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_d.Rds` | binary (e.g. data files) | `3b0df7cc53cc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_d.Rds` | binary | `3b0df7cc53cc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_e.html` | text/html | `54cd1da1f84b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_e.Rds` | binary (e.g. data files) | `74d266acf495` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_e.Rds` | binary | `74d266acf495` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_f.html` | text/html | `dc774ac88f70` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_f.Rds` | binary (e.g. data files) | `d7b33a03c85f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_f.Rds` | binary | `d7b33a03c85f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_g.html` | text/html | `ef90cb1e97c0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_g.Rds` | binary (e.g. data files) | `2af2b4736b3d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_g.Rds` | binary | `2af2b4736b3d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_h.html` | text/html | `892893494fd5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_h.Rds` | binary (e.g. data files) | `778f2aeeca85` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_h.Rds` | binary | `778f2aeeca85` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_i.html` | text/html | `ff06e882a2bd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_i.Rds` | binary (e.g. data files) | `579be7145d23` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_i.Rds` | binary | `579be7145d23` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_ic.html` | text/html | `c973d5660644` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_j.html` | text/html | `0437d578d5e5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_j.Rds` | binary (e.g. data files) | `d2796524bdfa` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_j.Rds` | binary | `d2796524bdfa` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_k.html` | text/html | `1d75e905777f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_k.Rds` | binary (e.g. data files) | `60355cb6fe9e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9495_k.Rds` | binary | `60355cb6fe9e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_a.html` | text/html | `53e2bbad3aac` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_a.Rds` | binary (e.g. data files) | `f72f663982a9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_a.Rds` | binary | `f72f663982a9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_b.html` | text/html | `eb069fa170b6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_b.Rds` | binary (e.g. data files) | `48b21b190aee` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_b.Rds` | binary | `48b21b190aee` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_c.html` | text/html | `08f79fa34c4a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_c.Rds` | binary (e.g. data files) | `5af48a45fb10` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_c.Rds` | binary | `5af48a45fb10` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_c5.html` | text/html | `fa2a7c099817` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_c5.Rds` | binary (e.g. data files) | `2ef8c746237a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_c5.Rds` | binary | `2ef8c746237a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_cn.html` | text/html | `53c40c1815f1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_cn.Rds` | binary (e.g. data files) | `9671adb30e85` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_cn.Rds` | binary | `9671adb30e85` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_d.html` | text/html | `0c533f53e653` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_d.Rds` | binary (e.g. data files) | `70de9d29d2b0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_d.Rds` | binary | `70de9d29d2b0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_e.html` | text/html | `21d033faf6a0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_e.Rds` | binary (e.g. data files) | `d2c53c4b00f7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_e.Rds` | binary | `d2c53c4b00f7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_f.html` | text/html | `683339b55776` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_f.Rds` | binary (e.g. data files) | `ccc3eee736d9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_f.Rds` | binary | `ccc3eee736d9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_g.html` | text/html | `bd0de05c96a7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_g.Rds` | binary (e.g. data files) | `c81cd06a98be` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_g.Rds` | binary | `c81cd06a98be` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_h.html` | text/html | `74cd698b3636` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_h.Rds` | binary (e.g. data files) | `41cf3dc5f471` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_h.Rds` | binary | `41cf3dc5f471` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_i.html` | text/html | `a2137824669d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_i.Rds` | binary (e.g. data files) | `2ee70786cbce` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_i.Rds` | binary | `2ee70786cbce` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_ic.html` | text/html | `932be072d9ae` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_j.html` | text/html | `60b50a2d6ca1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_j.Rds` | binary (e.g. data files) | `caef0f556d4a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_j.Rds` | binary | `caef0f556d4a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_k.html` | text/html | `7ed0df3c4628` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_k.Rds` | binary (e.g. data files) | `1e14063d2924` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9596_k.Rds` | binary | `1e14063d2924` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9697_f1.html` | text/html | `b0ac27038e39` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9697_f1.Rds` | binary (e.g. data files) | `85c22785c18a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9697_f2.Rds` | binary (e.g. data files) | `1b306c67e64d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9697_f1.Rds` | binary | `85c22785c18a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9697_f2.Rds` | binary | `1b306c67e64d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9697_f2.xls` | application/vnd.ms-excel | `961f5ea33e92` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_c5.html` | text/html | `92ca575c2124` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_c5.Rds` | binary (e.g. data files) | `0cb475342918` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_c5.Rds` | binary | `0cb475342918` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_cn.html` | text/html | `f90c61a0ddf4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_cn.Rds` | binary (e.g. data files) | `c21d096bafef` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_cn.Rds` | binary | `c21d096bafef` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f1.html` | text/html | `cb8d5e7e14b2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f1.Rds` | binary (e.g. data files) | `ecb58e1e65b4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f1.Rds` | binary | `ecb58e1e65b4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f2.html` | text/html | `68d9fc9654b0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f2.Rds` | binary (e.g. data files) | `40ba538cd44b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f2.Rds` | binary | `40ba538cd44b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f3.html` | text/html | `7820b516a30d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f3.Rds` | binary (e.g. data files) | `a056076395e9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9798_f3.Rds` | binary | `a056076395e9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_c5.html` | text/html | `089804259314` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_c5.Rds` | binary (e.g. data files) | `4cebd3c7ec67` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_c5.Rds` | binary | `4cebd3c7ec67` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_cn.html` | text/html | `d741f2251af2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_cn.Rds` | binary (e.g. data files) | `9a13fcb1f817` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_cn.Rds` | binary | `9a13fcb1f817` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f1.html` | text/html | `b3ac95d87d97` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f1.Rds` | binary (e.g. data files) | `eafa4fd30d0b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f1.Rds` | binary | `eafa4fd30d0b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f2.html` | text/html | `6195d0d57f14` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f2.Rds` | binary (e.g. data files) | `d8455ad7c263` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f2.Rds` | binary | `d8455ad7c263` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f3.html` | text/html | `5969b0eaa599` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f3.Rds` | binary (e.g. data files) | `8cce4f0132c3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9899_f3.Rds` | binary | `8cce4f0132c3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900_f1.html` | text/html | `9465aba0ee94` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900_f1.Rds` | binary (e.g. data files) | `61f8adcc8801` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900_f1.Rds` | binary | `61f8adcc8801` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900f2.html` | text/html | `93affad7bf14` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900f2.Rds` | binary (e.g. data files) | `90838a061847` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900f2.Rds` | binary | `90838a061847` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900f3.html` | text/html | `4590a7ae840d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900f3.Rds` | binary (e.g. data files) | `731a189e955f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/f9900f3.Rds` | binary | `731a189e955f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Finance/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/dfr2005.html` | text/html | `0b751f0a9cbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/dfr2005.Rds` | binary (e.g. data files) | `78ae195e7a4a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2021.Rds` | binary (e.g. data files) | `4e1089ad76e8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/dfr2005.Rds` | binary | `78ae195e7a4a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2021.Rds` | binary | `4e1089ad76e8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2021.xlsx` | unknown | `6ee6281f6239` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2022.Rds` | binary (e.g. data files) | `89639f7bb523` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2022.Rds` | binary | `89639f7bb523` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2022.xlsx` | unknown | `936d6d235875` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2023.Rds` | binary (e.g. data files) | `0ecd3aa3904d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2023.Rds` | binary | `0ecd3aa3904d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2023.xlsx` | unknown | `e71ab545700b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2024.Rds` | binary (e.g. data files) | `8449e1a8a9f1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvadm2024.Rds` | binary | `8449e1a8a9f1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvAdm2024.xlsx` | unknown | `869778b69094` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2021.Rds` | binary (e.g. data files) | `d6fbc056e55d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2021.Rds` | binary | `d6fbc056e55d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2021.xlsx` | unknown | `36b4f9af99a5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2022.Rds` | binary (e.g. data files) | `0b1611f00c50` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2022.Rds` | binary | `0b1611f00c50` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2022.xlsx` | unknown | `2971f774b1d5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2023.Rds` | binary (e.g. data files) | `158d022d5380` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2023.Rds` | binary | `158d022d5380` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2023.xlsx` | unknown | `8e6b9cecb214` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2024.Rds` | binary (e.g. data files) | `37a877eb6cd3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2024.Rds` | binary | `37a877eb6cd3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drval2024.xlsx` | unknown | `b5b4ba8c1683` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2021.Rds` | binary (e.g. data files) | `caedb0cf9f93` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2021.Rds` | binary | `caedb0cf9f93` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2021.xlsx` | unknown | `adafa4464453` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2022.Rds` | binary (e.g. data files) | `ba2a11c8cab6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2022.Rds` | binary | `ba2a11c8cab6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2022.xlsx` | unknown | `e58333c219c3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2023.Rds` | binary (e.g. data files) | `22fb647b3701` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2023.Rds` | binary | `22fb647b3701` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2023.xlsx` | unknown | `134ad745c62f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2024.Rds` | binary (e.g. data files) | `efbb90566eac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2024.Rds` | binary | `efbb90566eac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvc2024.xlsx` | unknown | `c2e2da2ea8b3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/DRVC2024_dict.xlsx` | unknown | `c5b1371b28ea` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvcost2024.Rds` | binary (e.g. data files) | `0f3a60323411` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvcost2024.Rds` | binary | `0f3a60323411` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvcost2024.xlsx` | unknown | `2434615c2d9e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122021.Rds` | binary (e.g. data files) | `4b1073523357` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122021.Rds` | binary | `4b1073523357` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122021.xlsx` | unknown | `d8a59a6f41a5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122022.Rds` | binary (e.g. data files) | `194cec662955` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122022.Rds` | binary | `194cec662955` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122022.xlsx` | unknown | `3e5027922c9d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122023.Rds` | binary (e.g. data files) | `b65ae55c1796` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122023.Rds` | binary | `b65ae55c1796` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122023.xlsx` | unknown | `bbe29bb98855` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122024.Rds` | binary (e.g. data files) | `a2a3ad0a2ba7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122024.Rds` | binary | `a2a3ad0a2ba7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef122024.xlsx` | unknown | `f705c5cc7137` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/DRVEF122024_dict.xlsx` | unknown | `102005ecf52e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2021.Rds` | binary (e.g. data files) | `71e92bc455a9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2021.Rds` | binary | `71e92bc455a9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2021.xlsx` | unknown | `69e37c0acd0d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2022.Rds` | binary (e.g. data files) | `e145cd3b8a28` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2022.Rds` | binary | `e145cd3b8a28` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2022.xlsx` | unknown | `af1951e2ae60` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2023.Rds` | binary (e.g. data files) | `3686e24e7060` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2023.Rds` | binary | `3686e24e7060` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2023.xlsx` | unknown | `7b84345d0222` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2024.Rds` | binary (e.g. data files) | `e20d63e915b1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2024.Rds` | binary | `e20d63e915b1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvef2024.xlsx` | unknown | `eb288f084a2c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2021.Rds` | binary (e.g. data files) | `af60921213d3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2021.Rds` | binary | `af60921213d3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2021.xlsx` | unknown | `bac269704936` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2022.Rds` | binary (e.g. data files) | `716fd0867cb2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2022.Rds` | binary | `716fd0867cb2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2022.xlsx` | unknown | `a2cea0d63c4c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2023.Rds` | binary (e.g. data files) | `2881828dbd6a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2023.Rds` | binary | `2881828dbd6a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2023.xlsx` | unknown | `6ec71d764dee` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2024.Rds` | binary (e.g. data files) | `0f3d914da45d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2024.Rds` | binary | `0f3d914da45d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvf2024.xlsx` | unknown | `5e69dc345658` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2021.Rds` | binary (e.g. data files) | `01432d67a230` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2021.Rds` | binary | `01432d67a230` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2021.xlsx` | unknown | `499baa66baa5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2022.Rds` | binary (e.g. data files) | `f6242e24f895` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2022.Rds` | binary | `f6242e24f895` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2022.xlsx` | unknown | `c9b854c63c31` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2023.Rds` | binary (e.g. data files) | `79c5690b0e42` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2023.Rds` | binary | `79c5690b0e42` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2023.xlsx` | unknown | `f0187e3c26b9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2024.Rds` | binary (e.g. data files) | `6f3f0a3308b0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2024.Rds` | binary | `6f3f0a3308b0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvgr2024.xlsx` | unknown | `505e420bb21d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2021.Rds` | binary (e.g. data files) | `2b85559763c8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2021.Rds` | binary | `2b85559763c8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2021.xlsx` | unknown | `ee8b6e318c62` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2022.Rds` | binary (e.g. data files) | `ae36444523ed` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2022.Rds` | binary | `ae36444523ed` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2022.xlsx` | unknown | `5c3cd2957de2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2023.Rds` | binary (e.g. data files) | `f39811932e61` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2023.Rds` | binary | `f39811932e61` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2023.xlsx` | unknown | `9a44d1c2860c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2024.Rds` | binary (e.g. data files) | `5c661ccd4260` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2024.Rds` | binary | `5c661ccd4260` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvhr2024.xlsx` | unknown | `23a6db53c475` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2021.Rds` | binary (e.g. data files) | `e3eed7777571` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2021.Rds` | binary | `e3eed7777571` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2021.xlsx` | unknown | `eaf3cd1525bc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2022.Rds` | binary (e.g. data files) | `08e8b4136d0a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2022.Rds` | binary | `08e8b4136d0a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2022.xlsx` | unknown | `7209e4411eac` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2023.Rds` | binary (e.g. data files) | `b2277a0f1735` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2023.Rds` | binary | `b2277a0f1735` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvic2023.xlsx` | unknown | `2c49339df9ab` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2021.Rds` | binary (e.g. data files) | `f4c60cf48680` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2021.Rds` | binary | `f4c60cf48680` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2021.xlsx` | unknown | `b2be39d10b6d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2022.Rds` | binary (e.g. data files) | `ad9fb23c2bd8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2022.Rds` | binary | `ad9fb23c2bd8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2022.xlsx` | unknown | `4f3306b4dd4e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2023.Rds` | binary (e.g. data files) | `5bb9b9d18262` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2023.Rds` | binary | `5bb9b9d18262` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2023.xlsx` | unknown | `6a202c8220f0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2024.Rds` | binary (e.g. data files) | `922aa751e0e3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2024.Rds` | binary | `922aa751e0e3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Frequently used-Derived variables/drvom2024.xlsx` | unknown | `5cde2fffd61a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997.html` | text/html | `9b0390de5546` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997.Rds` | binary (e.g. data files) | `b9eee46ff56e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997.Rds` | binary | `b9eee46ff56e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997_ath_aid.html` | text/html | `17fce449aac3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997_ath_aid.Rds` | binary (e.g. data files) | `82187a5764d1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997_ath_aid.Rds` | binary | `82187a5764d1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997_l2.html` | text/html | `53d51339e219` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997_l2.Rds` | binary (e.g. data files) | `7475b46abfdf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997_l2.Rds` | binary | `7475b46abfdf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997ath.html` | text/html | `112bbb2fdb28` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997ath.Rds` | binary (e.g. data files) | `136a95467a70` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1997ath.Rds` | binary | `136a95467a70` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998.html` | text/html | `0add94a8cd5a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998.Rds` | binary (e.g. data files) | `96f969d63e31` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998.Rds` | binary | `96f969d63e31` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998_ath_aid.html` | text/html | `962f7c7f7ab4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998_ath_aid.Rds` | binary (e.g. data files) | `8dc2fcbd08b0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998_ath_aid.Rds` | binary | `8dc2fcbd08b0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998_l2.html` | text/html | `c04e1a0aff32` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998_l2.Rds` | binary (e.g. data files) | `1704894c73c8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998_l2.Rds` | binary | `1704894c73c8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998ath.html` | text/html | `33a01c2e0110` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998ath.Rds` | binary (e.g. data files) | `7081e2fcd240` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1998ath.Rds` | binary | `7081e2fcd240` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999.html` | text/html | `24a8c20c0ac5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999.Rds` | binary (e.g. data files) | `183258646804` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999.Rds` | binary | `183258646804` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999_ath_aid.html` | text/html | `0ef575c7f648` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999_ath_aid.Rds` | binary (e.g. data files) | `58324c45c6dd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999_ath_aid.Rds` | binary | `58324c45c6dd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999_l2.html` | text/html | `e4b29d8f2b68` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999_l2.Rds` | binary (e.g. data files) | `610e5e6dba8d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999_l2.Rds` | binary | `610e5e6dba8d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999ath.html` | text/html | `fcaf1691cd7a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999ath.Rds` | binary (e.g. data files) | `8a0d162bfd59` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr1999ath.Rds` | binary | `8a0d162bfd59` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000.html` | text/html | `8b0b8b28fedc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000.Rds` | binary (e.g. data files) | `f6f1ba2c3fe1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000.Rds` | binary | `f6f1ba2c3fe1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000_ath_aid.html` | text/html | `5d7b6c4eb1e2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000_ath_aid.Rds` | binary (e.g. data files) | `bb2fe31e82b8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000_ath_aid.Rds` | binary | `bb2fe31e82b8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000_l2.html` | text/html | `5d28b06224c8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000_l2.Rds` | binary (e.g. data files) | `1d84fad55880` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000_l2.Rds` | binary | `1d84fad55880` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000ath.html` | text/html | `159dd8f64f6d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000ath.Rds` | binary (e.g. data files) | `b8eb1d30f714` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2000ath.Rds` | binary | `b8eb1d30f714` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001.html` | text/html | `38e717f6b08c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001.Rds` | binary (e.g. data files) | `0ad04025ddac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001.Rds` | binary | `0ad04025ddac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001_ath_aid.html` | text/html | `4f5771b0b174` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001_ath_aid.Rds` | binary (e.g. data files) | `144a387321d9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001_ath_aid.Rds` | binary | `144a387321d9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001_l2.html` | text/html | `e854d3f608a8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001_l2.Rds` | binary (e.g. data files) | `e0338e612fed` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001_l2.Rds` | binary | `e0338e612fed` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001ath.html` | text/html | `48aaf667934c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001ath.Rds` | binary (e.g. data files) | `69d43fcb2005` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2001ath.Rds` | binary | `69d43fcb2005` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002.html` | text/html | `ebbac66f2155` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002.Rds` | binary (e.g. data files) | `eeafa4f0542a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002.Rds` | binary | `eeafa4f0542a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002_ath_aid.html` | text/html | `067b2559a883` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002_ath_aid.Rds` | binary (e.g. data files) | `c768cd69d73c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002_ath_aid.Rds` | binary | `c768cd69d73c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002ath.html` | text/html | `c79d13c511e6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002ath.Rds` | binary (e.g. data files) | `4c4d940cda89` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2002ath.Rds` | binary | `4c4d940cda89` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003.html` | text/html | `3bbf3035f1d8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003.Rds` | binary (e.g. data files) | `5dac9709acfe` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003.Rds` | binary | `5dac9709acfe` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003_ath_aid.html` | text/html | `a687816e5563` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003_ath_aid.Rds` | binary (e.g. data files) | `77e0c6c24965` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003_ath_aid.Rds` | binary | `77e0c6c24965` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003ath.html` | text/html | `76952e39b5de` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003ath.Rds` | binary (e.g. data files) | `acc3bd72e374` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004.Rds` | binary (e.g. data files) | `cddfcccacf0c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2003ath.Rds` | binary | `acc3bd72e374` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004.Rds` | binary | `cddfcccacf0c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004.xlsx` | unknown | `ec896e9ba2b9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004_ath_aid.Rds` | binary (e.g. data files) | `02b36d8da9c8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004_ath_aid.Rds` | binary | `02b36d8da9c8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004_ath_aid.xlsx` | unknown | `0bac9be790f2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004_l2.Rds` | binary (e.g. data files) | `e1556f622dc1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004_l2.Rds` | binary | `e1556f622dc1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004_l2.xlsx` | unknown | `b2eedc42f51a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004ath.Rds` | binary (e.g. data files) | `36a83d267ce9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004ath.Rds` | binary | `36a83d267ce9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2004ath.xlsx` | unknown | `c250fc3439ee` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005.Rds` | binary (e.g. data files) | `4bc1caeaa4b0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005.Rds` | binary | `4bc1caeaa4b0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005.xlsx` | unknown | `0c0e717f8533` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005_ath_aid.Rds` | binary (e.g. data files) | `ea16e4a5fd0e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005_ath_aid.Rds` | binary | `ea16e4a5fd0e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005_ath_aid.xlsx` | unknown | `22383c910988` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005_l2.Rds` | binary (e.g. data files) | `4b015818741e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005_l2.Rds` | binary | `4b015818741e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005_l2.xlsx` | unknown | `6beb42e9b015` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005ath.Rds` | binary (e.g. data files) | `30448650836d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005ath.Rds` | binary | `30448650836d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2005ath.xlsx` | unknown | `ba104791d18c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006.Rds` | binary (e.g. data files) | `25e69504a58f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006.Rds` | binary | `25e69504a58f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006.xlsx` | unknown | `0464a6ef3ed9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006_ath_aid.Rds` | binary (e.g. data files) | `0cb4543377e7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006_ath_aid.Rds` | binary | `0cb4543377e7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006_ath_aid.xlsx` | unknown | `4b8f8ab15a7a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006_l2.Rds` | binary (e.g. data files) | `7aa36bff2fd7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006_l2.Rds` | binary | `7aa36bff2fd7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006_l2.xlsx` | unknown | `cd3cf1aba3f0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006ath.Rds` | binary (e.g. data files) | `00c03fffa7b7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006ath.Rds` | binary | `00c03fffa7b7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2006ath.xlsx` | unknown | `e9793c5bb365` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2007.Rds` | binary (e.g. data files) | `c3e6707d0780` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2007.Rds` | binary | `c3e6707d0780` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2007.xlsx` | unknown | `4101ed5dd580` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2007_l2.Rds` | binary (e.g. data files) | `208f2308201d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2007_l2.Rds` | binary | `208f2308201d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2007_l2.xlsx` | unknown | `4aa0d1ed7221` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2008.Rds` | binary (e.g. data files) | `832ce3b40a0a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2008.Rds` | binary | `832ce3b40a0a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2008.xlsx` | unknown | `7c18d9a0c849` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2008_l2.Rds` | binary (e.g. data files) | `bcdd8e0f7216` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2008_l2.Rds` | binary | `bcdd8e0f7216` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2008_l2.xlsx` | unknown | `7c1e748c7685` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2009.Rds` | binary (e.g. data files) | `2a272ec0fef8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2009.Rds` | binary | `2a272ec0fef8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2009.xls` | application/vnd.ms-excel | `f55814282eeb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2009_l2.Rds` | binary (e.g. data files) | `e075a8eae1be` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2009_l2.Rds` | binary | `e075a8eae1be` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2009_l2.xls` | application/vnd.ms-excel | `055a4b927e05` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_08.Rds` | binary (e.g. data files) | `eb20ff409537` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_08.Rds` | binary | `eb20ff409537` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_08.xlsx` | unknown | `282242fc8d4a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_09.Rds` | binary (e.g. data files) | `224e2b816b67` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_09.Rds` | binary | `224e2b816b67` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_09.xls` | application/vnd.ms-excel | `92d0f6aec1f6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_10.Rds` | binary (e.g. data files) | `259afb9b4ce7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_10.Rds` | binary | `259afb9b4ce7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_10.xls` | application/vnd.ms-excel | `6641bd276edd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_11.Rds` | binary (e.g. data files) | `b8ef38a7c83a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_11.Rds` | binary | `b8ef38a7c83a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_11.xls` | application/vnd.ms-excel | `82432d4799ac` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_12.Rds` | binary (e.g. data files) | `8c7230f58e5f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_12.Rds` | binary | `8c7230f58e5f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_12.xls` | application/vnd.ms-excel | `3b3ec9df4f80` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_13.Rds` | binary (e.g. data files) | `000a892c4143` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_13.Rds` | binary | `000a892c4143` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_13.xlsx` | unknown | `a5d46e0433ea` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_14.Rds` | binary (e.g. data files) | `565751768779` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_14.Rds` | binary | `565751768779` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_14.xlsx` | unknown | `cfa0924cfb95` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_15.Rds` | binary (e.g. data files) | `9dfb20a3a672` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_15.Rds` | binary | `9dfb20a3a672` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_15.xlsx` | unknown | `291672689fdc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_16.Rds` | binary (e.g. data files) | `a544d7dd77c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_16.Rds` | binary | `a544d7dd77c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_16.xlsx` | unknown | `3885de1fad93` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_17.Rds` | binary (e.g. data files) | `5d0755b081df` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_17.Rds` | binary | `5d0755b081df` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_17.xlsx` | unknown | `ec99cf4d0c54` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_18.Rds` | binary (e.g. data files) | `6516638d8939` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_18.Rds` | binary | `6516638d8939` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_18.xlsx` | unknown | `dd1189e2413f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_19.Rds` | binary (e.g. data files) | `0f1dbd397389` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_19.Rds` | binary | `0f1dbd397389` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_19.xlsx` | unknown | `c329a4a47d47` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_20.Rds` | binary (e.g. data files) | `77376c7ac85e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_20.Rds` | binary | `77376c7ac85e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_20.xlsx` | unknown | `273a2d0f3bb1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_21.Rds` | binary (e.g. data files) | `77e2579f5fd1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_21.Rds` | binary | `77e2579f5fd1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_21.xlsx` | unknown | `65c0d1e3c8a1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_22.Rds` | binary (e.g. data files) | `bf74fcf9706e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_22.Rds` | binary | `bf74fcf9706e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_22.xlsx` | unknown | `38bdc2912557` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_23.Rds` | binary (e.g. data files) | `1bed3b162828` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_23.Rds` | binary | `1bed3b162828` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_23.xlsx` | unknown | `6b1028bc4859` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_24.Rds` | binary (e.g. data files) | `601e0e6696ca` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_24.Rds` | binary | `601e0e6696ca` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr200_24.xlsx` | unknown | `92aca8473407` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2010.Rds` | binary (e.g. data files) | `a63b54f87633` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2010.Rds` | binary | `a63b54f87633` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2010.xls` | application/vnd.ms-excel | `c998fa5a06a8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2010_l2.Rds` | binary (e.g. data files) | `3e9c63bb76e4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2010_l2.Rds` | binary | `3e9c63bb76e4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2010_l2.xls` | application/vnd.ms-excel | `6129b9f7ec15` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2011.Rds` | binary (e.g. data files) | `527c95f07be5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2011.Rds` | binary | `527c95f07be5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2011.xls` | application/vnd.ms-excel | `b7207b6e81fb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2011_l2.Rds` | binary (e.g. data files) | `3c5b7486f7d0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2011_l2.Rds` | binary | `3c5b7486f7d0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2011_l2.xls` | application/vnd.ms-excel | `3082087ce4af` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2012.Rds` | binary (e.g. data files) | `620e11dc7fd5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2012.Rds` | binary | `620e11dc7fd5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2012.xls` | application/vnd.ms-excel | `72b03f433f5f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2012_l2.Rds` | binary (e.g. data files) | `dfb15910122b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2012_l2.Rds` | binary | `dfb15910122b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2012_l2.xls` | application/vnd.ms-excel | `5312bbc45399` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2013.Rds` | binary (e.g. data files) | `7d3452b244ce` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2013.Rds` | binary | `7d3452b244ce` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2013.xlsx` | unknown | `4daf33956679` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2013_l2.Rds` | binary (e.g. data files) | `af9e617d2d02` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2013_l2.Rds` | binary | `af9e617d2d02` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2013_l2.xlsx` | unknown | `f5ee0f3eb936` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2014.Rds` | binary (e.g. data files) | `08758bfc2826` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2014.Rds` | binary | `08758bfc2826` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2014.xlsx` | unknown | `b22dc81c551d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2014_l2.Rds` | binary (e.g. data files) | `375efafee627` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2014_l2.Rds` | binary | `375efafee627` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2014_l2.xlsx` | unknown | `42f398273596` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2015.Rds` | binary (e.g. data files) | `d024b9af237a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2015.Rds` | binary | `d024b9af237a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2015.xlsx` | unknown | `61e6c5b2de27` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2015_l2.Rds` | binary (e.g. data files) | `d1803baa4562` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2015_l2.Rds` | binary | `d1803baa4562` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2015_l2.xlsx` | unknown | `441ca5128fee` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016.Rds` | binary (e.g. data files) | `5c48002c088d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016.Rds` | binary | `5c48002c088d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016.xlsx` | unknown | `24ee5b975723` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016_l2.Rds` | binary (e.g. data files) | `ea35977edcf9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016_l2.Rds` | binary | `ea35977edcf9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016_l2.xlsx` | unknown | `058d41a756db` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016_pell_ssl.Rds` | binary (e.g. data files) | `9fbbed46cbc1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016_pell_ssl.Rds` | binary | `9fbbed46cbc1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2016_pell_ssl.xlsx` | unknown | `91e2bc2f9d23` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017.Rds` | binary (e.g. data files) | `99ae5e7fcffd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017.Rds` | binary | `99ae5e7fcffd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017.xlsx` | unknown | `24c86a863aa2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017_l2.Rds` | binary (e.g. data files) | `9221397f1274` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017_l2.Rds` | binary | `9221397f1274` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017_l2.xlsx` | unknown | `4f9741783615` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017_pell_ssl.Rds` | binary (e.g. data files) | `6fa2712e47cc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017_pell_ssl.Rds` | binary | `6fa2712e47cc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2017_pell_ssl.xlsx` | unknown | `7e9f07fe57ec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018.Rds` | binary (e.g. data files) | `1c910d7e915a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018.Rds` | binary | `1c910d7e915a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018.xlsx` | unknown | `e93fe0939344` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018_l2.Rds` | binary (e.g. data files) | `2ad8339d52dc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018_l2.Rds` | binary | `2ad8339d52dc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018_l2.xlsx` | unknown | `405e32f2c59e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018_pell_ssl.Rds` | binary (e.g. data files) | `8d540429a0ce` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018_pell_ssl.Rds` | binary | `8d540429a0ce` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2018_pell_ssl.xlsx` | unknown | `4bc3ff916548` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019.Rds` | binary (e.g. data files) | `674d7a77a935` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019.Rds` | binary | `674d7a77a935` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019.xlsx` | unknown | `e4c63560c50a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019_l2.Rds` | binary (e.g. data files) | `22f00128c2ec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019_l2.Rds` | binary | `22f00128c2ec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019_l2.xlsx` | unknown | `4d8eaa029f52` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019_pell_ssl.Rds` | binary (e.g. data files) | `d2421ea1b084` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019_pell_ssl.Rds` | binary | `d2421ea1b084` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2019_pell_ssl.xlsx` | unknown | `b2ad6603f038` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020.Rds` | binary (e.g. data files) | `4b3dc986892f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020.Rds` | binary | `4b3dc986892f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020.xlsx` | unknown | `4a5d9b74386d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020_l2.Rds` | binary (e.g. data files) | `b7d632b62342` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020_l2.Rds` | binary | `b7d632b62342` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020_l2.xlsx` | unknown | `cf29833d9b6a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020_pell_ssl.Rds` | binary (e.g. data files) | `bf425746adb9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020_pell_ssl.Rds` | binary | `bf425746adb9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2020_pell_ssl.xlsx` | unknown | `f62aecce0e05` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021.Rds` | binary (e.g. data files) | `083bd6f10fef` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021.Rds` | binary | `083bd6f10fef` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021.xlsx` | unknown | `076651d3af16` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021_l2.Rds` | binary (e.g. data files) | `cbf1297932ec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021_l2.Rds` | binary | `cbf1297932ec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021_l2.xlsx` | unknown | `5577efdda324` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021_pell_ssl.Rds` | binary (e.g. data files) | `225071011959` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021_pell_ssl.Rds` | binary | `225071011959` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2021_pell_ssl.xlsx` | unknown | `212208925e81` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022.Rds` | binary (e.g. data files) | `3507339eaf4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022.Rds` | binary | `3507339eaf4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022.xlsx` | unknown | `9b2012477da0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022_l2.Rds` | binary (e.g. data files) | `17f1c8e593b4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022_l2.Rds` | binary | `17f1c8e593b4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022_l2.xlsx` | unknown | `f5d139e2057b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022_pell_ssl.Rds` | binary (e.g. data files) | `584168043f9b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022_pell_ssl.Rds` | binary | `584168043f9b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2022_pell_ssl.xlsx` | unknown | `0895eef540a7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023.Rds` | binary (e.g. data files) | `4a8d8b6bed60` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023.Rds` | binary | `4a8d8b6bed60` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023.xlsx` | unknown | `a2774c357e5f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023_l2.Rds` | binary (e.g. data files) | `beef47e6fb14` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023_l2.Rds` | binary | `beef47e6fb14` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023_l2.xlsx` | unknown | `36e6ba7e784b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023_pell_ssl.Rds` | binary (e.g. data files) | `5b38245e1d00` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023_pell_ssl.Rds` | binary | `5b38245e1d00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2023_pell_ssl.xlsx` | unknown | `def85d5b5eab` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024.Rds` | binary (e.g. data files) | `f03d80ae2340` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024.Rds` | binary | `f03d80ae2340` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024.xlsx` | unknown | `3cec5dc92318` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024_l2.Rds` | binary (e.g. data files) | `8e5c79cacf92` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024_l2.Rds` | binary | `8e5c79cacf92` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024_l2.xlsx` | unknown | `d5b64378a974` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024_pell_ssl.Rds` | binary (e.g. data files) | `30705cdb1947` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024_pell_ssl.Rds` | binary | `30705cdb1947` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Graduation Rates/gr2024_pell_ssl.xlsx` | unknown | `360b8d7aaa89` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/02081-descriptioncitation.html` | text/html | `f1fd69946058` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/02081-manifest.txt` | plain text (code, logs, notes) | `05d2c0fc5193` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/02081-related_literature.txt` | plain text (code, logs, notes) | `80b42dcf7576` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/02081-manifest.txt` | plain text | `05d2c0fc5193` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/02081-related_literature.txt` | plain text | `80b42dcf7576` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/DS0001/02081-0001-Codebook.pdf` | PDF | `f1757d973e47` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/DS0001/02081-0001-Data.txt` | plain text (code, logs, notes) | `3bf23ce798ab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/DS0001/02081-0001-Data.txt` | plain text | `3bf23ce798ab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Degrees/ICPSR_02081/TermsOfUse.html` | text/html | `21534f57cc0b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/02056-descriptioncitation.html` | text/html | `c9de34ca01c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/02056-manifest.txt` | plain text (code, logs, notes) | `0e07488c50a5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/02056-related_literature.txt` | plain text (code, logs, notes) | `de36095e1b12` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/02056-manifest.txt` | plain text | `0e07488c50a5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/02056-related_literature.txt` | plain text | `de36095e1b12` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/DS0001/02056-0001-Codebook.pdf` | PDF | `f90638fd5375` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/DS0001/02056-0001-Data.tsv` | plain text (code, logs, notes) | `e861f8fc9717` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/DS0001/02056-0001-Data.tsv` | plain text | `e861f8fc9717` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/DS0001/02056-0001-Record_layout.xls` | application/vnd.ms-excel | `1e775f581c68` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02056/TermsOfUse.html` | text/html | `1dcab4d5601e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/02057-descriptioncitation.html` | text/html | `a99ac89a891f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/02057-manifest.txt` | plain text (code, logs, notes) | `c48c7ba9f74a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/02057-related_literature.txt` | plain text (code, logs, notes) | `6d83a4748029` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/02057-manifest.txt` | plain text | `c48c7ba9f74a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/02057-related_literature.txt` | plain text | `6d83a4748029` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/DS0001/02057-0001-Codebook.pdf` | PDF | `30e386ecfc17` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/DS0001/02057-0001-Data.txt` | plain text (code, logs, notes) | `5719dde2b5ab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/DS0001/02057-0001-Data.txt` | plain text | `5719dde2b5ab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/DS0002/02057-0002-Record_layout.xls` | application/vnd.ms-excel | `a886245e05e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02057/TermsOfUse.html` | text/html | `752a04142a33` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02059/02059-descriptioncitation.html` | text/html | `7e3a399e52b5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02059/02059-manifest.txt` | plain text (code, logs, notes) | `44972638d9cb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02059/02059-manifest.txt` | plain text | `44972638d9cb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02059/DS0001/02059-0001-Codebook.pdf` | PDF | `5f7e461da6d8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02059/DS0001/02059-0001-Data.txt` | plain text (code, logs, notes) | `a1bf7b2bf8d8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02059/DS0001/02059-0001-Data.txt` | plain text | `a1bf7b2bf8d8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02059/DS0002/02059-0002-Record_layout.xls` | application/vnd.ms-excel | `a886245e05e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02059/TermsOfUse.html` | text/html | `8b7e48964bce` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02062/02062-descriptioncitation.html` | text/html | `ee4a56bec2c6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02062/02062-manifest.txt` | plain text (code, logs, notes) | `a65cf6c7563e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02062/02062-manifest.txt` | plain text | `a65cf6c7563e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02062/DS0001/02062-0001-Codebook.pdf` | PDF | `89ea28388005` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02062/DS0001/02062-0001-Data.txt` | plain text (code, logs, notes) | `4421ec4c5115` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02062/DS0001/02062-0001-Data.txt` | plain text | `4421ec4c5115` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02062/DS0002/02062-0002-Record_layout.xls` | application/vnd.ms-excel | `a886245e05e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02062/TermsOfUse.html` | text/html | `3e0a8a0c1560` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/02065-descriptioncitation.html` | text/html | `5b8479370b53` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/02065-manifest.txt` | plain text (code, logs, notes) | `e73ce0c7850b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/02065-related_literature.txt` | plain text (code, logs, notes) | `d9dd7b3e3882` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/02065-manifest.txt` | plain text | `e73ce0c7850b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/02065-related_literature.txt` | plain text | `d9dd7b3e3882` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/DS0001/02065-0001-Codebook.pdf` | PDF | `f84360ec2dc7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/DS0001/02065-0001-Data.txt` | plain text (code, logs, notes) | `29f48991fab7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/DS0001/02065-0001-Data.txt` | plain text | `29f48991fab7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/DS0002/02065-0002-Record_layout.xls` | application/vnd.ms-excel | `a886245e05e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02065/TermsOfUse.html` | text/html | `872da7248727` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/02068-descriptioncitation.html` | text/html | `2ddb94766a63` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/02068-manifest.txt` | plain text (code, logs, notes) | `629b619df9ff` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/02068-related_literature.txt` | plain text (code, logs, notes) | `6658e189cb8b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/02068-manifest.txt` | plain text | `629b619df9ff` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/02068-related_literature.txt` | plain text | `6658e189cb8b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/DS0001/02068-0001-Codebook.pdf` | PDF | `bd5638f724cc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/DS0001/02068-0001-Data.txt` | plain text (code, logs, notes) | `9cf9c2491e22` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/DS0001/02068-0001-Data.txt` | plain text | `9cf9c2491e22` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/DS0002/02068-0002-Record_layout.xls` | application/vnd.ms-excel | `a886245e05e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_02068/TermsOfUse.html` | text/html | `58bea5e5666e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/07650-descriptioncitation.html` | text/html | `9711fa8134c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/07650-manifest.txt` | plain text (code, logs, notes) | `60fdb581279e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/07650-related_literature.txt` | plain text (code, logs, notes) | `a382a8ce2c45` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/07650-manifest.txt` | plain text | `60fdb581279e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/07650-related_literature.txt` | plain text | `a382a8ce2c45` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/DS0001/07650-0001-Codebook.pdf` | PDF | `bf31ec7837aa` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/DS0001/07650-0001-Data.txt` | plain text (code, logs, notes) | `5e7930f426e0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/DS0001/07650-0001-Data.txt` | plain text | `5e7930f426e0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/DS0002/07650-0002-Record_layout.xls` | application/vnd.ms-excel | `a886245e05e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Fall Enrollment/ICPSR_07650/TermsOfUse.html` | text/html | `df7adbce66b0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/02094-descriptioncitation.html` | text/html | `c8a75d59135d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/02094-manifest.txt` | plain text (code, logs, notes) | `1d9763ec1980` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/02094-related_literature.txt` | plain text (code, logs, notes) | `0b4751a37c66` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/02094-manifest.txt` | plain text | `1d9763ec1980` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/02094-related_literature.txt` | plain text | `0b4751a37c66` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/DS0001/02094-0001-Codebook.pdf` | PDF | `3189e5d11fc1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/DS0001/02094-0001-Data.txt` | plain text (code, logs, notes) | `5584877fe610` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/DS0001/02094-0001-Data.txt` | plain text | `5584877fe610` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Finance/ICPSR_02094/TermsOfUse.html` | text/html | `026d50229c8c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/02191-descriptioncitation.html` | text/html | `7422b7720ccd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/02191-manifest.txt` | plain text (code, logs, notes) | `a371b52a8dd7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/02191-related_literature.txt` | plain text (code, logs, notes) | `b6e08968eddc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/02191-manifest.txt` | plain text | `a371b52a8dd7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/02191-related_literature.txt` | plain text | `b6e08968eddc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/DS0001/02191-0001-Codebook.pdf` | PDF | `9a189fc3fedf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/DS0001/02191-0001-Data.txt` | plain text (code, logs, notes) | `89a5893f72d1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/DS0001/02191-0001-Data.txt` | plain text | `89a5893f72d1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/DS0002/02191-0002-Record_layout.xls` | application/vnd.ms-excel | `b48495e0f006` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/HEGIS/Salaries/ICPSR_02191/TermsOfUse.html` | text/html | `a9c15fb2c893` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/fa2000hd.html` | text/html | `4b4b27d4b30c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/fa2000hd.Rds` | binary (e.g. data files) | `b6c268ac1fe8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/fa2000hd.Rds` | binary | `b6c268ac1fe8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/fa2001hd.html` | text/html | `e7503d90eeb2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/fa2001hd.Rds` | binary (e.g. data files) | `a25015dc1748` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/fa2001hd.Rds` | binary | `a25015dc1748` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/Flags2024_dict.xlsx` | unknown | `4adc800b38b2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2002.html` | text/html | `4f6697805d85` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2002.Rds` | binary (e.g. data files) | `107eea3cbb1b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2002.Rds` | binary | `107eea3cbb1b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2003.html` | text/html | `0290ccbb496c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2003.Rds` | binary (e.g. data files) | `15fa5081c267` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2004.Rds` | binary (e.g. data files) | `71af3d43a652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2003.Rds` | binary | `15fa5081c267` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2004.Rds` | binary | `71af3d43a652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2004.xlsx` | unknown | `c0a8114dbe78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2005.Rds` | binary (e.g. data files) | `1b6b3171d057` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2005.Rds` | binary | `1b6b3171d057` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2005.xlsx` | unknown | `508995ae228e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2006.Rds` | binary (e.g. data files) | `1c438181b1c0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2006.Rds` | binary | `1c438181b1c0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2006.xlsx` | unknown | `868ce1466e36` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2007.Rds` | binary (e.g. data files) | `bcf87e73a7a0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2007.Rds` | binary | `bcf87e73a7a0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2007.xlsx` | unknown | `4839ee27ada1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2008.Rds` | binary (e.g. data files) | `006fcf9fadeb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2008.Rds` | binary | `006fcf9fadeb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2008.xlsx` | unknown | `7b4b5fec467a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2009.html` | text/html | `57495c1b57f3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2009.Rds` | binary (e.g. data files) | `ba88ab737ed3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2010.Rds` | binary (e.g. data files) | `410e0fc4e580` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2009.Rds` | binary | `ba88ab737ed3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2010.Rds` | binary | `410e0fc4e580` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2010.xls` | application/vnd.ms-excel | `59c11676c573` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2011.Rds` | binary (e.g. data files) | `d35700a27431` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2011.Rds` | binary | `d35700a27431` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2011.xls` | application/vnd.ms-excel | `6101922e258d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2012.Rds` | binary (e.g. data files) | `e17159aedc52` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2012.Rds` | binary | `e17159aedc52` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2012.xls` | application/vnd.ms-excel | `866c5190fc2e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2013.Rds` | binary (e.g. data files) | `fc3616249a60` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2013.Rds` | binary | `fc3616249a60` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2013.xlsx` | unknown | `91efdd8c3701` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2014.Rds` | binary (e.g. data files) | `2fc9ede0d8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2014.Rds` | binary | `2fc9ede0d8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2014.xlsx` | unknown | `45b592393087` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2015.Rds` | binary (e.g. data files) | `59bbf31e868f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2015.Rds` | binary | `59bbf31e868f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2015.xlsx` | unknown | `3a3d33e7ddc5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2016.Rds` | binary (e.g. data files) | `77988be54034` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2016.Rds` | binary | `77988be54034` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2016.xlsx` | unknown | `a80099aae4a1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2017.Rds` | binary (e.g. data files) | `33396379f2df` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2017.Rds` | binary | `33396379f2df` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2017.xlsx` | unknown | `9a7e438fdc33` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2018.Rds` | binary (e.g. data files) | `aa4131e68020` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2018.Rds` | binary | `aa4131e68020` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2018.xlsx` | unknown | `7702b4a0b7b1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2019.Rds` | binary (e.g. data files) | `4c39919b84c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2019.Rds` | binary | `4c39919b84c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2019.xlsx` | unknown | `bcfe66c852f0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2020.Rds` | binary (e.g. data files) | `5f8063b6f8d5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2020.Rds` | binary | `5f8063b6f8d5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2020.xlsx` | unknown | `ffeae2c8dfb7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2021.Rds` | binary (e.g. data files) | `885607b69975` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2021.Rds` | binary | `885607b69975` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2021.xlsx` | unknown | `1c9f58ca2239` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2022.csv` | CSV | `6242a95f8d9e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2022.Rds` | binary (e.g. data files) | `fd15aa887262` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2022.Rds` | binary | `fd15aa887262` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2022.xlsx` | unknown | `9003bca8da90` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2023.Rds` | binary (e.g. data files) | `04465418506c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2023.Rds` | binary | `04465418506c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2023.xlsx` | unknown | `f7f9cd159fdb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2024.Rds` | binary (e.g. data files) | `9006785ecbc7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2024.Rds` | binary | `9006785ecbc7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/hd2024.xlsx` | unknown | `79238a70a161` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/HD2024_dict.xlsx` | unknown | `c121d84efdbf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1980.html` | text/html | `528cff8c8d36` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1980.Rds` | binary (e.g. data files) | `add8244e96e9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1980.Rds` | binary | `add8244e96e9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1984.html` | text/html | `6251da14895f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1984.Rds` | binary (e.g. data files) | `da3cd7785836` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1984.Rds` | binary | `da3cd7785836` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1985.html` | text/html | `f67065c49c10` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1985.Rds` | binary (e.g. data files) | `16dfbf0cc70b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1985.Rds` | binary | `16dfbf0cc70b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1986_a.html` | text/html | `5662b9841826` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1986_a.Rds` | binary (e.g. data files) | `eba6f4b055c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1986_a.Rds` | binary | `eba6f4b055c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1986_b.html` | text/html | `528b566f58b9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1986_b.Rds` | binary (e.g. data files) | `80f1b15f55be` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1986_b.Rds` | binary | `80f1b15f55be` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1987_a.html` | text/html | `b040c60336b7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1987_a.Rds` | binary (e.g. data files) | `fa2dbd1e066c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1987_a.Rds` | binary | `fa2dbd1e066c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1987_b.html` | text/html | `ee93d976f427` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1987_b.Rds` | binary (e.g. data files) | `e46b1be251d8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1987_b.Rds` | binary | `e46b1be251d8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1988_a.html` | text/html | `ae2223294dd5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1988_a.Rds` | binary (e.g. data files) | `4545768ecc1b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1988_a.Rds` | binary | `4545768ecc1b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1988_b.html` | text/html | `71634c61002d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1988_b.Rds` | binary (e.g. data files) | `9a4c8e9f819e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1988_b.Rds` | binary | `9a4c8e9f819e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1989_a.html` | text/html | `8e4d0e94f843` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1989_a.Rds` | binary (e.g. data files) | `bde15393869b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1989_a.Rds` | binary | `bde15393869b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1989_b.html` | text/html | `e40916d72864` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1989_b.Rds` | binary (e.g. data files) | `f319b36ec33e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1989_b.Rds` | binary | `f319b36ec33e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_ab.html` | text/html | `98c2d47f769f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_ab.Rds` | binary (e.g. data files) | `253afa59eb48` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_ab.Rds` | binary | `253afa59eb48` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_c.html` | text/html | `e13accf94b18` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_c.Rds` | binary (e.g. data files) | `cae9067990e2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_c.Rds` | binary | `cae9067990e2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_d.html` | text/html | `4e2f6de1e8b3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_d.Rds` | binary (e.g. data files) | `5bddd6c857c3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_d.Rds` | binary | `5bddd6c857c3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_e.html` | text/html | `da325b629381` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_e.Rds` | binary (e.g. data files) | `dd7decdc6ee6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_e.Rds` | binary | `dd7decdc6ee6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_f.html` | text/html | `cc3e16ce167f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_f.Rds` | binary (e.g. data files) | `23a1ad90166f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_f.Rds` | binary | `23a1ad90166f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_hdr.html` | text/html | `6c17819bbc07` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_hdr.Rds` | binary (e.g. data files) | `bb2b62797ddf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_hdr.Rds` | binary | `bb2b62797ddf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_other.html` | text/html | `77c77dd8f4bc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_other.Rds` | binary (e.g. data files) | `4e63b7eb1e80` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1991_other.Rds` | binary | `4e63b7eb1e80` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1992_a.html` | text/html | `335c4a21eaed` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1992_a.Rds` | binary (e.g. data files) | `ec242d7102b2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1992_a.Rds` | binary | `ec242d7102b2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1992_b.html` | text/html | `30f742f6e88c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1992_b.Rds` | binary (e.g. data files) | `799dd1059fc7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1992_b.Rds` | binary | `799dd1059fc7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1993_a.html` | text/html | `54c899e6b5f9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1993_a.Rds` | binary (e.g. data files) | `b40b6cd89895` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1993_a.Rds` | binary | `b40b6cd89895` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1993_b.html` | text/html | `2fda2ec9eda9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1993_b.Rds` | binary (e.g. data files) | `90c85c82ceba` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1993_b.Rds` | binary | `90c85c82ceba` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1994_a.html` | text/html | `5280c51a545e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1994_a.Rds` | binary (e.g. data files) | `2ee53aafa147` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1994_a.Rds` | binary | `2ee53aafa147` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1994_b.html` | text/html | `d281887b0e88` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1994_b.Rds` | binary (e.g. data files) | `48e43458ec17` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic1994_b.Rds` | binary | `48e43458ec17` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000.html` | text/html | `51d5b7a9e014` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000.Rds` | binary (e.g. data files) | `c1317cb40335` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000.Rds` | binary | `c1317cb40335` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_actot.html` | text/html | `3f9311ad9852` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_actot.Rds` | binary (e.g. data files) | `77b0c1a8140a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_actot.Rds` | binary | `77b0c1a8140a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_ay.html` | text/html | `decfb2601232` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_ay.Rds` | binary (e.g. data files) | `0436078447e5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_ay.Rds` | binary | `0436078447e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_py.html` | text/html | `8591a8ef3404` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_py.Rds` | binary (e.g. data files) | `28e337033d90` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2000_py.Rds` | binary | `28e337033d90` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001.html` | text/html | `aa35329d7da9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001.Rds` | binary (e.g. data files) | `f5a595e93194` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001.Rds` | binary | `f5a595e93194` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001_ay.html` | text/html | `638e0d83f2b0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001_ay.Rds` | binary (e.g. data files) | `5662496fab79` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001_ay.Rds` | binary | `5662496fab79` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001_py.html` | text/html | `d32c437523b9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001_py.Rds` | binary (e.g. data files) | `5754f63556ec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2001_py.Rds` | binary | `5754f63556ec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002.html` | text/html | `a1cb6b8ae1f9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002.Rds` | binary (e.g. data files) | `11ffb8f75c1c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002.Rds` | binary | `11ffb8f75c1c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002_ay.html` | text/html | `3bb2f4bcfb66` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002_ay.Rds` | binary (e.g. data files) | `44ea709cc1c4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002_ay.Rds` | binary | `44ea709cc1c4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002_py.html` | text/html | `0d31d778a405` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002_py.Rds` | binary (e.g. data files) | `288c5944d4f6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2002_py.Rds` | binary | `288c5944d4f6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003.html` | text/html | `7078d3b3c567` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003.Rds` | binary (e.g. data files) | `6ce4465f8e74` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003.Rds` | binary | `6ce4465f8e74` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003_ay.html` | text/html | `ed42fc898d9d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003_ay.Rds` | binary (e.g. data files) | `f53f8698f15b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003_ay.Rds` | binary | `f53f8698f15b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003_py.html` | text/html | `a407efefb486` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003_py.Rds` | binary (e.g. data files) | `12f332138b44` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004.Rds` | binary (e.g. data files) | `56738d027191` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2003_py.Rds` | binary | `12f332138b44` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004.Rds` | binary | `56738d027191` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004.xlsx` | unknown | `e5ece396b037` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004_ay.Rds` | binary (e.g. data files) | `d8ff37f1f72c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004_ay.Rds` | binary | `d8ff37f1f72c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004_ay.xlsx` | unknown | `14d571720740` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004_py.Rds` | binary (e.g. data files) | `b3e9b99bc131` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004_py.Rds` | binary | `b3e9b99bc131` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004_py.xlsx` | unknown | `c24d585f6875` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2004mission.html` | text/html | `1080efd50d3f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005.Rds` | binary (e.g. data files) | `dd2dbd8b5e80` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005.Rds` | binary | `dd2dbd8b5e80` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005.xlsx` | unknown | `86815e4af7d6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005_ay.Rds` | binary (e.g. data files) | `b68dd5984a62` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005_ay.Rds` | binary | `b68dd5984a62` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005_ay.xlsx` | unknown | `e7baa131a14f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005_py.Rds` | binary (e.g. data files) | `6fb52ab75d9e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005_py.Rds` | binary | `6fb52ab75d9e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005_py.xlsx` | unknown | `46271c9f99d9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2005mission.html` | text/html | `f694f22a820f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006.Rds` | binary (e.g. data files) | `f266a94f53a1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006.Rds` | binary | `f266a94f53a1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006.xlsx` | unknown | `70c0204592dd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006_ay.Rds` | binary (e.g. data files) | `80d0142e8d5a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006_ay.Rds` | binary | `80d0142e8d5a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006_ay.xlsx` | unknown | `8467694018e1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006_py.Rds` | binary (e.g. data files) | `a33bc9596cdc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006_py.Rds` | binary | `a33bc9596cdc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006_py.xlsx` | unknown | `eef2252a08b8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006mission.html` | text/html | `e160f5a0635d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006mission.Rds` | binary (e.g. data files) | `01944f6310fb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007.Rds` | binary (e.g. data files) | `2549d4ac7cb4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2006mission.Rds` | binary | `01944f6310fb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007.Rds` | binary | `2549d4ac7cb4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007.xlsx` | unknown | `058e380eeab8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007_ay.Rds` | binary (e.g. data files) | `adf1b6f8e913` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007_ay.Rds` | binary | `adf1b6f8e913` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007_ay.xlsx` | unknown | `c3cc0a7c125d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007_py.Rds` | binary (e.g. data files) | `37f3ee7d5545` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007_py.Rds` | binary | `37f3ee7d5545` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007_py.xlsx` | unknown | `82fe41ea6651` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007mission.html` | text/html | `ca9afb4e55d9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007mission.Rds` | binary (e.g. data files) | `ffaa719903f8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008.Rds` | binary (e.g. data files) | `e8909ae8f837` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2007mission.Rds` | binary | `ffaa719903f8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008.Rds` | binary | `e8909ae8f837` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008.xlsx` | unknown | `675423cf1a13` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008_ay.Rds` | binary (e.g. data files) | `0d84bf0c48d5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008_ay.Rds` | binary | `0d84bf0c48d5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008_ay.xlsx` | unknown | `488cb84f9c6a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008_py.Rds` | binary (e.g. data files) | `560b8ae079ae` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008_py.Rds` | binary | `560b8ae079ae` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2008_py.xlsx` | unknown | `9c24e0bf2674` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009.Rds` | binary (e.g. data files) | `6dac48a4b3fe` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009.Rds` | binary | `6dac48a4b3fe` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009.xls` | application/vnd.ms-excel | `8d21194150e1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009_ay.Rds` | binary (e.g. data files) | `c16c9d3e680c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009_ay.Rds` | binary | `c16c9d3e680c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009_ay.xls` | application/vnd.ms-excel | `c6b5b72e0256` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009_py.Rds` | binary (e.g. data files) | `4f22c9f3e55c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009_py.Rds` | binary | `4f22c9f3e55c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2009_py.xls` | application/vnd.ms-excel | `7af9eec4d187` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010.Rds` | binary (e.g. data files) | `6a9d5bf257f2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010.Rds` | binary | `6a9d5bf257f2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010.xls` | application/vnd.ms-excel | `97d8595745d9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010_ay.Rds` | binary (e.g. data files) | `a51f59e8a293` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010_ay.Rds` | binary | `a51f59e8a293` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010_ay.xls` | application/vnd.ms-excel | `28bd01102124` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010_py.Rds` | binary (e.g. data files) | `aee62de9823f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010_py.Rds` | binary | `aee62de9823f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2010_py.xls` | application/vnd.ms-excel | `137a6c3634cf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011.Rds` | binary (e.g. data files) | `6497dacd6fb5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011.Rds` | binary | `6497dacd6fb5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011.xls` | application/vnd.ms-excel | `edb62bf8ef6e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011_ay.Rds` | binary (e.g. data files) | `b07aa81c7851` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011_ay.Rds` | binary | `b07aa81c7851` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011_ay.xls` | application/vnd.ms-excel | `7f5956324550` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011_py.Rds` | binary (e.g. data files) | `da9af119cfac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011_py.Rds` | binary | `da9af119cfac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2011_py.xls` | application/vnd.ms-excel | `2342f8449309` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012.Rds` | binary (e.g. data files) | `5f7da128c31e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012.Rds` | binary | `5f7da128c31e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012.xls` | application/vnd.ms-excel | `08bcf3b25c59` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012_ay.Rds` | binary (e.g. data files) | `5b368585e59c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012_ay.Rds` | binary | `5b368585e59c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012_ay.xls` | application/vnd.ms-excel | `fcf624622a36` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012_py.Rds` | binary (e.g. data files) | `c3ac206cb02e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012_py.Rds` | binary | `c3ac206cb02e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2012_py.xls` | application/vnd.ms-excel | `83cc11044979` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013.Rds` | binary (e.g. data files) | `ceac16456843` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013.Rds` | binary | `ceac16456843` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013.xlsx` | unknown | `6a2a4c86e5f8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013_ay.Rds` | binary (e.g. data files) | `3a1f2a24e14c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013_ay.Rds` | binary | `3a1f2a24e14c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013_ay.xls` | application/vnd.ms-excel | `ce748cdfa623` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013_py.Rds` | binary (e.g. data files) | `f7d27a67ab10` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013_py.Rds` | binary | `f7d27a67ab10` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2013_py.xls` | application/vnd.ms-excel | `075cba7f3dd1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014.Rds` | binary (e.g. data files) | `c6df2e0f8d30` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014.Rds` | binary | `c6df2e0f8d30` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014.xlsx` | unknown | `d56ffcb4f25a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014_ay.Rds` | binary (e.g. data files) | `5d55b2a9934d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014_ay.Rds` | binary | `5d55b2a9934d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014_ay.xlsx` | unknown | `408e8c189160` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014_py.Rds` | binary (e.g. data files) | `17d639c9ed2a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014_py.Rds` | binary | `17d639c9ed2a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2014_py.xlsx` | unknown | `2a40200a9d7b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015.Rds` | binary (e.g. data files) | `b3615169fad5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015.Rds` | binary | `b3615169fad5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015.xlsx` | unknown | `d2327b95931f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015_ay.Rds` | binary (e.g. data files) | `af6becb2430e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015_ay.Rds` | binary | `af6becb2430e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015_ay.xlsx` | unknown | `832c7938be70` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015_py.Rds` | binary (e.g. data files) | `15764676d6d9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015_py.Rds` | binary | `15764676d6d9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2015_py.xlsx` | unknown | `ce065fe39535` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016.Rds` | binary (e.g. data files) | `05a7c1e319f0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016.Rds` | binary | `05a7c1e319f0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016.xlsx` | unknown | `8e05c47e0f99` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016_ay.Rds` | binary (e.g. data files) | `9c692268abe2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016_ay.Rds` | binary | `9c692268abe2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016_ay.xlsx` | unknown | `3c36e720a632` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016_py.Rds` | binary (e.g. data files) | `0931e4d36a53` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016_py.Rds` | binary | `0931e4d36a53` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2016_py.xlsx` | unknown | `441e6d09ba2a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017.Rds` | binary (e.g. data files) | `ff891b4a3d87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017.Rds` | binary | `ff891b4a3d87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017.xlsx` | unknown | `c85aac2f41c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017_ay.Rds` | binary (e.g. data files) | `fbc660bdd1c3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017_ay.Rds` | binary | `fbc660bdd1c3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017_ay.xlsx` | unknown | `f37dad16adb8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017_py.Rds` | binary (e.g. data files) | `f4540e59e154` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017_py.Rds` | binary | `f4540e59e154` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2017_py.xlsx` | unknown | `0705b5e61994` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018.Rds` | binary (e.g. data files) | `87ebc48e1996` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018.Rds` | binary | `87ebc48e1996` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018.xlsx` | unknown | `30b8f6c9ba38` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018_ay.Rds` | binary (e.g. data files) | `bcbbf98abbde` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018_ay.Rds` | binary | `bcbbf98abbde` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018_ay.xlsx` | unknown | `1b3b57a993fa` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018_py.Rds` | binary (e.g. data files) | `56162f9c1629` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018_py.Rds` | binary | `56162f9c1629` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2018_py.xlsx` | unknown | `e679f7dfd8f1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019.Rds` | binary (e.g. data files) | `83b4171a7f9e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019.Rds` | binary | `83b4171a7f9e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019.xlsx` | unknown | `95a17f257952` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019_ay.Rds` | binary (e.g. data files) | `2b47f3d64001` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019_ay.Rds` | binary | `2b47f3d64001` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019_ay.xlsx` | unknown | `d0157c38e88f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019_py.Rds` | binary (e.g. data files) | `70152d323aab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019_py.Rds` | binary | `70152d323aab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2019_py.xlsx` | unknown | `d30fbb4656f3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020.Rds` | binary (e.g. data files) | `c2e3938dbb54` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020.Rds` | binary | `c2e3938dbb54` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020.xlsx` | unknown | `c5238a59f6e9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020_ay.Rds` | binary (e.g. data files) | `45dcfce95ae5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020_ay.Rds` | binary | `45dcfce95ae5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020_ay.xlsx` | unknown | `6ca4ee27d15a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020_py.Rds` | binary (e.g. data files) | `71c1b127e05a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020_py.Rds` | binary | `71c1b127e05a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2020_py.xlsx` | unknown | `877d785d4a9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021.Rds` | binary (e.g. data files) | `cd902d905ce9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021.Rds` | binary | `cd902d905ce9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021.xlsx` | unknown | `95486f6ef82b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_ay.Rds` | binary (e.g. data files) | `d03abe038e65` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_ay.Rds` | binary | `d03abe038e65` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_ay.xlsx` | unknown | `3b2ee868467b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_campuses.Rds` | binary (e.g. data files) | `e227969931cc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_campuses.Rds` | binary | `e227969931cc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_campuses.xlsx` | unknown | `73fb6013a31e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_py.Rds` | binary (e.g. data files) | `758dca868ad2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_py.Rds` | binary | `758dca868ad2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2021_py.xlsx` | unknown | `33f5fa22f029` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022.Rds` | binary (e.g. data files) | `c8ab95c21679` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022.Rds` | binary | `c8ab95c21679` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022.xlsx` | unknown | `d8e82123c461` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_ay.Rds` | binary (e.g. data files) | `b32913e22f31` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_ay.Rds` | binary | `b32913e22f31` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_ay.xlsx` | unknown | `ae353fa67e51` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_campuses.Rds` | binary (e.g. data files) | `b6e63b701d3d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_campuses.Rds` | binary | `b6e63b701d3d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_campuses.xlsx` | unknown | `1557f881e489` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_py.Rds` | binary (e.g. data files) | `269459b5ec25` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_py.Rds` | binary | `269459b5ec25` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2022_py.xlsx` | unknown | `79cee173f6a0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023.Rds` | binary (e.g. data files) | `277090996468` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023.Rds` | binary | `277090996468` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023.xlsx` | unknown | `88210d8fe6ad` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_ay.Rds` | binary (e.g. data files) | `554264837fca` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_ay.Rds` | binary | `554264837fca` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_ay.xlsx` | unknown | `15db568abea4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_campuses.Rds` | binary (e.g. data files) | `b39559564976` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_campuses.Rds` | binary | `b39559564976` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_campuses.xlsx` | unknown | `0967be833d20` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_py.Rds` | binary (e.g. data files) | `0b862d51a7e1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_py.Rds` | binary | `0b862d51a7e1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2023_py.xlsx` | unknown | `f9b465fd5f81` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2024.Rds` | binary (e.g. data files) | `d4b9bc7a9cab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2024.Rds` | binary | `d4b9bc7a9cab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic2024.xlsx` | unknown | `fa1559dfb419` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/IC2024_dict.xlsx` | unknown | `185a0cab30c8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90abce.html` | text/html | `e4e2a672a9ec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90abce.Rds` | binary (e.g. data files) | `c13334671aaa` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90abce.Rds` | binary | `c13334671aaa` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90d.html` | text/html | `c283aab84ed9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90d.Rds` | binary (e.g. data files) | `e4e823706577` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90d.Rds` | binary | `e4e823706577` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90hd.html` | text/html | `fb52c67c88a3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90hd.Rds` | binary (e.g. data files) | `49f77f08d650` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic90hd.Rds` | binary | `49f77f08d650` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9596_a.html` | text/html | `be5832970377` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9596_a.Rds` | binary (e.g. data files) | `046d5fe8e2cd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9596_a.Rds` | binary | `046d5fe8e2cd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9596_b.html` | text/html | `1b9b885339cf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9596_b.Rds` | binary (e.g. data files) | `aebceab24b9a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9596_b.Rds` | binary | `aebceab24b9a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_a.html` | text/html | `1108e4953ee5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_a.Rds` | binary (e.g. data files) | `3aa27c72006f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_a.Rds` | binary | `3aa27c72006f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_b.html` | text/html | `6e87aba0c8d6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_b.Rds` | binary (e.g. data files) | `47acf6d78056` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_b.Rds` | binary | `47acf6d78056` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_c.html` | text/html | `e3819bbafb37` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_c.Rds` | binary (e.g. data files) | `ae61cd0e412e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9697_c.Rds` | binary | `ae61cd0e412e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_ab.html` | text/html | `06b4f549f5be` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_ab.Rds` | binary (e.g. data files) | `c1a092dd0b9f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_ab.Rds` | binary | `c1a092dd0b9f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_c.html` | text/html | `6882d5da7513` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_c.Rds` | binary (e.g. data files) | `69f2f0f1cdf4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_c.Rds` | binary | `69f2f0f1cdf4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_d.html` | text/html | `29e40da0b62d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_d.Rds` | binary (e.g. data files) | `6fa3d4f7b289` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_d.Rds` | binary | `6fa3d4f7b289` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_f.html` | text/html | `9ce07491df57` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_f.Rds` | binary (e.g. data files) | `f61ccc2cd2e6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_f.Rds` | binary | `f61ccc2cd2e6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_hdr.html` | text/html | `62717c3ff1ba` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_hdr.Rds` | binary (e.g. data files) | `aab740624f3b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic9798_hdr.Rds` | binary | `aab740624f3b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_ab.html` | text/html | `cf4782ab6fd0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_ab.Rds` | binary (e.g. data files) | `196ebd8d74ed` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_ab.Rds` | binary | `196ebd8d74ed` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_c.html` | text/html | `3f679c951243` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_c.Rds` | binary (e.g. data files) | `37b8b9cc8861` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_c.Rds` | binary | `37b8b9cc8861` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_d.html` | text/html | `27b456f997b8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_d.Rds` | binary (e.g. data files) | `ffce5154ec94` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_d.Rds` | binary | `ffce5154ec94` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_f.html` | text/html | `60d82ad8afce` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_f.Rds` | binary (e.g. data files) | `3592054ce635` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98_f.Rds` | binary | `3592054ce635` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98hdac.html` | text/html | `b68ba69cf22a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98hdac.Rds` | binary (e.g. data files) | `e2794fc246ec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic98hdac.Rds` | binary | `e2794fc246ec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_actot.html` | text/html | `8a81cf5fdb2a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_actot.Rds` | binary (e.g. data files) | `505ba8f2f645` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_actot.Rds` | binary | `505ba8f2f645` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_d.html` | text/html | `885756ff105b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_d.Rds` | binary (e.g. data files) | `7e12f4e0392f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_d.Rds` | binary | `7e12f4e0392f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_hd.html` | text/html | `90bdbe92ac23` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_hd.Rds` | binary (e.g. data files) | `389edf620e15` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99_hd.Rds` | binary | `389edf620e15` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99abcf.html` | text/html | `5d10ac4057b6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99abcf.Rds` | binary (e.g. data files) | `dd619ebb1da2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ic99abcf.Rds` | binary | `dd619ebb1da2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ip1999ay.html` | text/html | `b212d16e6404` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ip1999ay.Rds` | binary (e.g. data files) | `155bbb885a3c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ip1999ay.Rds` | binary | `155bbb885a3c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ip1999py.html` | text/html | `1883920d59ea` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ip1999py.Rds` | binary (e.g. data files) | `bcc2a7a92c00` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Institutional Characteristics/ip1999py.Rds` | binary | `bcc2a7a92c00` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1980_a.html` | text/html | `994db0f6d025` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1980_a.Rds` | binary (e.g. data files) | `d568d559001f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1980_a.Rds` | binary | `d568d559001f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1980_b.html` | text/html | `a4d0800d3118` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1980_b.Rds` | binary (e.g. data files) | `175022722034` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1980_b.Rds` | binary | `175022722034` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1984_a.html` | text/html | `830ebd89e5e7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1984_a.Rds` | binary (e.g. data files) | `fe4d665d9302` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1984_a.Rds` | binary | `fe4d665d9302` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1984_b.html` | text/html | `650181ba8f3a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1984_b.Rds` | binary (e.g. data files) | `238e2eb6553b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1984_b.Rds` | binary | `238e2eb6553b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1984_ic.html` | text/html | `213f321ad10f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1985_a.html` | text/html | `adaf1855b588` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1985_a.Rds` | binary (e.g. data files) | `ed376afe10ef` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1985_a.Rds` | binary | `ed376afe10ef` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1985_b.html` | text/html | `7aa4f84956d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1985_b.Rds` | binary (e.g. data files) | `f2a589a90644` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1985_b.Rds` | binary | `f2a589a90644` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1985_ic.html` | text/html | `0557788ece3f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1987_a.html` | text/html | `ae47ed8b5e8a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1987_a.Rds` | binary (e.g. data files) | `3101289454f6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1987_a.Rds` | binary | `3101289454f6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1987_b.html` | text/html | `1f75fd791b91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1987_b.Rds` | binary (e.g. data files) | `6224c7b9eaab` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1987_b.Rds` | binary | `6224c7b9eaab` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1987_ic.html` | text/html | `12a5b4e202c4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1989_a.html` | text/html | `f20236bcf922` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1989_a.Rds` | binary (e.g. data files) | `e761965b7d0e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1989_a.Rds` | binary | `e761965b7d0e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1989_b.html` | text/html | `a6d45e1a203a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1989_b.Rds` | binary (e.g. data files) | `b66158ce4fd0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1989_b.Rds` | binary | `b66158ce4fd0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1989_ic.html` | text/html | `91dfffa1db32` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_a.html` | text/html | `8fdc63a88bc8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_a.Rds` | binary (e.g. data files) | `269ce9962692` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_a.Rds` | binary | `269ce9962692` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_b.html` | text/html | `38f3e10c3c86` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_b.Rds` | binary (e.g. data files) | `827260b0264a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_b.Rds` | binary | `827260b0264a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_hdr.html` | text/html | `549a3ea7b692` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_hdr.Rds` | binary (e.g. data files) | `6ae84228a52b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1991_hdr.Rds` | binary | `6ae84228a52b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1992_a.html` | text/html | `23fe511a46e7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1992_a.Rds` | binary (e.g. data files) | `e4e0aecca94c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1992_a.Rds` | binary | `e4e0aecca94c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1992_b.html` | text/html | `f22729b1664b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1992_b.Rds` | binary (e.g. data files) | `4e88699e6605` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1992_b.Rds` | binary | `4e88699e6605` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1993_a.html` | text/html | `840dfa8890e7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1993_a.Rds` | binary (e.g. data files) | `0dbf75a4c0cb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1993_a.Rds` | binary | `0dbf75a4c0cb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1993_b.html` | text/html | `a440ebefbc1f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1993_b.Rds` | binary (e.g. data files) | `a397a4fdc9f3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1993_b.Rds` | binary | `a397a4fdc9f3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1994_a.html` | text/html | `f5cfa08e3e85` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1994_a.Rds` | binary (e.g. data files) | `ac5ed8be3d83` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1994_a.Rds` | binary | `ac5ed8be3d83` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1994_b.html` | text/html | `4db6588f108a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1994_b.Rds` | binary (e.g. data files) | `b7cc58c951e8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1994_b.Rds` | binary | `b7cc58c951e8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1999_a.html` | text/html | `d71fe7829f71` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1999_a.Rds` | binary (e.g. data files) | `1fb0fff8789c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1999_a.Rds` | binary | `1fb0fff8789c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1999_b.html` | text/html | `b8b63dbf0518` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1999_b.Rds` | binary (e.g. data files) | `9f2650a635ed` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal1999_b.Rds` | binary | `9f2650a635ed` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2001_a_s.html` | text/html | `822ea9d6b227` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2001_a_s.Rds` | binary (e.g. data files) | `25974841babf` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2001_a_s.Rds` | binary | `25974841babf` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2001_b_s.html` | text/html | `9fbb9ab90c86` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2001_b_s.Rds` | binary (e.g. data files) | `69572c2fa344` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2001_b_s.Rds` | binary | `69572c2fa344` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2002_a.html` | text/html | `db6233199fd1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2002_a.Rds` | binary (e.g. data files) | `44bd26d0b558` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2002_a.Rds` | binary | `44bd26d0b558` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2002_b.html` | text/html | `812096d0cb33` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2002_b.Rds` | binary (e.g. data files) | `fb839225f306` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2002_b.Rds` | binary | `fb839225f306` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2003_a.html` | text/html | `7a8a2c3eccc0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2003_a.Rds` | binary (e.g. data files) | `95911582581a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2003_a.Rds` | binary | `95911582581a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2003_b.html` | text/html | `f596f043cf6c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2003_b.Rds` | binary (e.g. data files) | `4d57e0fcb108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2004_a.Rds` | binary (e.g. data files) | `a2c551c04cef` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2003_b.Rds` | binary | `4d57e0fcb108` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2004_a.Rds` | binary | `a2c551c04cef` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2004_a.xlsx` | unknown | `82abb64ffe2a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2004_b.Rds` | binary (e.g. data files) | `f57d2be57796` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2004_b.Rds` | binary | `f57d2be57796` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2004_b.xlsx` | unknown | `f74bbe8babf5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_a.Rds` | binary (e.g. data files) | `cd4d46870c4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_a.Rds` | binary | `cd4d46870c4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_a.xlsx` | unknown | `244d34107471` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_a_lt9.Rds` | binary (e.g. data files) | `75dc7d7a579f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_a_lt9.Rds` | binary | `75dc7d7a579f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_a_lt9.xlsx` | unknown | `81848e435b1f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_b.Rds` | binary (e.g. data files) | `b058be279526` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_b.Rds` | binary | `b058be279526` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2005_b.xlsx` | unknown | `70b22da3e7e2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_a.Rds` | binary (e.g. data files) | `a75c8dab0645` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_a.Rds` | binary | `a75c8dab0645` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_a.xlsx` | unknown | `3e8172d66e54` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_a_lt9.Rds` | binary (e.g. data files) | `bc32953bfb68` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_a_lt9.Rds` | binary | `bc32953bfb68` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_a_lt9.xlsx` | unknown | `f56fe353a22e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_b.Rds` | binary (e.g. data files) | `581e78c4104a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_b.Rds` | binary | `581e78c4104a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_b.xlsx` | unknown | `5ec3ecb0a87b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_faculty.Rds` | binary (e.g. data files) | `86e3a207183d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_faculty.Rds` | binary | `86e3a207183d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2006_faculty.xlsx` | unknown | `46d5217533de` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_a.Rds` | binary (e.g. data files) | `17aed298b243` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_a.Rds` | binary | `17aed298b243` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_a.xlsx` | unknown | `0f31d894e0af` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_a_lt9.Rds` | binary (e.g. data files) | `f19a65fa6fd3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_a_lt9.Rds` | binary | `f19a65fa6fd3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_a_lt9.xlsx` | unknown | `87cc02504171` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_b.Rds` | binary (e.g. data files) | `e837ecb232bd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_b.Rds` | binary | `e837ecb232bd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_b.xlsx` | unknown | `d57b7d3d1ac4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_faculty.Rds` | binary (e.g. data files) | `34db7a1b9a40` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_faculty.Rds` | binary | `34db7a1b9a40` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2007_faculty.xlsx` | unknown | `9f7906ac4a67` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_a.Rds` | binary (e.g. data files) | `5e8b8bcb2b72` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_a.Rds` | binary | `5e8b8bcb2b72` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_a.xlsx` | unknown | `be575ee908bd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_a_lt9.Rds` | binary (e.g. data files) | `0676aab1f549` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_a_lt9.Rds` | binary | `0676aab1f549` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_a_lt9.xlsx` | unknown | `1cbb4946b863` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_b.Rds` | binary (e.g. data files) | `8d32c6bfcf59` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_b.Rds` | binary | `8d32c6bfcf59` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_b.xlsx` | unknown | `24e528821613` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_faculty.Rds` | binary (e.g. data files) | `125be97e10c0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_faculty.Rds` | binary | `125be97e10c0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2008_faculty.xlsx` | unknown | `148aab394a04` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_a.Rds` | binary (e.g. data files) | `849ab1e6adda` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_a.Rds` | binary | `849ab1e6adda` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_a.xls` | application/vnd.ms-excel | `6ca77669efd6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_a_lt9.Rds` | binary (e.g. data files) | `ae40473191dc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_a_lt9.Rds` | binary | `ae40473191dc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_a_lt9.xls` | application/vnd.ms-excel | `2817a00bc9f7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_b.Rds` | binary (e.g. data files) | `496bbb269726` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_b.Rds` | binary | `496bbb269726` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_b.xls` | application/vnd.ms-excel | `f9d698c0d41d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_faculty.Rds` | binary (e.g. data files) | `5f8e4162cf23` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_faculty.Rds` | binary | `5f8e4162cf23` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2009_faculty.xls` | application/vnd.ms-excel | `8fca85bcbef5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_a.Rds` | binary (e.g. data files) | `32e00723d460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_a.Rds` | binary | `32e00723d460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_a.xls` | application/vnd.ms-excel | `eb90c158d7d8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_a_lt9.Rds` | binary (e.g. data files) | `d5448e8ef76f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_a_lt9.Rds` | binary | `d5448e8ef76f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_a_lt9.xls` | application/vnd.ms-excel | `6dd7acfc45ed` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_b.Rds` | binary (e.g. data files) | `9e09c65f2ed3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_b.Rds` | binary | `9e09c65f2ed3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_b.xls` | application/vnd.ms-excel | `642cc6cf4668` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_faculty.Rds` | binary (e.g. data files) | `e2b337f6cab8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_faculty.Rds` | binary | `e2b337f6cab8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2010_faculty.xls` | application/vnd.ms-excel | `404ea807f0c8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_a.Rds` | binary (e.g. data files) | `f0b2dd118fbd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_a.Rds` | binary | `f0b2dd118fbd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_a.xls` | application/vnd.ms-excel | `964ed8a4692a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_a_lt9.Rds` | binary (e.g. data files) | `6c347ca40ced` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_a_lt9.Rds` | binary | `6c347ca40ced` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_a_lt9.xls` | application/vnd.ms-excel | `f2734fe542e1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_faculty.Rds` | binary (e.g. data files) | `ed764d354b4a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_faculty.Rds` | binary | `ed764d354b4a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2011_faculty.xls` | application/vnd.ms-excel | `596c6582ea86` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2012_is.Rds` | binary (e.g. data files) | `2552cfee18b0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2012_is.Rds` | binary | `2552cfee18b0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2012_is.xlsx` | unknown | `c0e8bbedcc0c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2012_nis.Rds` | binary (e.g. data files) | `23284775adf6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2012_nis.Rds` | binary | `23284775adf6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2012_nis.xlsx` | unknown | `616213a5e63f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2013_is.Rds` | binary (e.g. data files) | `bbcf790b7597` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2013_is.Rds` | binary | `bbcf790b7597` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2013_is.xlsx` | unknown | `6dd54ca71f49` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2013_nis.Rds` | binary (e.g. data files) | `e67ce96034b6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2013_nis.Rds` | binary | `e67ce96034b6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2013_nis.xlsx` | unknown | `618618b4fdc1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2014_is.Rds` | binary (e.g. data files) | `2721ca24ebae` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2014_is.Rds` | binary | `2721ca24ebae` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2014_is.xlsx` | unknown | `ce45fc70f09a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2014_nis.Rds` | binary (e.g. data files) | `325234b0d8a7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2014_nis.Rds` | binary | `325234b0d8a7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2014_nis.xlsx` | unknown | `406f1e3ed75d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2015_is.Rds` | binary (e.g. data files) | `7d1886c36f9a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2015_is.Rds` | binary | `7d1886c36f9a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2015_is.xlsx` | unknown | `9e3b54b2b1b7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2015_nis.Rds` | binary (e.g. data files) | `11b3bbb244c5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2015_nis.Rds` | binary | `11b3bbb244c5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2015_nis.xlsx` | unknown | `4a1edcd1865a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2016_is.Rds` | binary (e.g. data files) | `237c72b74fef` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2016_is.Rds` | binary | `237c72b74fef` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2016_is.xlsx` | unknown | `d5d33f80bcc9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2016_nis.Rds` | binary (e.g. data files) | `77d4a764608b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2016_nis.Rds` | binary | `77d4a764608b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2016_nis.xlsx` | unknown | `d7374466c470` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2017_is.Rds` | binary (e.g. data files) | `e6588ebbc91a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2017_is.Rds` | binary | `e6588ebbc91a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2017_is.xlsx` | unknown | `4beac8b4ac69` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2017_nis.Rds` | binary (e.g. data files) | `ac35b7d98781` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2017_nis.Rds` | binary | `ac35b7d98781` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2017_nis.xlsx` | unknown | `6470b0c19b89` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2018_is.Rds` | binary (e.g. data files) | `abd6b1cf34cb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2018_is.Rds` | binary | `abd6b1cf34cb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2018_is.xlsx` | unknown | `fc29cef33463` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2018_nis.Rds` | binary (e.g. data files) | `56a535286763` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2018_nis.Rds` | binary | `56a535286763` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2018_nis.xlsx` | unknown | `c4f767cf28d2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2019_is.Rds` | binary (e.g. data files) | `da8e12bfa2f8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2019_is.Rds` | binary | `da8e12bfa2f8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2019_is.xlsx` | unknown | `06133d5c9446` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2019_nis.Rds` | binary (e.g. data files) | `f2ea2f7629d0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2019_nis.Rds` | binary | `f2ea2f7629d0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2019_nis.xlsx` | unknown | `1fb25d36dcaf` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2020_is.Rds` | binary (e.g. data files) | `7e5cf7538617` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2020_is.Rds` | binary | `7e5cf7538617` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2020_is.xlsx` | unknown | `0cf909d25810` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2020_nis.Rds` | binary (e.g. data files) | `36485860d3ba` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2020_nis.Rds` | binary | `36485860d3ba` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2020_nis.xlsx` | unknown | `b13c55eab008` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2021_is.Rds` | binary (e.g. data files) | `93349deafd4f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2021_is.Rds` | binary | `93349deafd4f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2021_is.xlsx` | unknown | `d24bafcf430a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2021_nis.Rds` | binary (e.g. data files) | `352085ede546` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2021_nis.Rds` | binary | `352085ede546` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2021_nis.xlsx` | unknown | `ac53fe1cd667` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2022_is.Rds` | binary (e.g. data files) | `6cfb29832eb2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2022_is.Rds` | binary | `6cfb29832eb2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2022_is.xlsx` | unknown | `6ff3fc2aa4da` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2022_nis.Rds` | binary (e.g. data files) | `d2130002409e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2022_nis.Rds` | binary | `d2130002409e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2022_nis.xlsx` | unknown | `bd0de48e079b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2023_is.Rds` | binary (e.g. data files) | `085a7c0e727e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2023_is.Rds` | binary | `085a7c0e727e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2023_is.xlsx` | unknown | `497aec51f107` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2023_nis.Rds` | binary (e.g. data files) | `c01853dff8f8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2023_nis.Rds` | binary | `c01853dff8f8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2023_nis.xlsx` | unknown | `40a4d0038b0a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2024_is.Rds` | binary (e.g. data files) | `d35142cd96ee` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2024_is.Rds` | binary | `d35142cd96ee` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2024_is.xlsx` | unknown | `a289686fe366` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2024_nis.Rds` | binary (e.g. data files) | `9e6ef2285a5d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2024_nis.Rds` | binary | `9e6ef2285a5d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal2024_nis.xlsx` | unknown | `796bda378232` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_a.html` | text/html | `c209c66ef10e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_a.Rds` | binary (e.g. data files) | `c48e59282de4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_a.Rds` | binary | `c48e59282de4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_b.html` | text/html | `607b9734a77e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_b.Rds` | binary (e.g. data files) | `989adbc8078d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_b.Rds` | binary | `989adbc8078d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_hd.html` | text/html | `f2d1fe7de834` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_hd.Rds` | binary (e.g. data files) | `4e09ddd87490` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal90_hd.Rds` | binary | `4e09ddd87490` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal95_a_1.html` | text/html | `9163197ad981` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal95_a_1.Rds` | binary (e.g. data files) | `3ac9c41e17ce` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal95_a_1.Rds` | binary | `3ac9c41e17ce` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal95_b.html` | text/html | `f5b6b99d994b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal95_b.Rds` | binary (e.g. data files) | `b11c249b3a0f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal95_b.Rds` | binary | `b11c249b3a0f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal95_ic.html` | text/html | `6d1d2ca3594e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal96_a_1.html` | text/html | `0430681279c1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal96_a_1.Rds` | binary (e.g. data files) | `a380401a72e5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal96_a_1.Rds` | binary | `a380401a72e5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal96_b.html` | text/html | `985bd2ebb1a1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal96_b.Rds` | binary (e.g. data files) | `0eed9f375a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal96_b.Rds` | binary | `0eed9f375a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal96_ic.html` | text/html | `521b46429743` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_a.html` | text/html | `e65d0e3fcf91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_a.Rds` | binary (e.g. data files) | `95dbac035020` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_a.Rds` | binary | `95dbac035020` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_b.html` | text/html | `cbfe1df6468e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_b.Rds` | binary (e.g. data files) | `fc6be291cf0e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_b.Rds` | binary | `fc6be291cf0e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_hdr.html` | text/html | `b9d6a2a6b010` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_hdr.Rds` | binary (e.g. data files) | `0568cd5b9ab7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal97_hdr.Rds` | binary | `0568cd5b9ab7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_a.html` | text/html | `77478e0d97c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_a.Rds` | binary (e.g. data files) | `5ca2a38ac6f0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_a.Rds` | binary | `5ca2a38ac6f0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_b.html` | text/html | `be325eca138f` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_b.Rds` | binary (e.g. data files) | `351a4b65d73d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_b.Rds` | binary | `351a4b65d73d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_hd.html` | text/html | `19c01d15a490` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_hd.Rds` | binary (e.g. data files) | `8900b3310038` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Instructional Staff-Salaries/sal98_hd.Rds` | binary | `8900b3310038` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/flags2024.xlsx` | unknown | `6d4425a47a00` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2015.Rds` | binary (e.g. data files) | `7dbc10180a04` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2015.Rds` | binary | `7dbc10180a04` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2015.xlsx` | unknown | `6749e69ca8a2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2016.Rds` | binary (e.g. data files) | `ece759296639` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2016.Rds` | binary | `ece759296639` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2016.xlsx` | unknown | `70e6311d8ff5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2017.Rds` | binary (e.g. data files) | `d66f66cadfa1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2017.Rds` | binary | `d66f66cadfa1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2017.xlsx` | unknown | `1667f2519ad6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2018.Rds` | binary (e.g. data files) | `99974f456de5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2018.Rds` | binary | `99974f456de5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2018.xlsx` | unknown | `873e9d26c4c3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2019.Rds` | binary (e.g. data files) | `8dcea0158887` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2019.Rds` | binary | `8dcea0158887` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2019.xlsx` | unknown | `e97d945991c4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2020.Rds` | binary (e.g. data files) | `706d85a5265a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2020.Rds` | binary | `706d85a5265a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2020.xlsx` | unknown | `b7d25f955455` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2021.Rds` | binary (e.g. data files) | `4e2d34434f48` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2021.Rds` | binary | `4e2d34434f48` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2021.xlsx` | unknown | `a15678785b51` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2022.Rds` | binary (e.g. data files) | `1b885bfbfaae` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2022.Rds` | binary | `1b885bfbfaae` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2022.xlsx` | unknown | `320b5e9a0c4d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2023.Rds` | binary (e.g. data files) | `6875c5b3ae10` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2023.Rds` | binary | `6875c5b3ae10` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2023.xlsx` | unknown | `06f68064145a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2024.Rds` | binary (e.g. data files) | `eea357081217` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2024.Rds` | binary | `eea357081217` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Outcome Measures/om2024.xlsx` | unknown | `dc9b332bd16d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2004.Rds` | binary (e.g. data files) | `f2a0d7b2ffb0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2004.Rds` | binary | `f2a0d7b2ffb0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2004.xlsx` | unknown | `3d00ec465ba5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2005.Rds` | binary (e.g. data files) | `114889e78b87` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2005.Rds` | binary | `114889e78b87` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2005.xlsx` | unknown | `8ca3dc54d832` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2006.Rds` | binary (e.g. data files) | `0ec9c8d50440` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2006.Rds` | binary | `0ec9c8d50440` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2006.xlsx` | unknown | `dc1d6163c108` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2007.Rds` | binary (e.g. data files) | `eaccd3d16436` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2007.Rds` | binary | `eaccd3d16436` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2007.xlsx` | unknown | `00297adb581b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2008.Rds` | binary (e.g. data files) | `d594ebadf54b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2008.Rds` | binary | `d594ebadf54b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2008.xlsx` | unknown | `2fd771dee100` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2009.Rds` | binary (e.g. data files) | `607c94153460` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2009.Rds` | binary | `607c94153460` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2009.xls` | application/vnd.ms-excel | `717177e3dff6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2010.Rds` | binary (e.g. data files) | `48b711d14b4e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2010.Rds` | binary | `48b711d14b4e` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2010.xls` | application/vnd.ms-excel | `e3641b865ae6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2011.Rds` | binary (e.g. data files) | `95fa500f03c7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2011.Rds` | binary | `95fa500f03c7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2011.xls` | application/vnd.ms-excel | `25912326a91c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2012.Rds` | binary (e.g. data files) | `a03cb47fced7` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2012.Rds` | binary | `a03cb47fced7` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2012.xlsx` | unknown | `a5c501df8627` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2013.Rds` | binary (e.g. data files) | `e13a3a35a8ac` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2013.Rds` | binary | `e13a3a35a8ac` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2013.xlsx` | unknown | `24244256f00c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2014.Rds` | binary (e.g. data files) | `f9756da18e19` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2014.Rds` | binary | `f9756da18e19` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2014.xlsx` | unknown | `d6c873c1103e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2015.Rds` | binary (e.g. data files) | `a656bbbb7245` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2015.Rds` | binary | `a656bbbb7245` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2015.xlsx` | unknown | `44dbd4b1ccbb` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2016.Rds` | binary (e.g. data files) | `aa9d7a597833` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2016.Rds` | binary | `aa9d7a597833` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2016.xlsx` | unknown | `e2b15fe59f11` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2017.Rds` | binary (e.g. data files) | `b4f34d5833c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2017.Rds` | binary | `b4f34d5833c9` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2017.xlsx` | unknown | `de2fcbebb934` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2018.Rds` | binary (e.g. data files) | `f59f20eae652` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2018.Rds` | binary | `f59f20eae652` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2018.xlsx` | unknown | `463a95604a78` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2019.Rds` | binary (e.g. data files) | `c0d99586a051` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2019.Rds` | binary | `c0d99586a051` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2019.xlsx` | unknown | `8bded1e0e2d4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2020.Rds` | binary (e.g. data files) | `88ca97c53613` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2020.Rds` | binary | `88ca97c53613` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2020.xlsx` | unknown | `bcc552e95c91` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2021.Rds` | binary (e.g. data files) | `9b7fd4264a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2021.Rds` | binary | `9b7fd4264a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2021.xlsx` | unknown | `f8e8c093eee9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2022.Rds` | binary (e.g. data files) | `c4dcfc3aaa95` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2022.Rds` | binary | `c4dcfc3aaa95` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2022.xlsx` | unknown | `8b63cb25ce9b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2023.Rds` | binary (e.g. data files) | `a028d6ce1b49` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2023.Rds` | binary | `a028d6ce1b49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2023.xlsx` | unknown | `0d1df2eabaec` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2024.Rds` | binary (e.g. data files) | `5633c085a56b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2024.Rds` | binary | `5633c085a56b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/flags2024.xlsx` | unknown | `6d4425a47a00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/pub_financialaid.html` | text/html | `e73c6d87858d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/pub_studentcount.html` | text/html | `1ea9d3b3d546` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/pub_studentcount.Rds` | binary (e.g. data files) | `e8768462a336` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/pub_studentcount.Rds` | binary | `e8768462a336` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0001s.html` | text/html | `cd07d2ea92bd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0001s.Rds` | binary (e.g. data files) | `cd86c5d4a863` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0001s.Rds` | binary | `cd86c5d4a863` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0102.html` | text/html | `a56061510ad1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0102.Rds` | binary (e.g. data files) | `04f938619679` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0102.Rds` | binary | `04f938619679` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0203.html` | text/html | `7b785325f1a0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0203.Rds` | binary (e.g. data files) | `73a4dec9b11a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0304.Rds` | binary (e.g. data files) | `090a8a90fb39` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0203.Rds` | binary | `73a4dec9b11a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0304.Rds` | binary | `090a8a90fb39` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0304.xlsx` | unknown | `be22da58b526` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0405.Rds` | binary (e.g. data files) | `325b92e082eb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0405.Rds` | binary | `325b92e082eb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0405.xlsx` | unknown | `15e36d9237c9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0506.Rds` | binary (e.g. data files) | `d1d8adbdadec` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0506.Rds` | binary | `d1d8adbdadec` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0506.xlsx` | unknown | `0b8f83abaf4e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0607.Rds` | binary (e.g. data files) | `b9782e8d72dc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0607.Rds` | binary | `b9782e8d72dc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0607.xlsx` | unknown | `3b377ff12a38` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0708.Rds` | binary (e.g. data files) | `113cea32591d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0708.Rds` | binary | `113cea32591d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0708.xlsx` | unknown | `705128447285` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0809.Rds` | binary (e.g. data files) | `435f6fd83fb8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0809.Rds` | binary | `435f6fd83fb8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0809.xls` | application/vnd.ms-excel | `0bfd202e4784` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0910.Rds` | binary (e.g. data files) | `74203ed9ab8f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0910.Rds` | binary | `74203ed9ab8f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa0910.xls` | application/vnd.ms-excel | `751b3f3669c7` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1011.Rds` | binary (e.g. data files) | `4c1454e8de27` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1011.Rds` | binary | `4c1454e8de27` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1011.xls` | application/vnd.ms-excel | `8d36890628d0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1112.Rds` | binary (e.g. data files) | `8773d321d06b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1112.Rds` | binary | `8773d321d06b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1112.xls` | application/vnd.ms-excel | `90b57260ba2d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1213.Rds` | binary (e.g. data files) | `f44127aadc8a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1213.Rds` | binary | `f44127aadc8a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1213.xlsx` | unknown | `351e12c60f8b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1314.Rds` | binary (e.g. data files) | `d99b5e4832d1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1314.Rds` | binary | `d99b5e4832d1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1314.xlsx` | unknown | `17c175e84699` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1415.Rds` | binary (e.g. data files) | `e65ff5447bcb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1415.Rds` | binary | `e65ff5447bcb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1415.xlsx` | unknown | `34a9148a0a7c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1516.Rds` | binary (e.g. data files) | `5151c984507c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1516.Rds` | binary | `5151c984507c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1516.xlsx` | unknown | `1099adfc6d64` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1617.Rds` | binary (e.g. data files) | `d95741eb9bfe` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1617.Rds` | binary | `d95741eb9bfe` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1617.xlsx` | unknown | `83083fa6562b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1718.Rds` | binary (e.g. data files) | `b32b040001c4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1718.Rds` | binary | `b32b040001c4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1718.xlsx` | unknown | `b171887a38c3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1819.Rds` | binary (e.g. data files) | `e5423f00ec02` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1819.Rds` | binary | `e5423f00ec02` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1819.xlsx` | unknown | `39eb4c25fd17` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1920.Rds` | binary (e.g. data files) | `77c66acd2f42` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1920.Rds` | binary | `77c66acd2f42` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa1920.xlsx` | unknown | `a413cf51e793` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2021.Rds` | binary (e.g. data files) | `71b5c7040b07` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2021.Rds` | binary | `71b5c7040b07` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2021.xlsx` | unknown | `aaba9083cf68` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2122.Rds` | binary (e.g. data files) | `47ead3ecee8b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2122.Rds` | binary | `47ead3ecee8b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2122.xlsx` | unknown | `7ab42380d730` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2223.Rds` | binary (e.g. data files) | `e822f7b6f6d0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2223.Rds` | binary | `e822f7b6f6d0` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2223.xlsx` | unknown | `a5c5d5ed1837` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2324.Rds` | binary (e.g. data files) | `e26896be0709` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2324.Rds` | binary | `e26896be0709` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa2324.xlsx` | unknown | `5bbc0cd2e6a4` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa9900s.html` | text/html | `816f1e8c47cd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa9900s.Rds` | binary (e.g. data files) | `a6879be89b72` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1314.Rds` | binary (e.g. data files) | `2227f73f4ddc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfa9900s.Rds` | binary | `a6879be89b72` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1314.Rds` | binary | `2227f73f4ddc` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1314.xlsx` | unknown | `52597f29b351` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1415.Rds` | binary (e.g. data files) | `083f03d2d7cb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1415.Rds` | binary | `083f03d2d7cb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1415.xlsx` | unknown | `fa2f388593f1` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1516.Rds` | binary (e.g. data files) | `3a996c8ec325` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1516.Rds` | binary | `3a996c8ec325` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1516.xlsx` | unknown | `7655bb54451a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1617.Rds` | binary (e.g. data files) | `d4a7c0e5eb23` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1617.Rds` | binary | `d4a7c0e5eb23` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1617.xlsx` | unknown | `fa44cee16a88` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1718.Rds` | binary (e.g. data files) | `2ed33b06121f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1718.Rds` | binary | `2ed33b06121f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1718.xlsx` | unknown | `33067d537756` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1819.Rds` | binary (e.g. data files) | `4a3ce7b6c2d1` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1819.Rds` | binary | `4a3ce7b6c2d1` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1819.xlsx` | unknown | `703816f058a9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1920.Rds` | binary (e.g. data files) | `757478ee2c6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1920.Rds` | binary | `757478ee2c6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav1920.xlsx` | unknown | `b0b0a5990260` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2021.Rds` | binary (e.g. data files) | `bdb40be4e64f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2021.Rds` | binary | `bdb40be4e64f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2021.xlsx` | unknown | `32d7a548b442` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2122.Rds` | binary (e.g. data files) | `5ef9d37bb3c5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2122.Rds` | binary | `5ef9d37bb3c5` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2122.xlsx` | unknown | `33f5dbb3507d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2223.Rds` | binary (e.g. data files) | `8676de5bb07d` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2223.Rds` | binary | `8676de5bb07d` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2223.xlsx` | unknown | `925550e32787` |
-| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2324.Rds` | binary (e.g. data files) | `8c2be6d99dd6` |
+| <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2324.Rds` | binary | `8c2be6d99dd6` |
 | <span style="color:#0072B2">🟦 ＋</span> | `Data/IPEDS/Raw/Student Financial Aid and Net Price/sfav2324.xlsx` | unknown | `13013724434e` |
 | <span style="color:#666666">⬜ =</span> | `Data/mrc_table11.csv` | CSV | `e6a4ecefb821` |
 | <span style="color:#666666">⬜ =</span> | `Data/mrc_table2.csv` | CSV | `12fd059a8951` |
@@ -7290,14 +7331,14 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#666666">⬜ =</span> | `Data/OCR1968/Tables_Raw.pdf` | PDF | `be1f74bfff10` |
 | <span style="color:#666666">⬜ =</span> | `Data/OCR1968/Tables_Raw.xlsx` | unknown | `4647ee57ec5a` |
 | <span style="color:#666666">⬜ =</span> | `Data/SAT_1995_Conversion.csv` | CSV | `1fba0aa121d1` |
-| <span style="color:#E69F00">🟧 ≠</span> | `Data_Restricted/AnnualSurveyColleges.Rda` | binary (e.g. data files) | `fbf1e0388150` |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/cbcnvt83.txt` | binary (e.g. data files) | `d0a013aaef19` |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/cbcnvt85` | plain text (code, logs, notes) | `273c2c686104` |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/cbcnvt88` | plain text (code, logs, notes) | `169d3fbdfb3b` |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/tapea93.txt` | plain text (code, logs, notes) | `426da3cc9de6` |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/tapea96.txt` | plain text (code, logs, notes) | `4106da14da62` |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/tapea98.txt` | plain text (code, logs, notes) | `8be82f4c72b8` |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted_sha256.txt` | plain text (code, logs, notes) | `041eaf3e0a3d` |
+| <span style="color:#E69F00">🟧 ≠</span> | `Data_Restricted/AnnualSurveyColleges.Rda` | binary | `fbf1e0388150` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/cbcnvt83.txt` | binary | `d0a013aaef19` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/cbcnvt85` | plain text | `273c2c686104` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/cbcnvt88` | plain text | `169d3fbdfb3b` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/tapea93.txt` | plain text | `426da3cc9de6` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/tapea96.txt` | plain text | `4106da14da62` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted/AnnualSurveyColleges/tapea98.txt` | plain text | `8be82f4c72b8` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted_sha256.txt` | plain text | `041eaf3e0a3d` |
 | <span style="color:#E69F00">🟧 ≠</span> | `Figures/CharBySAT1969_DollarAdminExp.png` | PNG image | `05abee9ba0f2` |
 | <span style="color:#E69F00">🟧 ≠</span> | `Figures/CharBySAT1969_DollarAdminExp_Priv.png` | PNG image | `0325f2743aac` |
 | <span style="color:#E69F00">🟧 ≠</span> | `Figures/CharBySAT1969_DollarAdminExp_Pub.png` | PNG image | `e08ffa502257` |
@@ -7850,8 +7891,8 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#666666">⬜ =</span> | `README.docx` | unknown | `c82d0c9d8221` |
 | <span style="color:#666666">⬜ =</span> | `README.pdf` | PDF | `86ba05d2c771` |
 | <span style="color:#666666">⬜ =</span> | `renv.lock` | application/json | `b57c58182108` |
-| <span style="color:#666666">⬜ =</span> | `renv/.gitignore` | plain text (code, logs, notes) | `9b21f8107284` |
-| <span style="color:#666666">⬜ =</span> | `renv/activate.R` | plain text (code, logs, notes) | `2f5506a7af49` |
+| <span style="color:#666666">⬜ =</span> | `renv/.gitignore` | plain text | `9b21f8107284` |
+| <span style="color:#666666">⬜ =</span> | `renv/activate.R` | plain text | `2f5506a7af49` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/abind` | inode/symlink | `` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/backports` | inode/symlink | `` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/base64enc` | inode/symlink | `` |
@@ -7920,79 +7961,79 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/readr` | inode/symlink | `` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/readxl` | inode/symlink | `` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/rematch` | inode/symlink | `` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/bin/renv` | plain text (code, logs, notes) | `2a9569bb8754` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/bin/renv.bat` | plain text (code, logs, notes) | `f7df9b8f9e99` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/config.yml` | plain text (code, logs, notes) | `95a14a8ab40c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/DESCRIPTION` | plain text (code, logs, notes) | `c348cfa0bde8` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/bin/renv` | plain text | `2a9569bb8754` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/bin/renv.bat` | plain text | `f7df9b8f9e99` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/config.yml` | plain text | `95a14a8ab40c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/DESCRIPTION` | plain text | `c348cfa0bde8` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/ci.html` | text/html | `9b527890aad5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/ci.R` | plain text (code, logs, notes) | `f95f6d4f77fd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/ci.Rmd` | plain text (code, logs, notes) | `07d19a177f76` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/ci.R` | plain text | `f95f6d4f77fd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/ci.Rmd` | plain text | `07d19a177f76` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/docker.html` | text/html | `82eb0828af5a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/docker.R` | plain text (code, logs, notes) | `f95f6d4f77fd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/docker.Rmd` | plain text (code, logs, notes) | `f3f57c267bd3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/docker.R` | plain text | `f95f6d4f77fd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/docker.Rmd` | plain text | `f3f57c267bd3` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/faq.html` | text/html | `326b958e27da` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/faq.R` | plain text (code, logs, notes) | `515be1850bd5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/faq.Rmd` | plain text (code, logs, notes) | `2742df4a04bd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/faq.R` | plain text | `515be1850bd5` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/faq.Rmd` | plain text | `2742df4a04bd` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/index.html` | text/html | `ddaac144003c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-install.html` | text/html | `c00afae05aa6` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-install.R` | plain text (code, logs, notes) | `5527f59564d0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-install.Rmd` | plain text (code, logs, notes) | `ae06f0bbaa14` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-install.R` | plain text | `5527f59564d0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-install.Rmd` | plain text | `ae06f0bbaa14` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-sources.html` | text/html | `f1be15eb8232` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-sources.R` | plain text (code, logs, notes) | `b9b4a2ff2557` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-sources.Rmd` | plain text (code, logs, notes) | `f83dd830cb37` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-sources.R` | plain text | `b9b4a2ff2557` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/package-sources.Rmd` | plain text | `f83dd830cb37` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packages.html` | text/html | `a53e593594c5` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packages.R` | plain text (code, logs, notes) | `02e64a037ce4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packages.Rmd` | plain text (code, logs, notes) | `fd06ef414a59` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packages.R` | plain text | `02e64a037ce4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packages.Rmd` | plain text | `fd06ef414a59` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packrat.html` | text/html | `c01f7065d773` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packrat.R` | plain text (code, logs, notes) | `4b0438800cae` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packrat.Rmd` | plain text (code, logs, notes) | `89560fe0fbb2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packrat.R` | plain text | `4b0438800cae` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/packrat.Rmd` | plain text | `89560fe0fbb2` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/profiles.html` | text/html | `4d0828915c8e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/profiles.R` | plain text (code, logs, notes) | `867c5323bc9a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/profiles.Rmd` | plain text (code, logs, notes) | `09b2f4d30a7f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/profiles.R` | plain text | `867c5323bc9a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/profiles.Rmd` | plain text | `09b2f4d30a7f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/python.html` | text/html | `625b16b2e992` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/python.R` | plain text (code, logs, notes) | `8741647c1ed2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/python.Rmd` | plain text (code, logs, notes) | `de92ffabbe81` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/python.R` | plain text | `8741647c1ed2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/python.Rmd` | plain text | `de92ffabbe81` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/renv.html` | text/html | `37970a92611d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/renv.R` | plain text (code, logs, notes) | `710df386242c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/renv.Rmd` | plain text (code, logs, notes) | `7390402e676a` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/renv.R` | plain text | `710df386242c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/renv.Rmd` | plain text | `7390402e676a` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/rsconnect.html` | text/html | `0a4f8af88791` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/rsconnect.R` | plain text (code, logs, notes) | `f95f6d4f77fd` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/rsconnect.Rmd` | plain text (code, logs, notes) | `fdec0280e6fb` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/rsconnect.R` | plain text | `f95f6d4f77fd` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/doc/rsconnect.Rmd` | plain text | `fdec0280e6fb` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/ext/renv.c` | text/x-c | `a4079eccf24d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/aliases.rds` | binary (e.g. data files) | `92cb20045036` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/AnIndex` | plain text (code, logs, notes) | `1b6395784f10` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/aliases.rds` | binary | `92cb20045036` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/AnIndex` | plain text | `1b6395784f10` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/figures/logo.svg` | image/svg+xml | `940002ab651d` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/paths.rds` | binary (e.g. data files) | `7ed2e852f706` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/renv.rdb` | binary (e.g. data files) | `a8b32d92b8f2` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/renv.rdx` | binary (e.g. data files) | `f96e94c4929f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/paths.rds` | binary | `7ed2e852f706` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/renv.rdb` | binary | `a8b32d92b8f2` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/help/renv.rdx` | binary | `f96e94c4929f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/html/00Index.html` | text/html | `13cfee04e165` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/html/R.css` | plain text (code, logs, notes) | `52144cf4c349` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/INDEX` | plain text (code, logs, notes) | `03d282cb4a6b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/html/R.css` | plain text | `52144cf4c349` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/INDEX` | plain text | `03d282cb4a6b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/libs/renv.so` | application/x-sharedlib | `026c1578811a` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/LICENSE` | plain text (code, logs, notes) | `6b825e0a02fc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/features.rds` | binary (e.g. data files) | `a8812998c7b4` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/hsearch.rds` | binary (e.g. data files) | `3b69eae64b98` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/links.rds` | binary (e.g. data files) | `112ac6656f8b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/nsInfo.rds` | binary (e.g. data files) | `b8abde97f187` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/package.rds` | binary (e.g. data files) | `4d6008b8066e` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/Rd.rds` | binary (e.g. data files) | `8ba3019eb6a3` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/vignette.rds` | binary (e.g. data files) | `d0ffced28124` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/NAMESPACE` | plain text (code, logs, notes) | `60738432d495` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/NEWS.md` | plain text (code, logs, notes) | `c6b85e2924e9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/R/renv` | plain text (code, logs, notes) | `570ca456b280` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/R/renv.rdb` | binary (e.g. data files) | `93692963399c` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/R/renv.rdx` | binary (e.g. data files) | `601b6151a9c0` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/repos/src/contrib/PACKAGES` | plain text (code, logs, notes) | `1fa9e00b362b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/repos/src/contrib/PACKAGES.gz` | plain text (code, logs, notes) | `51b6af324dda` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/repos/src/contrib/PACKAGES.rds` | binary (e.g. data files) | `4e9ea4200e97` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/LICENSE` | plain text | `6b825e0a02fc` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/features.rds` | binary | `a8812998c7b4` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/hsearch.rds` | binary | `3b69eae64b98` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/links.rds` | binary | `112ac6656f8b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/nsInfo.rds` | binary | `b8abde97f187` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/package.rds` | binary | `4d6008b8066e` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/Rd.rds` | binary | `8ba3019eb6a3` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/Meta/vignette.rds` | binary | `d0ffced28124` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/NAMESPACE` | plain text | `60738432d495` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/NEWS.md` | plain text | `c6b85e2924e9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/R/renv` | plain text | `570ca456b280` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/R/renv.rdb` | binary | `93692963399c` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/R/renv.rdx` | binary | `601b6151a9c0` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/repos/src/contrib/PACKAGES` | plain text | `1fa9e00b362b` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/repos/src/contrib/PACKAGES.gz` | plain text | `51b6af324dda` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/repos/src/contrib/PACKAGES.rds` | binary | `4e9ea4200e97` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/repos/src/contrib/renv_1.3.1.tar.gz` | application/x-tar | `e9615bf81d8b` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/activate.R` | plain text (code, logs, notes) | `ea9f68accd00` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/activate.R` | plain text | `ea9f68accd00` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/scripts-git-askpass.cmd` | text/x-msdos-batch | `ccf047086bf8` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/scripts-git-askpass.sh` | plain text (code, logs, notes) | `840c4d803928` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/vendor/renv.R` | plain text (code, logs, notes) | `92696847de14` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/scripts-git-askpass.sh` | plain text | `840c4d803928` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/vendor/renv.R` | plain text | `92696847de14` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/watchdog-process.R` | inode/x-empty | `e3b0c44298fc` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/WELCOME` | plain text (code, logs, notes) | `0cfed0a8c6c9` |
-| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/rstudio/addins.dcf` | plain text (code, logs, notes) | `0cff23f0769f` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/resources/WELCOME` | plain text | `0cfed0a8c6c9` |
+| <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/rstudio/addins.dcf` | plain text | `0cff23f0769f` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/schema/draft-07.renv.lock.schema.json` | application/json | `bfab0e8d456b` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/renv/sysreqs/sysreqs.json` | application/json | `399870afba2c` |
 | <span style="color:#0072B2">🟦 ＋</span> | `renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/rlang` | inode/symlink | `` |
@@ -8041,21 +8082,20 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 
 ### Step 2: SIVACOR Workspace pruning step
 
-- **Software:** not stated (TRS-internal step)
-- **Environment:** not described in the TRO for this step
 - **Ran:** 2026-10-13 12:46:47 to 2026-10-13 12:46:48 (0.4 s, as recorded by the TRS)
-- **Input arrangement:** After executing workflow step 1 → **Output arrangement:** After executing workflow step 2
+- **Input:** arrangement 1 “After executing workflow step 1” → **Output:** arrangement 2 “After executing workflow step 2”
 
-**What the TRS attests for this step:**
-- *(nothing attested for this step)*
+**TRS attestations for this step:**
+- ✗ Environment isolation: not attested, so, by inference, not enforced (`CanIsolateEnvironment` not invoked)
+- ✗ Internet isolation: not attested, so, by inference, not enforced (`CanProvideInternetIsolation` not invoked)
+- ✗ Prevention of author intervention: not attested, so, by inference, not enforced (`CanPreventAuthorIntervention` not invoked)
+- ✗ Technical enforcement: not attested, so, by inference, not enforced (`CanEnforceCapabilitiesTechnically` not invoked)
 
 **Change relative to the previous arrangement:**
 🟦 ＋ **0** added ·
 🟧 ≠ **0** changed ·
 🟥 ✕ **3077** removed ·
 ⬜ = 611 unchanged
-
-*These files were removed by the system itself, not by the author's code. The TRO does not record why. The starting arrangement contains an exclusion list (`.sivacorignore`) in which authors name files that must not be redistributed; files named there are removed at this stage.*
 
 <details>
 <summary>🟥 ✕ Removed files (3077)</summary>
@@ -11141,22 +11181,22 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 </details>
 
 <details>
-<summary>Complete file list (611 files, 3077 removed shown as gaps)</summary>
+<summary>Complete file list of arrangement 2 “After executing workflow step 2” (611 files, 3077 removed shown as gaps)</summary>
 
 | Status | File | Type | Hash (first 12) |
 | :----: | ---- | ---- | --------------- |
-| <span style="color:#666666">⬜ =</span> | `.renvignore` | plain text (code, logs, notes) | `829075bdd27a` |
-| <span style="color:#666666">⬜ =</span> | `.Rprofile` | plain text (code, logs, notes) | `08654ee73bbf` |
-| <span style="color:#666666">⬜ =</span> | `.sivacorignore` | plain text (code, logs, notes) | `d5d103ef2603` |
+| <span style="color:#666666">⬜ =</span> | `.renvignore` | plain text | `829075bdd27a` |
+| <span style="color:#666666">⬜ =</span> | `.Rprofile` | plain text | `08654ee73bbf` |
+| <span style="color:#666666">⬜ =</span> | `.sivacorignore` | plain text | `d5d103ef2603` |
 | <span style="color:#666666">⬜ =</span> | `00_Master.R` | text/x-c | `1389c1939cbf` |
-| <span style="color:#666666">⬜ =</span> | `0_Initiation.R` | plain text (code, logs, notes) | `a111a2eb5ab6` |
-| <span style="color:#666666">⬜ =</span> | `1_DownloadData.R` | plain text (code, logs, notes) | `4d1029aeeecc` |
-| <span style="color:#666666">⬜ =</span> | `2_ConstructData.R` | plain text (code, logs, notes) | `4b4e1f882ee8` |
-| <span style="color:#666666">⬜ =</span> | `3_Analysis.R` | plain text (code, logs, notes) | `999c46609f68` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/CPI.csv` | plain text (code, logs, notes) | `baae7a1fe992` |
+| <span style="color:#666666">⬜ =</span> | `0_Initiation.R` | plain text | `a111a2eb5ab6` |
+| <span style="color:#666666">⬜ =</span> | `1_DownloadData.R` | plain text | `4d1029aeeecc` |
+| <span style="color:#666666">⬜ =</span> | `2_ConstructData.R` | plain text | `4b4e1f882ee8` |
+| <span style="color:#666666">⬜ =</span> | `3_Analysis.R` | plain text | `999c46609f68` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/CPI.csv` | plain text | `baae7a1fe992` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Expenditures.csv` | CSV | `bda06dd41f3d` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Expenditures_Dictionary_Sub.csv` | CSV | `fba11cb70dbc` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Flagship_Sub.csv` | plain text (code, logs, notes) | `a6a7b85fcea1` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Flagship_Sub.csv` | plain text | `a6a7b85fcea1` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Match_Sub.csv` | CSV | `4ebcf5558040` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Private Enrollments.csv` | CSV | `69bbb1dbc01f` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Private Expenditures.csv` | CSV | `44222f9441c8` |
@@ -11165,7 +11205,7 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Public Expenditures.csv` | CSV | `142ee5e11453` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Public Revenues.csv` | CSV | `1c3c4fee8081` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Revenues_Dictionary_Sub.csv` | CSV | `c5baaa095e60` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/State_Sub.csv` | plain text (code, logs, notes) | `9369b0574f91` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/State_Sub.csv` | plain text | `9369b0574f91` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/Dictionaries/Expenditures_Dictionary.csv` | CSV | `109332bb2f7f` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/Dictionaries/Revenues_Dictionary.csv` | CSV | `9f8ab64a25cc` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/ExtractTable/Expenditures_Table.xlsx` | unknown | `211316cb2fdc` |
@@ -11178,19 +11218,19 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Private Revenues.pdf` | PDF | `2e45137df3b5` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Public Enrollments.pdf` | PDF | `0797760f43ae` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Public Revenues.pdf` | PDF | `84c7462365d2` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/RevData_Cleaned.Rds` | binary (e.g. data files) | `08b998b76a6e` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/RevData_Cleaned.Rds` | binary | `08b998b76a6e` |
 | <span style="color:#666666">⬜ =</span> | `Data/BlueBooks/Blue_Books_Crosswalk.csv` | CSV | `299daf81f5ab` |
 | <span style="color:#666666">⬜ =</span> | `Data/BlueBooks/Blue_Books_Master.csv` | CSV | `cce4f1433401` |
-| <span style="color:#666666">⬜ =</span> | `Data/CPI.csv` | plain text (code, logs, notes) | `5f3b79656641` |
+| <span style="color:#666666">⬜ =</span> | `Data/CPI.csv` | plain text | `5f3b79656641` |
 | <span style="color:#666666">⬜ =</span> | `Data/Crosswalks/FICE_to_UnitID.csv` | CSV | `fabf7a38f16e` |
-| <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Cleaned.Rds` | binary (e.g. data files) | `644d1387e6a5` |
+| <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Cleaned.Rds` | binary | `644d1387e6a5` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1969.csv` | CSV | `c5ff241b72e9` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1970.csv` | CSV | `4e79e863fad4` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1972.csv` | CSV | `63692430583f` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1975.csv` | CSV | `8c9e02c291be` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1978.csv` | CSV | `4947a295781d` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1981.csv` | CSV | `3f7f222ebdca` |
-| <span style="color:#666666">⬜ =</span> | `Data/IPEDS/IPEDS_Panel.Rds` | binary (e.g. data files) | `bb6f92c2d1dd` |
+| <span style="color:#666666">⬜ =</span> | `Data/IPEDS/IPEDS_Panel.Rds` | binary | `bb6f92c2d1dd` |
 | <span style="color:#666666">⬜ =</span> | `Data/IPEDS/Raw.zip` | unknown | `c00994cf29b8` |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`Data/IPEDS/Raw/12-Month Enrollment/ef2000d.html`~~ | | *(gap: removed)* |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`Data/IPEDS/Raw/12-Month Enrollment/ef2000d.Rds`~~ | | *(gap: removed)* |
@@ -14094,7 +14134,7 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`Data_Restricted/AnnualSurveyColleges/tapea93.txt`~~ | | *(gap: removed)* |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`Data_Restricted/AnnualSurveyColleges/tapea96.txt`~~ | | *(gap: removed)* |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`Data_Restricted/AnnualSurveyColleges/tapea98.txt`~~ | | *(gap: removed)* |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted_sha256.txt` | plain text (code, logs, notes) | `041eaf3e0a3d` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted_sha256.txt` | plain text | `041eaf3e0a3d` |
 | <span style="color:#666666">⬜ =</span> | `Figures/CharBySAT1969_DollarAdminExp.png` | PNG image | `05abee9ba0f2` |
 | <span style="color:#666666">⬜ =</span> | `Figures/CharBySAT1969_DollarAdminExp_Priv.png` | PNG image | `0325f2743aac` |
 | <span style="color:#666666">⬜ =</span> | `Figures/CharBySAT1969_DollarAdminExp_Pub.png` | PNG image | `e08ffa502257` |
@@ -14647,8 +14687,8 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 | <span style="color:#666666">⬜ =</span> | `README.docx` | unknown | `c82d0c9d8221` |
 | <span style="color:#666666">⬜ =</span> | `README.pdf` | PDF | `86ba05d2c771` |
 | <span style="color:#666666">⬜ =</span> | `renv.lock` | application/json | `b57c58182108` |
-| <span style="color:#666666">⬜ =</span> | `renv/.gitignore` | plain text (code, logs, notes) | `9b21f8107284` |
-| <span style="color:#666666">⬜ =</span> | `renv/activate.R` | plain text (code, logs, notes) | `2f5506a7af49` |
+| <span style="color:#666666">⬜ =</span> | `renv/.gitignore` | plain text | `9b21f8107284` |
+| <span style="color:#666666">⬜ =</span> | `renv/activate.R` | plain text | `2f5506a7af49` |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/abind`~~ | | *(gap: removed)* |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/backports`~~ | | *(gap: removed)* |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`renv/library/linux-ubuntu-jammy/R-4.4/x86_64-pc-linux-gnu/base64enc`~~ | | *(gap: removed)* |
@@ -14836,9 +14876,9 @@ Added: 1396 binary (e.g. data files), 840 unknown, 503 text/html, 136 applicatio
 
 </details>
 
-## 4. Net effect: final arrangement versus the start
+## 4. Summary analysis
 
-Comparing **After executing workflow step 2** (`arrangement/2`) with **Before executing workflow** (`arrangement/0`).
+Comparing the final **arrangement 2 “After executing workflow step 2”** with the submitted **arrangement 0 “Before executing workflow”**.
 
 Start: **618** files. End: **611** files.
 
@@ -15419,22 +15459,22 @@ Start: **618** files. End: **611** files.
 </details>
 
 <details>
-<summary>Complete file list (611 files, 7 removed shown as gaps)</summary>
+<summary>Complete file list of arrangement 2 “After executing workflow step 2” (611 files, 7 removed shown as gaps)</summary>
 
 | Status | File | Type | Hash (first 12) |
 | :----: | ---- | ---- | --------------- |
-| <span style="color:#666666">⬜ =</span> | `.renvignore` | plain text (code, logs, notes) | `829075bdd27a` |
-| <span style="color:#666666">⬜ =</span> | `.Rprofile` | plain text (code, logs, notes) | `08654ee73bbf` |
-| <span style="color:#666666">⬜ =</span> | `.sivacorignore` | plain text (code, logs, notes) | `d5d103ef2603` |
+| <span style="color:#666666">⬜ =</span> | `.renvignore` | plain text | `829075bdd27a` |
+| <span style="color:#666666">⬜ =</span> | `.Rprofile` | plain text | `08654ee73bbf` |
+| <span style="color:#666666">⬜ =</span> | `.sivacorignore` | plain text | `d5d103ef2603` |
 | <span style="color:#666666">⬜ =</span> | `00_Master.R` | text/x-c | `1389c1939cbf` |
-| <span style="color:#666666">⬜ =</span> | `0_Initiation.R` | plain text (code, logs, notes) | `a111a2eb5ab6` |
-| <span style="color:#666666">⬜ =</span> | `1_DownloadData.R` | plain text (code, logs, notes) | `4d1029aeeecc` |
-| <span style="color:#666666">⬜ =</span> | `2_ConstructData.R` | plain text (code, logs, notes) | `4b4e1f882ee8` |
-| <span style="color:#666666">⬜ =</span> | `3_Analysis.R` | plain text (code, logs, notes) | `999c46609f68` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/CPI.csv` | plain text (code, logs, notes) | `baae7a1fe992` |
+| <span style="color:#666666">⬜ =</span> | `0_Initiation.R` | plain text | `a111a2eb5ab6` |
+| <span style="color:#666666">⬜ =</span> | `1_DownloadData.R` | plain text | `4d1029aeeecc` |
+| <span style="color:#666666">⬜ =</span> | `2_ConstructData.R` | plain text | `4b4e1f882ee8` |
+| <span style="color:#666666">⬜ =</span> | `3_Analysis.R` | plain text | `999c46609f68` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/CPI.csv` | plain text | `baae7a1fe992` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Expenditures.csv` | CSV | `bda06dd41f3d` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Expenditures_Dictionary_Sub.csv` | CSV | `fba11cb70dbc` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Flagship_Sub.csv` | plain text (code, logs, notes) | `a6a7b85fcea1` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Flagship_Sub.csv` | plain text | `a6a7b85fcea1` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Match_Sub.csv` | CSV | `4ebcf5558040` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Private Enrollments.csv` | CSV | `69bbb1dbc01f` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Private Expenditures.csv` | CSV | `44222f9441c8` |
@@ -15443,7 +15483,7 @@ Start: **618** files. End: **611** files.
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Public Expenditures.csv` | CSV | `142ee5e11453` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Public Revenues.csv` | CSV | `1c3c4fee8081` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/Revenues_Dictionary_Sub.csv` | CSV | `c5baaa095e60` |
-| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/State_Sub.csv` | plain text (code, logs, notes) | `9369b0574f91` |
+| <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/CSV/State_Sub.csv` | plain text | `9369b0574f91` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/Dictionaries/Expenditures_Dictionary.csv` | CSV | `109332bb2f7f` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/Dictionaries/Revenues_Dictionary.csv` | CSV | `9f8ab64a25cc` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/ExtractTable/Expenditures_Table.xlsx` | unknown | `211316cb2fdc` |
@@ -15456,19 +15496,19 @@ Start: **618** files. End: **611** files.
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Private Revenues.pdf` | PDF | `2e45137df3b5` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Public Enrollments.pdf` | PDF | `0797760f43ae` |
 | <span style="color:#666666">⬜ =</span> | `Data/Biennial1929/PDF/Public Revenues.pdf` | PDF | `84c7462365d2` |
-| <span style="color:#E69F00">🟧 ≠</span> | `Data/Biennial1929/RevData_Cleaned.Rds` | binary (e.g. data files) | `08b998b76a6e` |
+| <span style="color:#E69F00">🟧 ≠</span> | `Data/Biennial1929/RevData_Cleaned.Rds` | binary | `08b998b76a6e` |
 | <span style="color:#666666">⬜ =</span> | `Data/BlueBooks/Blue_Books_Crosswalk.csv` | CSV | `299daf81f5ab` |
 | <span style="color:#666666">⬜ =</span> | `Data/BlueBooks/Blue_Books_Master.csv` | CSV | `cce4f1433401` |
-| <span style="color:#666666">⬜ =</span> | `Data/CPI.csv` | plain text (code, logs, notes) | `5f3b79656641` |
+| <span style="color:#666666">⬜ =</span> | `Data/CPI.csv` | plain text | `5f3b79656641` |
 | <span style="color:#666666">⬜ =</span> | `Data/Crosswalks/FICE_to_UnitID.csv` | CSV | `fabf7a38f16e` |
-| <span style="color:#E69F00">🟧 ≠</span> | `Data/HEGIS_Cleaned.Rds` | binary (e.g. data files) | `644d1387e6a5` |
+| <span style="color:#E69F00">🟧 ≠</span> | `Data/HEGIS_Cleaned.Rds` | binary | `644d1387e6a5` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1969.csv` | CSV | `c5ff241b72e9` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1970.csv` | CSV | `4e79e863fad4` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1972.csv` | CSV | `63692430583f` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1975.csv` | CSV | `8c9e02c291be` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1978.csv` | CSV | `4947a295781d` |
 | <span style="color:#666666">⬜ =</span> | `Data/HEGIS_Finance/1981.csv` | CSV | `3f7f222ebdca` |
-| <span style="color:#E69F00">🟧 ≠</span> | `Data/IPEDS/IPEDS_Panel.Rds` | binary (e.g. data files) | `bb6f92c2d1dd` |
+| <span style="color:#E69F00">🟧 ≠</span> | `Data/IPEDS/IPEDS_Panel.Rds` | binary | `bb6f92c2d1dd` |
 | <span style="color:#666666">⬜ =</span> | `Data/IPEDS/Raw.zip` | unknown | `c00994cf29b8` |
 | <span style="color:#666666">⬜ =</span> | `Data/mrc_table11.csv` | CSV | `e6a4ecefb821` |
 | <span style="color:#666666">⬜ =</span> | `Data/mrc_table2.csv` | CSV | `12fd059a8951` |
@@ -15485,7 +15525,7 @@ Start: **618** files. End: **611** files.
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`Data_Restricted/AnnualSurveyColleges/tapea93.txt`~~ | | *(gap: removed)* |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`Data_Restricted/AnnualSurveyColleges/tapea96.txt`~~ | | *(gap: removed)* |
 | <span style="color:#D55E00">🟥 ✕</span> | ~~`Data_Restricted/AnnualSurveyColleges/tapea98.txt`~~ | | *(gap: removed)* |
-| <span style="color:#666666">⬜ =</span> | `Data_Restricted_sha256.txt` | plain text (code, logs, notes) | `041eaf3e0a3d` |
+| <span style="color:#666666">⬜ =</span> | `Data_Restricted_sha256.txt` | plain text | `041eaf3e0a3d` |
 | <span style="color:#E69F00">🟧 ≠</span> | `Figures/CharBySAT1969_DollarAdminExp.png` | PNG image | `05abee9ba0f2` |
 | <span style="color:#E69F00">🟧 ≠</span> | `Figures/CharBySAT1969_DollarAdminExp_Priv.png` | PNG image | `0325f2743aac` |
 | <span style="color:#E69F00">🟧 ≠</span> | `Figures/CharBySAT1969_DollarAdminExp_Pub.png` | PNG image | `e08ffa502257` |
@@ -16038,25 +16078,26 @@ Start: **618** files. End: **611** files.
 | <span style="color:#666666">⬜ =</span> | `README.docx` | unknown | `c82d0c9d8221` |
 | <span style="color:#666666">⬜ =</span> | `README.pdf` | PDF | `86ba05d2c771` |
 | <span style="color:#666666">⬜ =</span> | `renv.lock` | application/json | `b57c58182108` |
-| <span style="color:#666666">⬜ =</span> | `renv/.gitignore` | plain text (code, logs, notes) | `9b21f8107284` |
-| <span style="color:#666666">⬜ =</span> | `renv/activate.R` | plain text (code, logs, notes) | `2f5506a7af49` |
+| <span style="color:#666666">⬜ =</span> | `renv/.gitignore` | plain text | `9b21f8107284` |
+| <span style="color:#666666">⬜ =</span> | `renv/activate.R` | plain text | `2f5506a7af49` |
 | <span style="color:#666666">⬜ =</span> | `renv/settings.json` | application/json | `837ff9912231` |
 
 </details>
 
 ## How to verify this archive
 
-This report is a convenience. The authoritative record is the TRO in `tro/` (`*.jsonld`), its signature (`*.sig`) and its trusted timestamp (`*.tsr`). Anyone can check, independently of the TRS, that the files delivered are exactly the files declared.
+This report is a human-readable version of the authoritative records of the TRO: the declaration (`.jsonld`), its signature (`.sig`) and its trusted timestamp (`.tsr`). Anyone can check, independently of the TRS, that the files delivered are exactly the files declared.
 
 ### Signature check done when this report was generated
 
-✓ **The signature is valid.** Checked 2026-12-12 16:45 UTC with tro-utils 0.5.4, from the top level of this archive:
+✓ **The signature is valid.** The TRS's public key was taken from the TRS keys file `sivacor-trs-keys.json`. Checked 2026-12-13 22:34 UTC with tro-utils 0.6.1.
+
+<details>
+<summary>Command and output</summary>
 
 ```bash
 tro-utils verify-signature --trs-keys sivacor-trs-keys.json --fingerprint F7DB48539F207AD4612DC408D8BB2071862AFF4A tro/tro-6ace1f5f94d09ede0a87cf07.jsonld
 ```
-
-Output:
 
 ```text
 Signature: OK
@@ -16067,34 +16108,46 @@ Key listed in: sivacor-trs-keys.json (current)
 Timestamp: 2026-10-13T12:46:52+00:00
 ```
 
-This report is not itself signed: re-run the command above to confirm the result yourself.
+</details>
 
 **Fingerprint of all declared file contents** (`sha256`): `4697588223fa7d340176dfc14ea7bd37e7408d2e4721bf3b157d0748d9b3a961`. This single value changes if any declared file's content changes; it is covered by the signature.
 
-Install the open-source [`tro-utils`](https://github.com/transparency-certified/tro-utils) in a Python virtual environment (`python -m venv .venv && . .venv/bin/activate && pip install tro-utils`), then run these from the top level of this archive, replacing `tro/TRO.jsonld` with the file name found in `tro/`:
+### Checking it yourself
+
+Follow the verification commands in the [tro-utils documentation](https://tro-utils.readthedocs.io/en/latest/usage.html#commands) (`verify-package`, `verify-signature`, `verify-timestamp`).
+
+Checking the signature needs the TRS's public key, which is deliberately **not** part of this archive. Obtain it from the locations that the TRS designates on its own website (https://sivacor.org/), and before relying on it, compare its fingerprint with the one the TRS publishes there.
+
+<details>
+<summary>Commands for this archive</summary>
 
 ```bash
-# 1. Completeness and integrity: do the files under project/ hash to the values
-#    declared for the final arrangement? Reports missing, altered and extra files.
-tro-utils verify-package tro/TRO.jsonld . --subpath project --arrangement-id arrangement/2 --verbose
+# 1. Files: do the delivered files match the final arrangement?
+tro-utils verify-package tro/tro-6ace1f5f94d09ede0a87cf07.jsonld <DIRECTORY-WITH-THE-FILES> --arrangement-id arrangement/2 --verbose
 
-# 2. Authenticity: was the TRO signed by the TRS? For real assurance, obtain the
-#    TRS's public key from a source you trust (not from this archive) and pass it:
-tro-utils verify-signature tro/TRO.jsonld --keyring TRS-public-key.asc --fingerprint <FINGERPRINT-PUBLISHED-BY-TRS>
-#    (--use-embedded-key checks only that the TRO is self-consistent.)
+# 2. The TRS's public key, from where the TRS designates; use the line that applies
+gpg --auto-key-locate clear,nodefault,wkd --locate-keys <ADDRESS>     # Web Key Directory
+gpg --keyserver <KEY-SERVER> --recv-keys <FINGERPRINT>                # key server
+gpg --import <KEY-FILE>                                               # key file
+#    then compare its fingerprint with the one the TRS publishes
+gpg --fingerprint <FINGERPRINT>
 
-# 3. Timing: does the trusted timestamp match the TRO as signed?
-tro-utils verify-timestamp tro/TRO.jsonld
+# 3. Signature, checked with GnuPG alone ...
+gpg --verify tro/tro-6ace1f5f94d09ede0a87cf07.sig tro/tro-6ace1f5f94d09ede0a87cf07.jsonld
+#    ... or with tro-utils, against your keyring and that fingerprint
+tro-utils verify-signature tro/tro-6ace1f5f94d09ede0a87cf07.jsonld --fingerprint <FINGERPRINT>
+
+# 4. Trusted timestamp
+tro-utils verify-timestamp tro/tro-6ace1f5f94d09ede0a87cf07.jsonld
+
+# For comparison: the key embedded in the TRO (requires jq); its fingerprint
+# must be the same as in step 2
+jq -r '."@graph"[0]."trov:wasAssembledBy"."trov:publicKey"' tro/tro-6ace1f5f94d09ede0a87cf07.jsonld | gpg --show-keys
 ```
 
-To display the fingerprint of the key embedded in the TRO, and compare it with the one the TRS publishes (requires `jq` and GnuPG):
-
-```bash
-jq -r '."@graph"[0]."trov:wasAssembledBy"."trov:publicKey"' tro/TRO.jsonld | gpg --show-keys
-```
+</details>
 
 Notes:
-- Only the **final** arrangement (`arrangement/2`) is expected to match the delivered `project/` directory. Earlier arrangements describe intermediate states that are not shipped; their hashes are in the TRO for provenance, and `verify-package` will correctly report them as not matching.
-- A ✓ from `verify-package` means no declared file is missing or altered and no undeclared file is present. Files excluded from the archive on purpose appear in the TRO as excluded, not as missing.
+- Only the final arrangement 2 “After executing workflow step 2” (`arrangement/2`) is expected to match the delivered files. Earlier arrangements describe intermediate states that are not shipped.
 - Times are as recorded in the TRO; where it gives no time zone, none is shown.
-- To regenerate this report: `tro-utils --declaration tro/TRO.jsonld report --template human-readable-report.jinja2 --output REPORT.md` (requires Graphviz `dot` to be installed, as the report builder draws the workflow diagram).
+- This report was generated with: `python make-report.py tro/tro-6ace1f5f94d09ede0a87cf07.jsonld -t human-readable-report.jinja2 -o REPORT-E259616V1.md --trs-keys sivacor-trs-keys.json --fingerprint F7DB48539F207AD4612DC408D8BB2071862AFF4A`.

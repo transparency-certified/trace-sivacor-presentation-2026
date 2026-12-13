@@ -56,3 +56,4 @@ format:
 # Linked from the slides; copied to the output directory.
 resources:
   - example/REPORT-E259616V1.md
+  - example/REPORT-E259616V1-sivacor.md
