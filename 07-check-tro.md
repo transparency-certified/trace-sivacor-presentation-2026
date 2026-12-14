@@ -322,7 +322,7 @@ Step 1, from the SIVACOR template (‡ = SIVACOR vocabulary):
 
 :::
 
-## The report: what was attested (cont.) {.smaller}
+## The report: attestations {.smaller .smallest}
 
 ::: {.pane .example .full}
 
