@@ -17,7 +17,26 @@
 
 ## Live {.long-only}
 
-[![](figs/sivacor-login.png){height="560"}](https://submit.sivacor.org)
+:::: {.panes}
+::: {.pane .no-label .wide}
+
+[![](figs/sivacor-login.png){height="470"}](https://submit.sivacor.org)
+
+:::
+::: {.pane .no-label}
+
+[![](figs/qrcode-sivacor.png){.white-bg fig-alt="QR code linking to submit.sivacor.org"}](https://submit.sivacor.org)
+
+[submit.sivacor.org](https://submit.sivacor.org)
+
+:::
+::::
+
+## Sample Code {.smaller}
+
+[![](figs/docs-sivacor-samples.png){height="440" fig-alt="SIVACOR documentation: minimal sample code repositories for Stata, R, MATLAB/Dynare and Julia"}](https://docs.sivacor.org/docs/step0-prepare/#dependencies)
+
+[docs.sivacor.org/docs/step0-prepare/](https://docs.sivacor.org/docs/step0-prepare/#dependencies)
 
 ## Upload {.long-only}
 

@@ -237,7 +237,7 @@ tro-utils verify-package $TRO project/ -a arrangement/0 -v
 
 ::: {.pane .new .no-label}
 
-The **7 restricted files** were present when the code ran, then removed, as the authors' `.sivacorignore` (`Data_Restricted/`) asked. The 552 "mismatched" files are output the run **regenerated**.
+The **7 restricted files** existed during the run, then were removed per `.sivacorignore` (`Data_Restricted/`). The 552 "mismatched" files are **regenerated** output.
 
 :::
 
