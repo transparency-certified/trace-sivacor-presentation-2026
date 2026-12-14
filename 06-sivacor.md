@@ -1,4 +1,4 @@
-# SIVACOR
+# SIVACOR {#sivacor}
 
 ## The Reference Implementation {.smaller}
 

@@ -55,8 +55,6 @@ PDF_FILE <- "presentation.pdf"
 
 {{< include 10-status.md >}}
 
-{{< include 08-development.md >}}
-
 {{< include 90-thank-you.md >}}
 
 ```{r, child=c("99-links.md")}
