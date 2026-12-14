@@ -1,6 +1,6 @@
 # The Problem
 
-## Computational Reproducibility in the Social Sciences
+## Computational Reproducibility in the Social Sciences {.smaller}
 
 ::: {.pane .current}
 
@@ -10,7 +10,7 @@
 
 :::
 
-## But what makes this hard in practice? {.long-only}
+## But what makes this hard in practice? {.long-only .smaller}
 
 :::: {.panes}
 ::: {.pane .risk .wide}
@@ -25,7 +25,7 @@
 :::
 ::::
 
-## But what makes this hard in practice? {.long-only}
+## But what makes this hard in practice? {.long-only .smaller}
 
 :::: {.panes}
 ::: {.pane .risk .wide}
@@ -41,7 +41,7 @@
 :::
 ::::
 
-## But what makes this hard in practice?
+## But what makes this hard in practice? {.smaller}
 
 :::: {.panes}
 ::: {.pane .risk .wide}
@@ -192,7 +192,7 @@ Of the restricted papers:
 
 # An information and trust problem
 
-## An information and trust problem
+## An information and trust problem {.smaller}
 
 ::: {.pane .stakes}
 
@@ -218,7 +218,7 @@ Of the restricted papers:
 
 :::
 
-## Certification
+## Certification {.smaller}
 
 ::: {.pane .remedy}
 

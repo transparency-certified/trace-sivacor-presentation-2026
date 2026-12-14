@@ -1,6 +1,6 @@
 # SIVACOR
 
-## The Reference Implementation
+## The Reference Implementation {.smaller}
 
 :::: {.panes}
 ::: {.pane .remedy}
@@ -17,7 +17,7 @@
 
 ## Live {.long-only}
 
-[![](figs/sivacor-login.png)](https://submit.sivacor.org)
+[![](figs/sivacor-login.png){height="560"}](https://submit.sivacor.org)
 
 ## Upload {.long-only}
 
@@ -39,7 +39,7 @@ A SIVACOR instance can be run by a **trusted organization**
 
 :::
 
-## What SIVACOR Provides
+## What SIVACOR Provides {.smaller}
 
 :::: {.panes}
 ::: {.pane .remedy}
@@ -70,7 +70,7 @@ Universities, research data centers, and compute facilities become **producers o
 :::
 :::
 
-## SIVACOR at the AEA
+## SIVACOR at the AEA {.smaller}
 
 ::: {.pane .status}
 
@@ -136,7 +136,7 @@ Manuscripts with requests between 2025-12-01 and 2026-11-30, by the value record
 From the [Applications](https://transparency-certified.github.io/docs/applications) page of the TRACE website; first published TRO: December 2025.
 :::
 
-## SIVACOR and restricted data
+## SIVACOR and restricted data {.smaller}
 
 ::: {.pane .new}
 

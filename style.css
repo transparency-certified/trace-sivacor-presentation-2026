@@ -172,3 +172,14 @@
 .reveal .pane.full {
   width: 94%;
 }
+
+/* For slides that still overflow with .smaller: use {.smaller .smallest} */
+.reveal .slides section.smallest {
+  font-size: 0.6em;
+}
+.reveal .slides section.smallest h2 {
+  font-size: calc(1.6em / 0.6);
+}
+.reveal .slides section.smallest h3 {
+  font-size: calc(1.3em / 0.6);
+}

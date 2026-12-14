@@ -8,7 +8,7 @@
      on the issue1 branch of SIVACOR/tro-report (see SIVACOR/tro-report issue 1).
      Commands follow https://transparency-certified.github.io/docs/consumers -->
 
-## Who checks a TRO?
+## Who checks a TRO? {.smaller}
 
 :::: {.panes}
 ::: {.pane .current}
@@ -209,7 +209,7 @@ trp/1: arrangement/1 -> arrangement/2 (SIVACOR Workspace pruning step)
 
 :::
 
-## What was removed? {.smaller}
+## What was removed? {.smaller .smallest}
 
 ::: {.pane .howto .full}
 
@@ -271,7 +271,7 @@ A single number changed in an output table:
 
 :::
 
-## A human-readable report {.smaller}
+## A human-readable report {.smaller .smallest}
 
 ::: {.pane .howto .full}
 
@@ -293,7 +293,7 @@ signature check: OK (tro-utils verify-signature --trs-keys sivacor-trs-keys.json
 
 Full reports for E259616V1 (1.5 MB of Markdown each: every file, every step): [pure TRACE](example/REPORT-E259616V1.md) · [with SIVACOR vocabulary ‡](example/REPORT-E259616V1-sivacor.md)
 
-## The report: at a glance {.smaller}
+## The report: at a glance {.smaller .smallest}
 
 ::: {.pane .example .full}
 
@@ -319,6 +319,15 @@ Step 1, from the SIVACOR template (‡ = SIVACOR vocabulary):
 - **Command** ‡: `/usr/local/bin/R --no-save --no-restore -f 00_Master.R`, started in `/workspace/project/.`
 - **Environment** ‡: Docker container `rocker/geospatial:4.4.1`
 - **Resources used** ‡: container ran 34 min 24 s; 36.4 CPU-minutes; peak 7.2 cores busy; peak memory 6.0 GiB; peak disk 2.6 GiB
+
+:::
+
+## The report: what was attested (cont.) {.smaller}
+
+::: {.pane .example .full}
+
+Step 1, attestations:
+
 - ✓ Ran in an isolated environment (`EnvironmentIsolation`, warranted by `CanIsolateEnvironment`)
 - ✓ Ran without intervention by the author (`NonInteractiveExecution`, warranted by `CanPreventAuthorIntervention`)
 - ✓ The above were enforced technically (`CapabilitiesTechnicallyEnforced`, warranted by `CanEnforceCapabilitiesTechnically`)
