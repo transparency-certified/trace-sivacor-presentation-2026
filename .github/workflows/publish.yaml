@@ -8,7 +8,7 @@ on:
 jobs:
   compile-presentation:
     name: Build presentation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
 
@@ -38,7 +38,7 @@ jobs:
           path: _html
   create-pdf:
     needs: compile-presentation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Download pages artifact
       uses: actions/download-artifact@v8
@@ -68,7 +68,7 @@ jobs:
           _html/index.pdf
           _html/short.pdf
   deploy-all:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: 
       - compile-presentation
       - create-pdf
@@ -107,7 +107,7 @@ jobs:
       contents: write
       pages: write
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Setup Pages
       id: pages

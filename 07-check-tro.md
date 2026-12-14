@@ -2,10 +2,10 @@
 
 <!-- All output on these slides was produced on 2026-12-13 with tro-utils 0.6.1,
      on the package downloaded from https://doi.org/10.3886/E259616V1 (TZ=UTC).
-     The reports were produced with tro-report/make-report.py and the templates
+     The reports were produced with make-report.py and the templates
      human-readable-report.jinja2 (pure TRACE) and human-readable-report-sivacor.jinja2
-     (adds the SIVACOR vocabulary, marked ‡),
-     from the claude/modest-hopper-m2ipn6 branch of transparency-certified/trace-paper-2026.
+     (adds the SIVACOR vocabulary, marked ‡), in contrib/human-readable-report/
+     on the issue1 branch of SIVACOR/tro-report (see SIVACOR/tro-report issue 1).
      Commands follow https://transparency-certified.github.io/docs/consumers -->
 
 ## Who checks a TRO?
