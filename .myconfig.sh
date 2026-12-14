@@ -10,4 +10,5 @@ case $USER in
   WORKSPACE=$PWD
   ;;
 esac
-tag=2024-11-17
+tag=2026-12-14
+container_name=trace-sivacor

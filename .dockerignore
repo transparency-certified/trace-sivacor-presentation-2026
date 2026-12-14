@@ -1,0 +1,7 @@
+# Only what the Dockerfile copies
+*
+!renv.lock
+!.Rprofile
+!global-libraries.R
+!renv/activate.R
+!renv/settings.json
