@@ -157,7 +157,7 @@ Research data centers have no stake in any individual paper — they satisfy the
 
 Partners at **central banks** (Banca d'Italia, Bundesbank, Banco de Portugal) are implementing TRACE-compliant capabilities.
 
-## SCN2 — Transient resources {.long-only}
+## SCN2 — Transient resources {.long-only .smaller}
 
 ::: {.pane .action}
 
@@ -167,7 +167,7 @@ Datasets are removed, commercial APIs and compute services are discontinued. A T
 
 For instance, **deprecated commercial LLM APIs!**
 
-## SCN3 — Certification at the source {.long-only}
+## SCN3 — Certification at the source {.long-only .smaller}
 
 ::: {.pane .action}
 
@@ -187,7 +187,7 @@ Authors use SIVACOR to demonstrate push-button reproducibility before submission
 
 Estimated **20–40%** of AEA submissions are amenable to this — see the [SIVACOR numbers](#sivacor-at-the-aea).
 
-## SCN5 — Comparing reproducibility services {.long-only}
+## SCN5 — Comparing reproducibility services {.long-only .smaller}
 
 ::: {.pane .action}
 
