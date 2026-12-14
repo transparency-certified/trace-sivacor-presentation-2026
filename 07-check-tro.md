@@ -1,12 +1,14 @@
 # Checking a TRO
 
-<!-- All output on these slides was produced on 2026-12-12 with tro-utils 0.5.4,
+<!-- All output on these slides was produced on 2026-12-13 with tro-utils 0.6.1,
      on the package downloaded from https://doi.org/10.3886/E259616V1 (TZ=UTC).
-     The report was produced with tro-report/make-report.py from the
-     claude/modest-hopper-m2ipn6 branch of transparency-certified/trace-paper-2026.
+     The reports were produced with make-report.py and the templates
+     human-readable-report.jinja2 (pure TRACE) and human-readable-report-sivacor.jinja2
+     (adds the SIVACOR vocabulary, marked ‡), in contrib/human-readable-report/
+     on the issue1 branch of SIVACOR/tro-report (see SIVACOR/tro-report issue 1).
      Commands follow https://transparency-certified.github.io/docs/consumers -->
 
-## Who checks a TRO?
+## Who checks a TRO? {.smaller}
 
 :::: {.panes}
 ::: {.pane .current}
@@ -207,7 +209,7 @@ trp/1: arrangement/1 -> arrangement/2 (SIVACOR Workspace pruning step)
 
 :::
 
-## What was removed? {.smaller}
+## What was removed? {.smaller .smallest}
 
 ::: {.pane .howto .full}
 
@@ -269,41 +271,42 @@ A single number changed in an output table:
 
 :::
 
-## A human-readable report {.smaller}
+## A human-readable report {.smaller .smallest}
 
 ::: {.pane .howto .full}
 
-Not everyone reads JSON-LD. A report template for `tro-utils report` (in development) checks the signature first, then summarizes the TRO:
+Not everyone reads JSON-LD. A report template for `tro-utils report` (in development) checks the signature first, then summarizes the TRO. **Two templates:** pure TRACE (works for any TRS), and one that adds SIVACOR's own vocabulary, marked ‡.
 
 ```bash
-python make-report.py $TRO -o REPORT.md \
+python make-report.py $TRO -t human-readable-report.jinja2 -o REPORT-E259616V1.md \
   --trs-keys sivacor-trs-keys.json \
   --fingerprint F7DB48539F207AD4612DC408D8BB2071862AFF4A
 ```
 
 ```text
-signature check: OK (tro-utils verify-signature --trs-keys sivacor-trs-keys.json
-  --fingerprint F7DB48539F207AD4612DC408D8BB2071862AFF4A tro/tro-6ace1f5f94d09ede0a87cf07.jsonld)
+signature check: OK (tro-utils verify-signature --trs-keys sivacor-trs-keys.json --fingerprint F7DB48539F207AD4612DC408D8BB2071862AFF4A tro/tro-6ace1f5f94d09ede0a87cf07.jsonld)
 ```
+
+(second run: `-t human-readable-report-sivacor.jinja2 -o REPORT-E259616V1-sivacor.md`)
 
 :::
 
-[Full report for E259616V1](example/REPORT-E259616V1.md) (1.5 MB of Markdown: every file, every step)
+Full reports for E259616V1 (1.5 MB of Markdown each: every file, every step): [pure TRACE](example/REPORT-E259616V1.md) · [with SIVACOR vocabulary ‡](example/REPORT-E259616V1-sivacor.md)
 
-## The report: at a glance {.smaller}
+## The report: at a glance {.smaller .smallest}
 
 ::: {.pane .example .full}
 
-- **2 steps** recorded (1 running the author's code, 1 internal to the system), 2026-10-13 12:11:24 to 12:46:48 (35 min 23 s)
-- **Files:** 618 at the start, 611 at the end
-- **Signature:** ✓ valid, signing key matches the fingerprint given
-- **Step 1** (`rocker/geospatial:4.4.1`): 35 min 7 s; ⚠️ network access was enabled
+- **2 workflow steps**, from 2026-10-13 12:11:24 to 2026-10-13 12:46:48 (35 min 23 s).
+- **Files:** 618 in the submitted package, 611 at the end.
+- **Signature:** ✓ valid, checked against the TRS's public key taken from the TRS keys file `sivacor-trs-keys.json`, whose fingerprint matches the one given
+- **Step 1** (“SIVACOR workflow execution (00_Master.R) step 1”): 35 min 7 s; internet isolation not attested, so not enforced.
 
 :::
 
 ::: {.pane .risk}
 
-Internet isolation is *not* attested: results may depend on material downloaded during the run (e.g., software packages) that is not part of this archive.
+This system *can* cut steps off from the internet, but it did not attest doing so for any step. Results may depend on material downloaded during the run (for example software packages) that is not part of this archive.
 
 :::
 
@@ -311,14 +314,26 @@ Internet isolation is *not* attested: results may depend on material downloaded 
 
 ::: {.pane .example .full}
 
-Step 1: `R --no-save --no-restore -f 00_Master.R` in `rocker/geospatial:4.4.1` (digest recorded); 36.4 CPU-minutes, peak memory 6.0 GB
+Step 1, from the SIVACOR template (‡ = SIVACOR vocabulary):
 
-- ✓ Ran in an isolated environment (`EnvironmentIsolation`)
-- ✓ Ran without intervention by the author (`NonInteractiveExecution`)
-- ✓ The above were enforced technically (`CapabilitiesTechnicallyEnforced`)
-- ✗ Not attested: internet isolation (`network_disabled: false`)
+- **Command** ‡: `/usr/local/bin/R --no-save --no-restore -f 00_Master.R`, started in `/workspace/project/.`
+- **Environment** ‡: Docker container `rocker/geospatial:4.4.1`
+- **Resources used** ‡: container ran 34 min 24 s; 36.4 CPU-minutes; peak 7.2 cores busy; peak memory 6.0 GiB; peak disk 2.6 GiB
 
-Net effect, start → released: 🟧 552 changed · 🟥 7 removed · ⬜ 59 unchanged
+:::
+
+## The report: attestations {.smaller .smallest}
+
+::: {.pane .example .full}
+
+Step 1, attestations:
+
+- ✓ Ran in an isolated environment (`EnvironmentIsolation`, warranted by `CanIsolateEnvironment`)
+- ✓ Ran without intervention by the author (`NonInteractiveExecution`, warranted by `CanPreventAuthorIntervention`)
+- ✓ The above were enforced technically (`CapabilitiesTechnicallyEnforced`, warranted by `CanEnforceCapabilitiesTechnically`)
+- ✗ Internet isolation: not attested, so, by inference, not enforced (`CanProvideInternetIsolation` not invoked). The run settings ‡ also record network access as enabled (`network_disabled: false`).
+
+Summary, start → end: 🟦 ＋ **0** added · 🟧 ≠ **552** changed · 🟥 ✕ **7** removed · ⬜ = 59 unchanged
 
 :::
 

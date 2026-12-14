@@ -6,7 +6,7 @@
 :::
 
 
-## Resources
+## Resources {.smaller}
 
 - TRACE: <https://transparency-certified.github.io/> and the [TRACE specification](https://transparency-certified.github.io/trace-specification/)
 - Checking a TRO: [For consumers](https://transparency-certified.github.io/docs/consumers)
@@ -19,7 +19,7 @@
 - This document's source: <`r REPOSITORY_URL`>
 - Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-## Funding
+## Funding {.smaller}
 
 ::::{.columns}
 

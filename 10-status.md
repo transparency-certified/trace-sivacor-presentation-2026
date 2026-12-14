@@ -1,6 +1,6 @@
 # Status
 
-## Engaging Journals
+## Engaging Journals {.smaller}
 
 ::: {.pane .status}
 
@@ -11,7 +11,7 @@
 
 :::
 
-## Engaging Researchers {.smaller}
+## Engaging Researchers {.smaller .smallest}
 
 ::: {.pane .status}
 
@@ -30,7 +30,7 @@
 
 :::
 
-## Engaging producers {.smaller}
+## Engaging producers {.smaller .smallest}
 
 ::: {.pane .status}
 

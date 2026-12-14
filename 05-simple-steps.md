@@ -1,5 +1,7 @@
 # A simple TRO process
 
+[skip this section →](#/sivacor){.skip-link}
+
 ## A simple TRO process
 
 :::: {.panes}
@@ -68,7 +70,7 @@ tro-utils --declaration $TROFILE \
 :::: {.panes}
 ::: {.pane .howto}
 
-Build and run the **containerized** research code.
+Run the **research code**.
 
 - Ideally: unattended, push-button.
 - Possible: manual, by non-authors

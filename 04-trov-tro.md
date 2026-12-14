@@ -1,6 +1,6 @@
 # TROV, TRO, and TRS
 
-## The Three Core Concepts
+## The Three Core Concepts {.smaller}
 
 ::: {.pane .new .no-label}
 
@@ -12,7 +12,7 @@
 
 :::
 
-## What is a TRO?
+## What is a TRO? {.smaller}
 
 ::: {.pane .new}
 
@@ -26,7 +26,7 @@ A **TRO** is a replication package that contains:
 
 :::
 
-## What is a TRO?
+## What is a TRO? {.smaller}
 
 ::: {.pane .risk}
 
@@ -36,9 +36,11 @@ The organization only asserts that *its process was followed* — it does **not*
 
 :::
 
-## The Trust Chain
+## The Trust Chain {.smaller}
 
-::: {.pane .remedy}
+![](figs/trust-chain.svg){.white-bg width="100%" fig-alt="An organization running a TRS signs a TRO, which is submitted to Journal A. (1) Journal A verifies the organization's process once. (2) Journal A publishes the TRO, which now carries both the organization's and the journal's credibility. (3) Journal B, researchers, and repositories rely on it without further verification."}
+
+::: {.notes}
 
 TROs must be issued by **organizations** (not individuals):
 
@@ -48,7 +50,7 @@ TROs must be issued by **organizations** (not individuals):
 
 :::
 
-## The Trust Chain {.long-only}
+## The Trust Chain {.long-only .smaller}
 
 ::: {.pane .remedy}
 
@@ -61,7 +63,7 @@ Institutions emitting TROs have strong incentives to **maintain trust** — thei
 
 :::
 
-## Warrant chains {.long-only}
+## Warrant chains {.long-only .smaller}
 
 ::: {.pane .new}
 

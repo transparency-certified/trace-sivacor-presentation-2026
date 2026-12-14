@@ -1,6 +1,6 @@
 # The Problem
 
-## Computational Reproducibility in the Social Sciences
+## Computational Reproducibility in the Social Sciences {.smaller}
 
 ::: {.pane .current}
 
@@ -10,7 +10,7 @@
 
 :::
 
-## But what makes this hard in practice? {.long-only}
+## But what makes this hard in practice? {.long-only .smaller}
 
 :::: {.panes}
 ::: {.pane .risk .wide}
@@ -25,7 +25,7 @@
 :::
 ::::
 
-## But what makes this hard in practice? {.long-only}
+## But what makes this hard in practice? {.long-only .smaller}
 
 :::: {.panes}
 ::: {.pane .risk .wide}
@@ -41,7 +41,7 @@
 :::
 ::::
 
-## But what makes this hard in practice?
+## But what makes this hard in practice? {.smaller}
 
 :::: {.panes}
 ::: {.pane .risk .wide}
@@ -94,7 +94,7 @@ April 2026 issue of *Nature* on social science reproducibility:
 :::
 ::::
 
-## Recent Evidence {.smaller}
+## Conditional reproducibility fair {.smaller}
 
 :::: {.panes}
 ::: {.pane .evidence .wide}
@@ -102,7 +102,6 @@ April 2026 issue of *Nature* on social science reproducibility:
 April 2026 issue of *Nature* on social science reproducibility:
 
 - Headline: **"Half of social-science studies fail replication test"**
-  - But: only 30% of articles yielded data; only 24% were attempted
   - *74% of those attempted* were exactly or approximately *reproducible*
 
 :::
@@ -120,8 +119,25 @@ April 2026 issue of *Nature* on social science reproducibility:
 
 @brodeur2026, crowdsourced with Sloan funding:
 
-- *85% of 110 articles* (2022–2023) were reproducible
 - Required **80 replication games** and **3,500+ researchers**
+
+:::
+::: {.pane .no-label}
+
+![Fig 2, @brodeur2026](figs/Screenshot%202026-04-21%20at%2019-47-18%20Fig.%202%20Statistical%20significance%20of%20publication%20and%20reanalysis.%20Nature.png)
+
+:::
+::::
+
+## Conditional reproducibility fair {.smaller}
+
+:::: {.panes}
+::: {.pane .evidence .wide}
+
+@brodeur2026, crowdsourced with Sloan funding:
+
+- Required **80 replication games** and **3,500+ researchers**
+- *85% of 110 articles* (2022–2023) were reproducible
 
 :::
 ::: {.pane .no-label}
@@ -144,7 +160,7 @@ April 2026 issue of *Nature* on social science reproducibility:
 :::: {.panes}
 ::: {.pane .evidence}
 
-In leading economics journals, **68–75%** of articles are based on microdata that cannot be freely redistributed [@chetty2012a; @aeadataeditor_report2025].
+In leading economics journals, **68–75%** of articles are based on microdata that cannot be freely redistributed [@chetty2012a; @aeadataeditor_report2025; @aeadataeditor_report2026].
 
 :::
 ::: {.pane .no-label}
@@ -159,15 +175,15 @@ In leading economics journals, **68–75%** of articles are based on microdata t
 :::: {.panes}
 ::: {.pane .evidence}
 
-AEA Data Editor, 2025 (384 papers assessed):
+AEA Data Editor, Dec 2025 – Nov 2026 (443 manuscripts assessed):
 
-- **32%** (123) used data with *no access restrictions* — in scope for replication studies
-- **68%** used data subject to access and re-publication restrictions
+- **30%** (131) used data with *no access restrictions* — in scope for replication studies
+- **70%** (311) used data subject to access and re-publication restrictions
 
 :::
 ::: {.pane .no-label .wide}
 
-![Access categories, and whether private access was obtained [@aeadataeditor_report2025]](figs/figure_access_provision_recomputed.png){.white-bg}
+![Access categories, and whether private access was obtained [@aeadataeditor_report2026]](figs/figure_access_provision_2026.png){.white-bg}
 
 :::
 ::::
@@ -179,20 +195,20 @@ AEA Data Editor, 2025 (384 papers assessed):
 
 Of the restricted papers:
 
-- The AEA team obtained private access to **53%**, and checked computational reproducibility itself
+- The AEA team obtained private access to **40%** (125), and checked computational reproducibility itself
 - But that is an *assertion by the data editor*: trustworthy, perhaps, but verifiable by others only with substantial effort
 
 :::
 ::: {.pane .no-label .wide}
 
-![Access categories, and whether private access was obtained [@aeadataeditor_report2025]](figs/figure_access_provision_recomputed.png){.white-bg}
+![Access categories, and whether private access was obtained [@aeadataeditor_report2026]](figs/figure_access_provision_2026.png){.white-bg}
 
 :::
 ::::
 
 # An information and trust problem
 
-## An information and trust problem
+## An information and trust problem {.smaller}
 
 ::: {.pane .stakes}
 
@@ -218,7 +234,7 @@ Of the restricted papers:
 
 :::
 
-## Certification
+## Certification {.smaller}
 
 ::: {.pane .remedy}
 

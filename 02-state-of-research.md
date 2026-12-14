@@ -12,7 +12,7 @@
 
 :::
 
-## The Transparency Gap
+## The Transparency Gap {.smaller .smallest}
 
 ::: {.pane .stakes}
 
@@ -20,7 +20,7 @@ When a reproducibility service has re-run code and issued a certificate — **wh
 
 :::
 
-## The Transparency Gap {.smaller .long-only}
+## The Transparency Gap {.smaller .long-only .smallest}
 
 :::: {.panes}
 ::: {.pane .risk}

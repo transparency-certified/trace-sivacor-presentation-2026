@@ -1,4 +1,4 @@
-global.libraries <- c("dplyr","qrcode")
+global.libraries <- c("qrcode")
 
 pkgTest <- function(x) {
   if (!require(x, character.only = TRUE)) {

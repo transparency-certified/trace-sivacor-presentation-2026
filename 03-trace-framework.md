@@ -34,7 +34,7 @@ Document the *process*, not just the *outputs*
 
 :::
 
-## Generic Workflow (Before TRACE) {.smaller}
+## Generic Workflow (Before TRACE) {.smaller .smallest}
 
 :::: {.panes}
 ::: {.pane .current}
@@ -51,7 +51,7 @@ Consider a researcher using confidential data in a Restricted Access Data Center
 :::
 ::::
 
-## Generic Workflow (Before TRACE) {.smaller}
+## Generic Workflow (Before TRACE) {.smaller .smallest}
 
 :::: {.panes}
 ::: {.pane .current}
@@ -69,7 +69,7 @@ Consider a researcher using confidential data in a Restricted Access Data Center
 :::
 ::::
 
-## Generic Workflow (Before TRACE) {.smaller}
+## Generic Workflow (Before TRACE) {.smaller .smallest}
 
 :::: {.panes}
 ::: {.pane .current}
@@ -89,7 +89,7 @@ Consider a researcher using confidential data in a Restricted Access Data Center
 :::
 ::::
 
-## Generic Workflow (Before TRACE) {.smaller}
+## Generic Workflow (Before TRACE) {.smaller .smallest}
 
 :::: {.panes}
 ::: {.pane .risk}
@@ -147,7 +147,7 @@ Add a few computationally easy steps:
 
 # Scenarios TRACE Addresses {.long-only}
 
-## SCN1 — Restricted access data environments {.long-only}
+## SCN1 — Restricted access data environments {.long-only .smaller}
 
 ::: {.pane .action}
 
@@ -157,7 +157,7 @@ Research data centers have no stake in any individual paper — they satisfy the
 
 Partners at **central banks** (Banca d'Italia, Bundesbank, Banco de Portugal) are implementing TRACE-compliant capabilities.
 
-## SCN2 — Transient resources {.long-only}
+## SCN2 — Transient resources {.long-only .smaller}
 
 ::: {.pane .action}
 
@@ -167,7 +167,7 @@ Datasets are removed, commercial APIs and compute services are discontinued. A T
 
 For instance, **deprecated commercial LLM APIs!**
 
-## SCN3 — Certification at the source {.long-only}
+## SCN3 — Certification at the source {.long-only .smaller}
 
 ::: {.pane .action}
 
@@ -177,7 +177,7 @@ Long-running jobs on university clusters: job schedulers such as **SLURM** can b
 
 **Universities become producers of TROs**, providing enhanced credibility to affiliated researchers.
 
-## SCN4 — Journal reproducibility checks {.long-only}
+## SCN4 — Journal reproducibility checks {.long-only .smaller}
 
 ::: {.pane .action}
 
@@ -187,7 +187,7 @@ Authors use SIVACOR to demonstrate push-button reproducibility before submission
 
 Estimated **20–40%** of AEA submissions are amenable to this — see the [SIVACOR numbers](#sivacor-at-the-aea).
 
-## SCN5 — Comparing reproducibility services {.long-only}
+## SCN5 — Comparing reproducibility services {.long-only .smaller}
 
 ::: {.pane .action}
 
